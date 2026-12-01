@@ -231,11 +231,11 @@ sup.cite:hover{background:var(--acc);color:#fff}
 .tbl2 tr.click{cursor:pointer}.tbl2 tr.click:hover td{background:#fafaff}
 .tbl2 .nm{font-weight:500}.tbl2 small{display:block;color:var(--dim);font-size:12px}
 .seg{display:inline-flex;padding:3px;border-radius:10px;background:#eceef5}.seg button{height:28px;padding:0 12px;border:0;background:none;border-radius:8px;font-size:12.5px;color:var(--muted)}.seg button.sel{background:#fff;color:var(--text);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.08)}
-.sk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
-.skc{display:flex;flex-direction:column;gap:6px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:#fff;text-align:left;cursor:pointer}
-.skc:hover{border-color:#cfcdf5;box-shadow:var(--shadow)}.skc b{font-size:14px}.skc code{font-family:var(--mono);font-size:11px;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.skc p{margin:0;font-size:12.5px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.skc .tags{display:flex;flex-wrap:wrap;gap:5px}
+
+
+
+
+
 .grp-t{margin:22px 0 10px;font-size:13.5px;font-weight:600;color:var(--muted)}.grp-t:first-child{margin-top:0}.grp-t span{font-weight:400;color:var(--dim);margin-left:6px}
 
 /* ===== 抽屉 / 弹窗 / 提示 ===== */
@@ -1324,7 +1324,7 @@ const EXAMPLES=[{k:'zfmod',lab:'数据分析',t:'斑马鱼结构连接模块',d:
  {k:'study',lab:'研究规划',t:'个体差异、脑网络与行为',d:'把开放问题拆成可检验的假设和任务，你审核计划后执行，最后生成研究报告',tags:['研究规划','运动想象 EEG','假设检验'],fig:'tree',set:{data:['mi_eeg_demo']}}];
 
 /* ========== 状态 ========== */
-const state={view:'home',cur:null,speed:1,user:{name:'Zhexian',email:'zhexian@example.com'},prefs:{model:'Sage-A1.5',msid:'builtin',thinkOpen:false},draft:null,side:'arts',sideOpen:false,dataTab:'custom',dataSub:null,libQ:'',libCat:'',libGit:false,libK:10,libRes:null,lastSearch:0,skTab:'all',skQ:'',hisQ:'',hisF:'all',navMini:false,webSearch:true};
+const state={view:'home',cur:null,speed:1,user:{name:'Zhexian',email:'zhexian@example.com'},prefs:{model:'Sage-A1.5',msid:'builtin',thinkOpen:false},draft:null,side:'arts',sideOpen:false,dataTab:'custom',dataSub:null,libQ:'',libCat:'',libGit:false,libK:10,libRes:null,lastSearch:0,hisQ:'',hisF:'all',navMini:false,webSearch:true};
 const newDraft=()=>({model:state.prefs.model,msid:state.prefs.msid,sources:{lit:true,web:state.webSearch},data:[],refs:[]});
 state.draft=newDraft();
 const researches=[];let rid=0;
@@ -1346,7 +1346,7 @@ function renderNav(){const nav=$('#nav');nav.className='nav'+(state.navMini?' mi
 /* ========== 路由 ========== */
 function viewHash(){const v=state.view;return v==='research'?'#/research/'+state.cur.id:v==='home'?'':v==='data'?'#/data'+(state.dataSub==='lib'?'/lib':state.dataTab==='official'?'/official':''):'#/'+v;}
 function go(view,arg){{const pv=$('#main .view');if(pv&&state.view!=='research'){(state.scrollMem=state.scrollMem||{})[state.view]=pv.scrollTop;}}if(view==='data'&&state.view!=='data')state.dataSub=null;if(view==='data'&&arg!==undefined)state.dataSub=arg;const changed=state.view!==view||(view==='research'&&state.cur!==arg);state.view=view;if(view==='research')state.cur=arg;const hs=viewHash();if((location.hash||'')!==hs&&!state.routing)history.pushState(null,'',hs||location.pathname+location.search);closeDD();renderNav();const m=$('#main');m.innerHTML='';
-  if(view==='home')m.append(vHome());else if(view==='research')m.append(vResearch(arg));else if(view==='data')m.append(vData());else if(view==='skills')m.append(vSkills());else if(view==='history')m.append(vHistory());else if(view==='profile')m.append(vProfile());else if(view==='models')m.append(vModels());if(changed&&state.booted&&m.firstElementChild)fx(m.firstElementChild,'enter');state.booted=true;if(state.routing&&view!=='research'&&state.scrollMem&&state.scrollMem[view]){const y=state.scrollMem[view];setTimeout(()=>{const nv=$('#main .view');if(nv)nv.scrollTop=y;},30);}}
+  if(view==='home')m.append(vHome());else if(view==='research')m.append(vResearch(arg));else if(view==='data')m.append(vData());else if(view==='history')m.append(vHistory());else if(view==='profile')m.append(vProfile());else if(view==='models')m.append(vModels());if(changed&&state.booted&&m.firstElementChild)fx(m.firstElementChild,'enter');state.booted=true;if(state.routing&&view!=='research'&&state.scrollMem&&state.scrollMem[view]){const y=state.scrollMem[view];setTimeout(()=>{const nv=$('#main .view');if(nv)nv.scrollTop=y;},30);}}
 function refresh(r){renderNav();if(state.view==='research'&&state.cur===r){renderHead(r);renderSide(r);if(curCmp)curCmp.renderBar();}if(state.view==='history'&&hisDraw)hisDraw();}
 
 /* ========== 首页 ========== */
@@ -1718,19 +1718,6 @@ function dsRename(id,onDone){const ds=dsInfo(id);if(!ds)return;const m=ds.name.m
   close=dialog(h('div',{class:'dlg',style:'width:440px'},h('div',{class:'dlg-h'},'重命名数据文件'),h('div',{class:'dlg-b'},h('div',{class:'fl'},h('label',{},'名称'),h('div',{class:'inp-sfx'},inp,ext?h('span',{},ext):'')),err),h('div',{class:'dlg-f'},h('button',{class:'btn',onclick:()=>close()},'取消'),h('button',{class:'btn pri',onclick:save},'保存'))));setTimeout(()=>{inp.focus();inp.select();});}
 function dsDelete(id){const ds=dsInfo(id);if(!ds)return;const n=researches.filter(r=>r.turns&&r.data.includes(id)).length;
   confirmDlg(`删除「${ds.name}」？`,(n?`有 ${n} 项研究用过这个文件。删除后，这些研究不能再用它重新分析，已生成的结果不受影响。`:'')+'删除后无法恢复。',()=>{const i=DATASETS.indexOf(ds);if(i>=0)DATASETS.splice(i,1);state.draft.data=state.draft.data.filter(x=>x!==id);researches.forEach(r=>{r.data=r.data.filter(x=>x!==id);});closeLayer();if(state.view==='data')renderCustom();toast('已删除');});}
-
-/* ========== 科学技能 ========== */
-function vSkills(){const v=h('div',{class:'view'}),pg=h('div',{class:'page'});v.append(pg);const T=[['all','全部',RECS.length+SKILLS.length],['rec','分析方法',RECS.length],['plan','研究规划',SKILLS.filter(s=>s.kind==='plan').length],['report','报告写作',SKILLS.filter(s=>s.kind==='report').length]];
-  pg.innerHTML=`<div class="page-h"><div><h1>科学技能</h1><p>研究时会自动匹配合适的方法和技能；也可以在输入框里输入 / 手动指定。</p></div></div><div class="tabs">${T.map(t=>`<button class="tb${state.skTab===t[0]?' sel':''}" data-act="skTab" data-t="${t[0]}">${t[1]}<span class="c">${t[2]}</span></button>`).join('')}</div>`;
-  const inp=h('input',{class:'inp',placeholder:'搜索技能名称、物种或模态',value:state.skQ,style:'max-width:360px;margin-bottom:18px'});inp.addEventListener('input',()=>{state.skQ=inp.value;draw();});pg.append(inp);const box=h('div');pg.append(box);
-  function draw(){const q=state.skQ.trim().toLowerCase(),m=x=>!q||JSON.stringify(x).toLowerCase().includes(q);box.innerHTML='';const t=state.skTab;
-    if(t==='all'||t==='plan'||t==='report'){[['plan','研究规划'],['report','报告写作']].forEach(([k,lab])=>{if(t!=='all'&&t!==k)return;const ss=SKILLS.filter(s=>s.kind===k&&m(s));if(!ss.length)return;box.append(h('div',{class:'grp-t',html:`${lab}<span>${ss.length}</span>`}));const g=h('div',{class:'sk-grid'});ss.forEach(s=>g.append(h('button',{class:'skc',type:'button','data-act':'skill','data-id':s.id,html:`<b>${esc(s.name)}</b><code>/${s.id}</code><p>${esc(s.desc)}</p>`})));box.append(g);});}
-    if(t==='all'||t==='rec'){const groups={};RECS.filter(m).forEach(x=>(groups[x.top+' · '+x.cat]=groups[x.top+' · '+x.cat]||[]).push(x));Object.keys(groups).forEach(k=>{box.append(h('div',{class:'grp-t',html:`${esc(k)}<span>${groups[k].length}</span>`}));const g=h('div',{class:'sk-grid'});groups[k].forEach(x=>g.append(h('button',{class:'skc',type:'button','data-act':'recipe','data-id':x.id,html:`<b>${esc(x.name)}</b><code>/${esc(x.id)}</code><p>${esc(x.desc)}</p><div class="tags"><span class="tag">${esc(x.species)}</span><span class="tag">${esc(x.mod)}</span></div>`})));box.append(g);});}
-    if(!box.children.length)box.innerHTML='<div class="empty-s">没有匹配的技能</div>';}
-  draw();return v;}
-function openSkill(id,isRec){const x=isRec?RECS.find(r=>r.id===id):SKILLS.find(s=>s.id===id);const body=h('div',{class:'dw-b',html:`<div class="kvs" style="font-size:13px;margin-bottom:16px"><span>类型</span><span>${isRec?'分析方法':x.kind==='plan'?'研究规划技能':'报告写作技能'}</span>${isRec?`<span>分类</span><span>${esc(x.top+' · '+x.cat)}</span><span>物种</span><span>${esc(x.species)}</span><span>模态</span><span>${esc(x.mod)}</span>`:''}<span>调用</span><span><code style="font-family:var(--mono)">/${esc(x.id)}</code></span></div><div class="sec"><h5>说明</h5><p style="margin:0;font-size:13.5px;color:var(--muted)">${esc(x.desc)}</p></div><div class="sec"><h5>什么时候用到</h5><p style="margin:0;font-size:13px;color:var(--muted)">${isRec?'制定计划时按研究问题自动匹配；匹配度不够时，会从文献生成新的分析方法。通过验证的分析也可以存成新方法。':x.kind==='plan'?'制定计划时按研究问题自动加载，帮助选择实验与分析方法。':'撰写报告时自动加载，按这个知识体系解读结果。'}</p></div>`});
-  drawer(h('div',{},isRec?x.name:x.name),body,[h('span',{style:'flex:1'}),h('button',{class:'btn pri',onclick:()=>{closeLayer();go('home');setTimeout(()=>{const ta=$('.home textarea');if(ta){ta.value='/'+x.id+' ';ta.dispatchEvent(new Event('input'));ta.focus();}});}},'在新研究中使用')]);}
-
 /* ========== 全部研究 ========== */
 function vHistory(){const v=h('div',{class:'view'}),pg=h('div',{class:'page'});v.append(pg);
   pg.innerHTML=`<div class="page-top"><div class="page-h"><div><h1>全部研究</h1><p>共 ${researches.filter(r=>r.turns).length} 项研究</p></div><span class="grow"></span><button class="btn pri" data-act="go" data-v="home">${I('plus',15)}新建研究</button></div></div>`;
@@ -1850,7 +1837,7 @@ const ACT={go:a=>go(a.dataset.v),msNew:()=>msPick(),msTest:a=>{const x=msFind(a.
   art:a=>{const p=a.dataset.path;if(!ART[p])return;if(state.view!=='research'){const r=researches.find(x=>x.arts.includes(p));if(!r)return;go('research',r);}state.sideOpen=true;renderHead(state.cur);renderSide(state.cur,p);},
   cite:a=>openPaper(+a.dataset.i-1),
   paper:a=>openPaper(+a.dataset.i),addRef:a=>addRef(+a.dataset.i),copyId:a=>{toast('已复制文献库 ID');},openDs:a=>openDs(a.dataset.id),dsNew:(a,e)=>{e.stopPropagation();dsNew(a.dataset.id);},
-  dataTab:a=>{state.dataTab=a.dataset.t;go('data');},skTab:a=>{state.skTab=a.dataset.t;go('skills');},skill:a=>openSkill(a.dataset.id,false),recipe:a=>openSkill(a.dataset.id,true),
+  dataTab:a=>{state.dataTab=a.dataset.t;go('data');},
   openLib:()=>{state.dataSub='lib';go('data');},openUrl:a=>{if(a.dataset.url)window.open(a.dataset.url,'_blank','noopener');},dsMenu:(a,e)=>{e.stopPropagation();const id=a.dataset.id;openDD(a,d=>d.append(ddItem('重命名','',false,()=>{closeDD();dsRename(id);},{icon:'edit'}),ddItem('删除','',false,()=>{closeDD();dsDelete(id);},{icon:'trash',danger:true})),{right:true});},dsCancel:(a,e)=>{e.stopPropagation();const d=dsInfo(a.dataset.id);d.cancel=true;DATASETS.splice(DATASETS.indexOf(d),1);renderCustom();},dsRetry:(a,e)=>{e.stopPropagation();const d=dsInfo(a.dataset.id);Object.assign(d,{state:'queued',pct:0,retried:true});updCard(d);upQueue.push({ds:d});runUploads();},topic:a=>{const t=TOPICS[+a.dataset.i];state.libQ=t[2];const inp=$('.ls-in');if(inp)inp.value=t[2];libSearch();},libClear:()=>{state.libQ='';state.libRes=null;const inp=$('.ls-in');if(inp){inp.value='';inp.focus();}renderLib();},sideToggle:()=>{const r=state.cur;state.sideOpen=!state.sideOpen;renderSide(r);renderHead(r);},
   compact:a=>{const r=getR(a.dataset.id);r.ctx=Math.round(r.ctx*.4);r.el.append(h('div',{class:'round',html:'已压缩早期对话 · 计划、结论和产物路径已保留'}));renderHead(r);renderSide(r);stick(r);}};
 document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(a&&ACT[a.dataset.act]){e.preventDefault();ACT[a.dataset.act](a,e);}});
@@ -1868,7 +1855,7 @@ $$('img.logo').forEach(i=>i.src=LOGO);
 $('#lgLock').innerHTML=`${HB_CN}<span class="sep"></span><img class="sbl" src="${SB_LOGO}" alt="SeekBrain">`;
 document.title='书生·端砚 × SeekBrain';
 $('#lgForm').onsubmit=async e=>{e.preventDefault();const u=$('#lgUser').value.trim(),p=$('#lgPw').value;if(!u||!p){$('#lgErr').textContent='请输入账号和密码';return;}$('#lgBtn').disabled=true;await sleep(500);$('#lgBtn').disabled=false;if(p==='wrong'){$('#lgErr').textContent='账号或密码不正确';return;}$('#login').hidden=true;$('#app').inert=false;$('#lgErr').textContent='';};
-function route(){state.routing=true;try{const m=(location.hash||'').match(/^#\/(\w+)(?:\/(\w+))?/);const r=m&&m[1]==='research'?getR(m[2]):null;if(r)go('research',r);else if(m&&m[1]==='data'){state.dataTab=m[2]==='official'||m[2]==='lib'?'official':'custom';go('data',m[2]==='lib'?'lib':null);}else if(m&&['history','models','profile','skills'].includes(m[1]))go(m[1]);else go('home');}finally{state.routing=false;}const hs=viewHash();if((location.hash||'')!==hs)history.replaceState(null,'',hs||location.pathname+location.search);}
+function route(){state.routing=true;try{const m=(location.hash||'').match(/^#\/(\w+)(?:\/(\w+))?/);const r=m&&m[1]==='research'?getR(m[2]):null;if(r)go('research',r);else if(m&&m[1]==='data'){state.dataTab=m[2]==='official'||m[2]==='lib'?'official':'custom';go('data',m[2]==='lib'?'lib':null);}else if(m&&['history','models','profile'].includes(m[1]))go(m[1]);else go('home');}finally{state.routing=false;}const hs=viewHash();if((location.hash||'')!==hs)history.replaceState(null,'',hs||location.pathname+location.search);}
 addEventListener('popstate',()=>{closeLayer();closeDD();route();});
 seed().then(route);
 
