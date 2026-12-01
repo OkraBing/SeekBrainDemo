@@ -70,7 +70,7 @@ svg{flex-shrink:0}a{color:var(--acc);text-decoration:none;cursor:pointer}a:hover
 .home .cmp{margin-top:40px}
 .ex{width:min(920px,100%);margin-top:56px}
 .ex-h{display:flex;align-items:center;gap:8px;margin-bottom:14px;font-size:15px;font-weight:600}
-.ex-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.ex-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .exc{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden;cursor:pointer;text-align:left;padding:0;transition:transform .15s,box-shadow .15s}
 .exc:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
 .thumb{position:relative;height:118px;background:#f6f8fd;border-bottom:1px solid var(--line2);overflow:hidden}
@@ -321,11 +321,11 @@ button,.rc,.exc,.art,.dcard,.ocard,.topic,.ri,.chip,.pf-row{transition:backgroun
 .ddrop.compact{min-height:150px;padding:18px 14px;gap:8px}.ddrop.compact .dhint{font-size:12.5px;color:var(--muted)}.ddrop.compact .dfmt{font-size:11px;line-height:1.5}
 .dcard{display:flex;flex-direction:column;gap:6px;min-height:150px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:#fff;min-width:0}
 .dcard.ready{cursor:pointer}.dcard.ready:hover{border-color:#cfcdf5;box-shadow:var(--shadow)}
-.dcard.failed{border-color:#f3c7c9;background:#fffafa}.dcard.confirming{border-color:#f3c7c9}
+.dcard.failed{border-color:#f3c7c9;background:#fffafa}
 .dc-h{display:flex;align-items:center;gap:8px;min-height:30px}
 .dc-fi{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:#eef2ff;color:#2f4ea6}
 .dc-k{font-size:12px;font-weight:600;color:#2f4ea6;letter-spacing:.3px}
-.dc-x{width:28px;height:28px;opacity:0}.dcard:hover .dc-x,.dcard:not(.ready) .dc-x{opacity:1}
+.dc-x{width:28px;height:28px;opacity:0}.dcard:hover .dc-x,.dcard:not(.ready) .dc-x,.dcard .dc-x:focus-visible{opacity:1}.dcard.ready .dc-x{opacity:.5}.dcard.ready:hover .dc-x,.dcard.ready .dc-x:focus-visible{opacity:1}
 .dc-n{font-size:14.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:6px}
 .dc-m{display:flex;flex-direction:column;gap:2px;font-size:12.5px;color:var(--dim)}.dc-m .keep{font-size:12px;color:var(--warn)}
 .dcard .prog{margin:6px 0 2px}.prog.saving i{background:linear-gradient(90deg,var(--acc),#8d89ec,var(--acc));background-size:200% 100%;animation:shine 1.2s linear infinite}
@@ -375,7 +375,53 @@ button,.rc,.exc,.art,.dcard,.ocard,.topic,.ri,.chip,.pf-row{transition:backgroun
 .nv.mini-only{display:none}.nav.mini .nv.mini-only{display:flex}
 .hb.sq{width:34px;padding:0;justify-content:center}
 .art small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-@media (max-width:1100px){.ex-grid{grid-template-columns:repeat(2,1fr)}.side{position:absolute;right:0;top:0;bottom:0;z-index:40;box-shadow:-10px 0 30px rgba(0,0,0,.1)}}
+@media (max-width:760px){.ex-grid{grid-template-columns:1fr}.side{position:absolute;right:0;top:0;bottom:0;z-index:40;box-shadow:-10px 0 30px rgba(0,0,0,.1)}}
+
+/* 模型接入 */
+.nav-bot{padding:6px 12px 8px}
+.page.wide{max-width:1240px}
+.pill.err{background:#fdecec;color:var(--err)}
+.ms-tbl td{white-space:nowrap}
+.ms-s{display:flex;align-items:center;gap:10px}
+.prov-mk{width:30px;height:30px;flex-shrink:0;border-radius:8px;display:grid;place-items:center;background:#eef0f7;color:var(--text);font-size:13px;font-weight:600}
+.prov-mk.bi{background:var(--soft)}.prov-mk.bi .av20{display:block;width:22px;height:22px}
+.ms-url{display:inline-block;max-width:190px;overflow:hidden;text-overflow:ellipsis;vertical-align:middle;font-family:var(--mono);font-size:12px;color:var(--muted)}
+.tbl2 .num{font-variant-numeric:tabular-nums}
+.acts{display:flex;gap:2px;margin-left:-8px}
+.alnk{border:0;background:none;color:var(--acc);font-size:13px;padding:4px 8px;border-radius:6px;white-space:nowrap}
+.alnk:hover{background:var(--soft)}
+.alnk:disabled{color:#b3b8c5;background:none;cursor:not-allowed}
+.ms-st{display:flex;align-items:center;gap:6px}
+.ms-note{margin:14px 0 0;font-size:12.5px;color:var(--dim)}
+.mono{font-family:var(--mono)}
+.provs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.prov{display:flex;align-items:center;gap:12px;min-width:0;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff;text-align:left;transition:border-color .15s,background .15s}
+.prov:hover{border-color:#cfd5e3}
+.prov.sel{border-color:var(--acc);background:var(--soft);box-shadow:0 0 0 1px var(--acc) inset}
+.prov .prov-mk{background:#fff;border:1px solid var(--line)}
+.pv-t{min-width:0}.pv-t b{display:block;font-size:14px;font-weight:600}
+.pv-t small{display:block;font-family:var(--mono);font-size:11.5px;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pv-lab{font-size:13px;color:var(--muted);margin-bottom:10px}
+.fl .req{color:var(--err)}
+.f-err{font-size:12.5px;color:var(--err);min-height:18px}
+.inp.mono{font-family:var(--mono);font-size:13.5px}
+
+/* 去套层：研究过程不再包一层卡片，计划卡片是对话流里唯一的卡片 */
+.run{border:0;background:none;padding:0}
+.rs-h{padding:6px 6px 6px 0;border-radius:8px}
+.rs:not(.todo):not(.skip) .rs-h:hover b{color:var(--acc)}
+.rs:not(:last-child)::after{left:10px;top:36px;bottom:-4px}
+.rs-b{padding:0 0 10px 32px}
+.th{margin:2px 0 8px;padding:0;border-left:0}
+.stp-d{margin-left:30px;border:0;background:#f4f5f9}
+.plan-card.pending{box-shadow:none}
+.rs-b .plan-card{margin:10px 0 6px}
+
+.ms-nw{min-width:0}.ms-box{overflow-x:auto}.ms-s .nm,.ms-s small{max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ms-lb{display:inline-block;max-width:120px;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}
+.dw-b .tbl2 .nm,.dd .di b{overflow-wrap:anywhere}
+.cb .mname{max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+button:focus-visible,a:focus-visible,[role=button]:focus-visible{outline:2px solid rgba(90,85,216,.6);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -556,7 +602,7 @@ C4,left,right,-3.08,-1.29,-4.31,8,0.0026,0.0026,-1.44
 </script>
 <script type="text/plain" id="f-h-plan"># 第 2 轮计划：H2 的对照实验设计与功效评估
 
-> 深度研究 · 第 2 轮
+> 第 2 轮
 
 ## 假设 H2
 
@@ -579,7 +625,7 @@ print(f"每组需要 {int(np.ceil(n))} 人")  # 26
 </script>
 <script type="text/plain" id="f-h-report"># 假设生成与实验方案：神经反馈能否增强对侧 μ-ERD
 
-> 深度研究 · 共 2 轮
+> 共 2 轮
 
 ## 三个可检验假设
 
@@ -664,8 +710,6 @@ print(f"每组需要 {int(np.ceil(n))} 人")  # 26
 用闭环数据再校准解码器（按受试者的真实意图重新标注训练数据），并且直接用在线指标评估。
 
 </script>
-<script type="text/plain" id="a-scope">快速问答只讨论和解释，不运行分析。
-</script>
 <script type="text/plain" id="a-plan">计划写好了，放在 [plans/mi-beta-plan.md](file:plans/mi-beta-plan.md)，没有执行任何分析。
 
 要点：
@@ -725,6 +769,349 @@ Code, Validation and Report are internal stages, not additional user modes. A mo
 
 （节选自安装包 app/prompts/assistant.md；当前模式、项目和操作范围由运行时追加在后面）
 </script>
+<script type="text/plain" id="a-zm">**结论**：65 个脑区稳定地分成 4 个模块。模块内平均共分配概率 0.78–0.86，模块之间大多低于 0.16。
+
+| 模块 | 脑区数 | 模块内平均共分配概率 |
+|---|---|---|
+| M1 | 17 | 0.86 |
+| M2 | 16 | 0.81 |
+| M3 | 18 | 0.84 |
+| M4 | 14 | 0.78 |
+
+**结论边界**：结果来自一个群体水平的结构连接矩阵，没有个体间重复；4 个模块是按要求取的层级，不代表最优模块数。
+</script>
+<script type="text/plain" id="f-zm-plan"># 分析计划：斑马鱼结构连接网络模块
+
+## 研究目标
+
+用层级共识算法识别斑马鱼结构连接（SC）网络模块，在共分配概率矩阵上标出 4 个模块，并在左侧画出树状图。
+
+## 子问题与任务
+
+- **SQ1 · 结构连接网络能分成哪些稳定的模块？**
+  - T1 预处理：读取 `SC_matrix_directed_terminals_expanded.npy`，两个轴同时剔除 `excluded_regions.npy` 中的 5 个脑区
+  - T2 共分配矩阵：γ 取 0.7–2.2，迭代 Louvain 模块度优化 10,000 次，统计每对脑区落在同一模块的概率
+  - T3 层级聚类：对共分配矩阵做 Ward 聚类，取 4 个模块
+  - T4 作图：矩阵按聚类顺序排列，粗边框标出 4 个模块，左侧画树状图
+
+## 产出
+
+`figures/coassignment_modules.png`、`modules.csv`、`report.md`、`report.pdf`
+</script>
+<script type="text/plain" id="f-zm-code">"""斑马鱼结构连接：层级共识模块检测"""
+from pathlib import Path
+import numpy as np
+import bct
+from scipy.cluster.hierarchy import linkage, fcluster, dendrogram
+
+DATA = Path("data/zebrafish-sc-network-modules")
+OUT = Path("results/zf-sc-modules")
+
+sc = np.load(DATA / "Files/SC_matrix_directed_terminals_expanded.npy")
+drop = np.load(DATA / "excluded_regions.npy")
+keep = np.setdiff1d(np.arange(sc.shape[0]), drop)
+sc = sc[np.ix_(keep, keep)]                      # 65 × 65
+
+rng = np.random.default_rng(0)
+gammas = np.linspace(0.7, 2.2, 100)
+co = np.zeros_like(sc)
+for g in gammas:
+    for _ in range(100):                         # 共 10,000 次
+        ci, _ = bct.modularity_louvain_dir(sc, gamma=g, seed=rng.integers(1e9))
+        co += ci[:, None] == ci[None, :]
+co /= len(gammas) * 100
+
+Z = linkage(1 - co[np.triu_indices_from(co, 1)], method="ward")
+labels = fcluster(Z, t=4, criterion="maxclust")
+np.savetxt(OUT / "modules.csv", np.c_[keep, labels], fmt="%d", delimiter=",",
+           header="region_index,module", comments="")
+</script>
+<script type="text/plain" id="f-zm-csv">region_index,module
+0,M1
+1,M3
+2,M1
+3,M3
+4,M1
+5,M3
+6,M1
+7,M3
+8,M1
+9,M3
+11,M3
+12,M2
+13,M4
+14,M2
+15,M4
+16,M2
+17,M4
+18,M2
+19,M4
+20,M2
+21,M4
+22,M2
+23,M4
+24,M3
+25,M1
+26,M3
+27,M1
+28,M3
+29,M1
+30,M3
+31,M1
+32,M3
+33,M1
+35,M1
+36,M3
+37,M2
+38,M4
+39,M2
+40,M4
+41,M2
+42,M4
+43,M2
+45,M2
+46,M4
+47,M3
+48,M1
+50,M1
+51,M3
+52,M1
+53,M3
+54,M1
+55,M3
+56,M1
+57,M3
+58,M1
+59,M3
+60,M2
+61,M4
+62,M2
+63,M4
+64,M2
+65,M4
+66,M2
+67,M4
+68,M2</script>
+<script type="text/plain" id="f-zm-report"># 斑马鱼结构连接网络模块
+
+## 摘要
+
+对剔除 5 个脑区后的 65 × 65 有向结构连接矩阵，迭代 Louvain 模块度优化 10,000 次得到共分配概率矩阵，再用 Ward 层级聚类划分为 4 个模块。模块内平均共分配概率 0.78–0.86，模块之间大多低于 0.16。
+
+## 方法
+
+γ 在 0.7–2.2 之间均匀取 100 个值，每个值运行 100 次 Louvain 模块度优化，统计每对脑区落在同一模块的比例，得到共分配概率矩阵。以 1 − 共分配概率为距离做 Ward 聚类，取 4 个模块。
+
+## 结果
+
+![图 1 · 共分配概率矩阵，粗边框为 4 个模块，左侧为树状图](fig:coassign)
+
+| 模块 | 脑区数 | 模块内平均共分配概率 |
+|---|---|---|
+| M1 | 17 | 0.86 |
+| M2 | 16 | 0.81 |
+| M3 | 18 | 0.84 |
+| M4 | 14 | 0.78 |
+
+每个脑区所属的模块见 `modules.csv`。
+
+## 结论边界与局限
+
+- 矩阵是群体水平的结构连接，没有个体间重复，无法估计模块划分的个体差异。
+- 4 个模块是按要求取的层级，不代表最优模块数。
+
+## 数据来源
+
+Légaré et al., *Structural and genetic determinants of zebrafish functional brain networks*, Science Advances, 2025。数据 doi:10.5683/SP3/IIVGOB，CC BY 4.0。
+</script>
+<script type="text/plain" id="a-za">**完成**：结构连接网络已叠加到斑马鱼脑图谱的俯视和侧视投影上。两侧各保留 65 个脑区，边的颜色按 SC 强度从深紫到亮黄。
+
+![结构连接网络叠加到斑马鱼脑图谱](fig:atlas)
+
+**结论边界**：这是可视化，没有做统计检验；边是脑区质心之间的直线，不代表真实的纤维走向。
+</script>
+<script type="text/plain" id="f-za-plan"># 分析计划：结构连接网络叠加到斑马鱼脑图谱
+
+## 研究目标
+
+把双侧结构连接（SC）网络叠加到斑马鱼脑图谱的俯视（XY）和侧视（XZ）投影上，边按 SC 强度着色。
+
+## 子问题与任务
+
+- **SQ1 · 结构连接网络在脑内怎样分布？**
+  - T1 构建双侧矩阵：把单侧无向矩阵 `SC_matrix_undirected_terminals_expanded.npy` 拼成 140 × 140 的双侧矩阵
+  - T2 剔除脑区：`excluded_regions.npy` 中的 5 个脑区在左右两侧都剔除
+  - T3 对齐坐标：读取 `Atlas/centroids.pkl` 的左右脑区质心，翻转 y 坐标以匹配投影图方向
+  - T4 作图：在两张投影上画质心和边，边按 SC 强度着色
+
+## 产出
+
+`figures/sc_atlas_overlay.png`、`report.md`、`report.pdf`
+</script>
+<script type="text/plain" id="f-za-code">"""斑马鱼结构连接：网络叠加到脑图谱"""
+from pathlib import Path
+import pickle
+import numpy as np
+import matplotlib.pyplot as plt
+from tifffile import imread
+
+DATA = Path("data/zebrafish-sc-network-modules")
+OUT = Path("results/zf-sc-atlas")
+
+sc = np.load(DATA / "Files/SC_matrix_undirected_terminals_expanded.npy")
+n = sc.shape[0]
+bi = np.block([[sc, sc], [sc, sc]])              # 单侧 → 双侧 140 × 140
+drop = np.load(DATA / "excluded_regions.npy")
+keep = np.setdiff1d(np.arange(2 * n), np.r_[drop, drop + n])
+bi = bi[np.ix_(keep, keep)]
+
+c = pickle.load(open(DATA / "Atlas/centroids.pkl", "rb"))
+xyz = np.r_[c["left"], c["right"]][keep]
+xy, xz = imread(DATA / "Atlas/XY_H2BGCaMP6s.tif"), imread(DATA / "Atlas/XZ_H2BGCaMP6s.tif")
+xyz[:, 1] = xy.shape[0] - xyz[:, 1]              # 对齐图像方向
+
+fig, ax = plt.subplots(1, 2, figsize=(10, 6), gridspec_kw={"width_ratios": [1, 1.8]})
+for a, img, (i, j) in zip(ax, (xy, xz), ((0, 1), (0, 2))):
+    a.imshow(img, cmap="gray")
+    iu = np.argwhere(np.triu(bi) > 0)
+    order = np.argsort(bi[iu[:, 0], iu[:, 1]])
+    for p, q in iu[order]:
+        a.plot(xyz[[p, q], i], xyz[[p, q], j], color=plt.cm.plasma(bi[p, q] / bi.max()), lw=0.6)
+    a.scatter(xyz[:, i], xyz[:, j], s=6, c="w")
+    a.axis("off")
+fig.savefig(OUT / "figures/sc_atlas_overlay.png", dpi=200)
+</script>
+<script type="text/plain" id="f-za-report"># 结构连接网络叠加到斑马鱼脑图谱
+
+## 摘要
+
+把单侧无向结构连接矩阵拼成双侧矩阵，两侧各剔除 5 个脑区后，把 130 个脑区质心和它们之间的连接叠加到俯视（XY）和侧视（XZ）投影上，边按 SC 强度着色。
+
+## 方法
+
+单侧 70 × 70 无向矩阵按左右对称拼成 140 × 140；`excluded_regions.npy` 中的脑区在两侧同时剔除。脑区质心来自 `Atlas/centroids.pkl`，y 坐标按投影图高度翻转。边按 SC 强度从弱到强依次绘制，强连接在上层。
+
+## 结果
+
+![图 1 · 俯视（左）与侧视（右）投影上的结构连接网络，颜色表示 SC 强度](fig:atlas)
+
+## 结论边界与局限
+
+- 这是可视化，没有做统计检验。
+- 边是质心之间的直线，不代表真实的纤维走向。
+
+## 数据来源
+
+Légaré et al., *Structural and genetic determinants of zebrafish functional brain networks*, Science Advances, 2025。数据 doi:10.5683/SP3/IIVGOB，CC BY 4.0。
+</script>
+<script type="text/plain" id="a-st">**结论**：3 个假设里，H1 和 H3 得到支持，H2 没有。
+
+| 假设 | 检验 | 结果 | 判断 |
+|---|---|---|---|
+| H1 对侧 μ-ERD 越强，分类准确率越高 | Spearman 相关 + 置换检验 | ρ = 0.77，p = 0.021 | 支持 |
+| H2 感觉运动网络模块化越高，准确率越高 | Spearman 相关 + 置换检验 | ρ = 0.23，p = 0.56 | 不支持 |
+| H3 个体差异在一次实验内稳定 | 前后半程组内相关 | ICC = 0.81 | 支持 |
+
+**结论边界**：只有 9 名被试，相关系数的置信区间很宽；分类准确率是离线指标，不等于在线控制表现。
+</script>
+<script type="text/plain" id="f-st-plan"># 研究计划：个体差异、脑网络组织与运动想象表现
+
+## 研究问题
+
+个体差异、感觉运动网络组织和运动想象表现之间有什么关系？
+
+## 假设与任务
+
+- **H1 · 对侧 μ-ERD 越强的被试，分类准确率越高**
+  - T1 计算每名被试 C3 / C4 的对侧 μ-ERD 强度
+  - T2 CSP + LDA 做 10 折交叉验证，得到每人的分类准确率
+  - T3 Spearman 相关，置换检验 10,000 次
+- **H2 · 感觉运动网络的模块化程度越高，分类准确率越高**
+  - T4 计算 22 通道 μ 频段相干矩阵
+  - T5 计算加权模块度 Q
+  - T6 与分类准确率做 Spearman 相关，置换检验
+- **H3 · 个体差异在一次实验内是稳定的**
+  - T7 前后半程分别计算 μ-ERD，求组内相关系数（ICC）
+
+## 审核意见（已采纳）
+
+1. H2 改用加权模块度，避免阈值选择影响结论。
+2. 只有 9 名被试，相关分析加置换检验。
+
+## 产出
+
+`figures/erd_accuracy.png`、`stats.csv`、`report.md`、`report.pdf`
+</script>
+<script type="text/plain" id="f-st-code">"""个体差异、脑网络组织与运动想象表现"""
+from pathlib import Path
+import numpy as np
+from scipy import stats
+from mne.decoding import CSP
+from sklearn.discriminant_analysis import LinearDiscriminantAnalysis
+from sklearn.model_selection import cross_val_score
+from sklearn.pipeline import make_pipeline
+
+from features import mu_erd, mu_coherence, weighted_modularity, icc
+
+DATA = Path("data/mi_eeg_demo")
+
+
+def perm_spearman(x, y, n=10_000, seed=0):
+    rho = stats.spearmanr(x, y)[0]
+    rng = np.random.default_rng(seed)
+    null = [stats.spearmanr(x, rng.permutation(y))[0] for _ in range(n)]
+    return rho, (np.abs(null) >= abs(rho)).mean()
+
+
+erd, acc, q, halves = [], [], [], []
+for f in sorted(DATA.glob("sub-*.npz")):
+    d = np.load(f)
+    erd.append(mu_erd(d["X"], d["y"]))                          # H1
+    clf = make_pipeline(CSP(4), LinearDiscriminantAnalysis())
+    acc.append(cross_val_score(clf, d["X"], d["y"], cv=10).mean())
+    q.append(weighted_modularity(mu_coherence(d["X"])))         # H2
+    half = len(d["y"]) // 2
+    halves.append([mu_erd(d["X"][:half], d["y"][:half]), mu_erd(d["X"][half:], d["y"][half:])])
+
+print("H1", perm_spearman(erd, acc))
+print("H2", perm_spearman(q, acc))
+print("H3 ICC", icc(np.array(halves)))
+</script>
+<script type="text/plain" id="f-st-stats">hypothesis,test,statistic,value,p,verdict
+H1,spearman_perm,rho,0.77,0.021,supported
+H2,spearman_perm,rho,0.23,0.56,not_supported
+H3,icc_3_1,icc,0.81,,supported
+</script>
+<script type="text/plain" id="f-st-report"># 个体差异、脑网络组织与运动想象表现
+
+## 摘要
+
+在 9 名被试的运动想象 EEG 中检验了 3 个假设。对侧 μ-ERD 越强的被试分类准确率越高（H1，ρ = 0.77，p = 0.021）；感觉运动网络的加权模块度与准确率没有显著相关（H2，ρ = 0.23，p = 0.56）；μ-ERD 的个体差异在前后半程之间稳定（H3，ICC = 0.81）。
+
+## 方法
+
+研究问题先由规划角色拆成 3 个假设和 7 个任务，审核角色提出 2 条修改意见后定稿。μ-ERD 取 C3 / C4 在 0.5–3.5 s 相对基线的功率变化；分类准确率用 CSP + LDA 10 折交叉验证；网络指标为 22 通道 μ 频段相干矩阵的加权模块度。相关分析用 Spearman 系数，置换检验 10,000 次。
+
+## 结果
+
+![图 1 · 每名被试的对侧 μ-ERD 强度与分类准确率](fig:scatter)
+
+| 假设 | 结果 | 判断 |
+|---|---|---|
+| H1 | ρ = 0.77，p = 0.021 | 支持 |
+| H2 | ρ = 0.23，p = 0.56 | 不支持 |
+| H3 | ICC = 0.81 | 支持 |
+<<<page>>>
+## 结论边界与局限
+
+- 只有 9 名被试，相关系数的置信区间很宽，H2 的阴性结果可能来自检验效力不足。
+- 分类准确率是离线指标，不等于在线控制表现。
+
+## 参考文献
+
+1. 运动想象 EEG 中对侧 μ/β 去同步化的个体差异。文献库 ID `e3b4c902…7d55`，DOI 10.0000/example.e
+2. 神经反馈训练对运动想象 BCI 表现的影响：随机对照研究。文献库 ID `7a21d6e8…b1c0`，DOI 10.0000/example.f
+</script>
 
 <script>
 const LOGO="data:image/png;base64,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";
@@ -775,11 +1162,48 @@ function fig(id){const ax='font-family:Helvetica,Arial,sans-serif;font-size:11px
     let s=`<svg viewBox="0 0 520 300" width="520" height="300" xmlns="http://www.w3.org/2000/svg" style="${ax}"><rect width="520" height="300" fill="#fff"/><text x="260" y="22" text-anchor="middle" style="font-size:13px;font-weight:bold">两组比较的统计功效（d = 0.8，α = 0.05 双侧）</text>`;
     [0,.2,.4,.6,.8,1].forEach(p=>s+=`<line x1="70" x2="470" y1="${Y(p)}" y2="${Y(p)}" stroke="#e6e6e6"/><text x="62" y="${Y(p)+4}" text-anchor="end">${p.toFixed(1)}</text>`);[10,20,30,40,50].forEach(n=>s+=`<text x="${X(n)}" y="278" text-anchor="middle">${n}</text>`);
     return s+`<line x1="70" x2="470" y1="${Y(.8)}" y2="${Y(.8)}" stroke="#df8600" stroke-dasharray="5 4"/><polyline points="${pts}" fill="none" stroke="#5a55d8" stroke-width="2.5"/><line x1="${X(26)}" x2="${X(26)}" y1="${Y(.8)}" y2="260" stroke="#df8600" stroke-dasharray="5 4"/><circle cx="${X(26)}" cy="${Y(.8)}" r="4.5" fill="#df8600"/><text x="${X(26)+8}" y="${Y(.8)+18}">n = 26 / 组</text><text x="270" y="294" text-anchor="middle">每组样本量</text></svg>`;}
+  if(id==='coassign'){let x=3,rnd=()=>(x=(x*16807)%2147483647)/2147483647;const sz=[17,16,18,14],N=65,mod=[];sz.forEach((n,k)=>{for(let i=0;i<n;i++)mod.push(k);});
+    const X0=150,Y0=36,C=3.75,W=N*C,col=v=>{const t=Math.max(0,Math.min(1,v));return `rgb(${Math.round(250-200*t)},${Math.round(250-205*t)},${Math.round(253-95*t)})`;};
+    const M=Array.from({length:N},()=>[]);for(let i=0;i<N;i++)for(let j=0;j<=i;j++){const v=i===j?1:mod[i]===mod[j]?.62+rnd()*.36:(Math.abs(mod[i]-mod[j])===1&&rnd()<.22)?.2+rnd()*.3:rnd()*.16;M[i][j]=v;M[j][i]=v;}
+    let s=`<svg viewBox="0 0 520 300" width="520" height="300" xmlns="http://www.w3.org/2000/svg" style="${ax}"><rect width="520" height="300" fill="#fff"/><text x="${X0+W/2}" y="22" text-anchor="middle" style="font-size:13px;font-weight:bold">结构连接共分配概率矩阵</text><g shape-rendering="crispEdges">`;
+    for(let i=0;i<N;i++)for(let j=0;j<N;j++)s+=`<rect x="${(X0+j*C).toFixed(2)}" y="${(Y0+i*C).toFixed(2)}" width="${C+.3}" height="${C+.3}" fill="${col(M[i][j])}"/>`;s+='</g>';
+    const MC=['#e5484d','#df8600','#12a05a','#2fb8cf'];let off=0;sz.forEach((n,k)=>{s+=`<rect x="${X0+off*C}" y="${Y0+off*C}" width="${n*C}" height="${n*C}" fill="none" stroke="${MC[k]}" stroke-width="2.4"/><text x="${X0+W+8}" y="${Y0+(off+n/2)*C+4}" style="font-size:10px;fill:${MC[k]};font-weight:bold">M${k+1}</text>`;off+=n;});
+    const ps=[],nd=(lo,hi)=>{if(hi-lo===1)return {y:Y0+(lo+.5)*C,x:X0-3};const m=(lo+hi)>>1,a=nd(lo,m),b=nd(m,hi),xx=X0-3-(4+Math.log2(hi-lo)*7);ps.push(`M${a.x} ${a.y}H${xx}V${b.y}H${b.x}`);return {y:(a.y+b.y)/2,x:xx};},jn=(a,b,xx)=>{ps.push(`M${a.x} ${a.y}H${xx}V${b.y}H${b.x}`);return {y:(a.y+b.y)/2,x:xx};};
+    let o=0;const tops=sz.map(n=>{const t=nd(o,o+n);o+=n;return t;});const L=jn(tops[0],tops[1],X0-62),R=jn(tops[2],tops[3],X0-58),root=jn(L,R,X0-104);ps.push(`M${root.x} ${root.y}H${root.x-10}`);
+    s+=`<path d="${ps.join('')}" fill="none" stroke="#4a4f63" stroke-width=".8"/>`;
+    for(let k=0;k<=20;k++)s+=`<rect x="452" y="${(Y0+(20-k)*W/21).toFixed(1)}" width="12" height="${(W/21+.5).toFixed(1)}" fill="${col(k/20)}"/>`;
+    return s+`<text x="470" y="${Y0+8}">1.0</text><text x="470" y="${Y0+W}">0.0</text><text x="500" y="${Y0+W/2}" transform="rotate(90 500 ${Y0+W/2})" text-anchor="middle">共分配概率</text><text x="${X0+W/2}" y="295" text-anchor="middle" style="font-size:10px;fill:#777">65 个脑区 · γ = 0.7–2.2 · Louvain 10,000 次 · Ward 聚类</text></svg>`;}
+  if(id==='atlas'){let x=5,rnd=()=>(x=(x*16807)%2147483647)/2147483647;const pal=t=>{const a=[[59,47,158],[200,70,122],[249,211,74]],u=Math.max(0,Math.min(1,t))*2,i=Math.min(1,Math.floor(u)),f=u-i,c=a[i].map((v,k)=>Math.round(v+(a[i+1][k]-v)*f));return `rgb(${c})`;};
+    const inside=(p,E)=>E.some(e=>((p[0]-e[0])/e[2])**2+((p[1]-e[1])/e[3])**2<.8);
+    const panel=(E,n,mirror,cx)=>{const pts=[];while(pts.length<n){const p=[E.bx+rnd()*E.bw,E.by+rnd()*E.bh];if(inside(p,E.e)&&(!mirror||p[0]<cx))pts.push(p);}const all=mirror?pts.concat(pts.map(p=>[2*cx-p[0],p[1]])):pts;let s=E.e.map(e=>`<ellipse cx="${e[0]}" cy="${e[1]}" rx="${e[2]}" ry="${e[3]}" fill="url(#ab)"/>`).join('');const ed=[];
+      for(let i=0;i<all.length;i++)for(let j=i+1;j<all.length;j++){const d=Math.hypot(all[i][0]-all[j][0],all[i][1]-all[j][1]),w=rnd()**2*(1-Math.min(1,d/150));if(w>.16)ed.push([i,j,w]);}
+      ed.sort((a,b)=>a[2]-b[2]).forEach(([i,j,w])=>s+=`<line x1="${all[i][0].toFixed(1)}" y1="${all[i][1].toFixed(1)}" x2="${all[j][0].toFixed(1)}" y2="${all[j][1].toFixed(1)}" stroke="${pal(w/.75)}" stroke-width="${(.5+w*1.6).toFixed(2)}" stroke-opacity=".85"/>`);
+      return s+all.map(p=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="1.7" fill="#eef0ff"/>`).join('');};
+    const XY={bx:40,by:50,bw:130,bh:230,e:[[105,82,30,24],[82,132,27,32],[128,132,27,32],[105,182,34,15],[105,232,20,40]]},XZ={bx:218,by:110,bw:280,bh:110,e:[[258,168,24,20],[322,150,44,30],[386,160,24,18],[440,174,50,20]]};
+    let s=`<svg viewBox="0 0 520 300" width="520" height="300" xmlns="http://www.w3.org/2000/svg" style="${ax}"><defs><radialGradient id="ab" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#6a7090"/><stop offset="1" stop-color="#2a2f45"/></radialGradient></defs><rect width="520" height="300" fill="#fff"/><text x="260" y="20" text-anchor="middle" style="font-size:13px;font-weight:bold">结构连接网络叠加到斑马鱼脑图谱</text>`;
+    s+=`<rect x="20" y="40" width="170" height="250" rx="6" fill="#0f1220"/><text x="28" y="56" style="fill:#c9cde3;font-size:10px">俯视（XY）</text>`+panel(XY,26,true,105);
+    s+=`<rect x="208" y="96" width="300" height="140" rx="6" fill="#0f1220"/><text x="216" y="112" style="fill:#c9cde3;font-size:10px">侧视（XZ）</text>`+panel(XZ,40,false);
+    for(let k=0;k<40;k++)s+=`<rect x="${(300+k*5).toFixed(1)}" y="258" width="5.4" height="9" fill="${pal(k/39)}"/>`;
+    return s+`<text x="292" y="266" text-anchor="end">弱</text><text x="508" y="266">强</text><text x="400" y="284" text-anchor="middle">SC 强度</text></svg>`;}
+  if(id==='tree'){const node=(x,y,w,t,f,st,c)=>`<rect x="${x-w/2}" y="${y}" width="${w}" height="30" rx="8" fill="${f}" stroke="${st}"/><text x="${x}" y="${y+19}" text-anchor="middle" style="font-family:Helvetica,Arial,sans-serif;font-size:12px;font-weight:600;fill:${c}">${t}</text>`,link=(x1,y1,x2,y2)=>`<path d="M${x1} ${y1} C${x1} ${(y1+y2)/2} ${x2} ${(y1+y2)/2} ${x2} ${y2}" fill="none" stroke="#b9bde0" stroke-width="1.6"/>`;
+    const H=[[110,3],[260,3],[410,1]];let s='<svg viewBox="0 0 520 300" xmlns="http://www.w3.org/2000/svg"><rect width="520" height="300" fill="#f7f8fe"/>';
+    H.forEach(([hx,n],i)=>{s+=link(260,74,hx,124);for(let k=0;k<n;k++){const tx=hx+(k-(n-1)/2)*54;s+=link(hx,154,tx,208);}});
+    s+=node(260,44,130,'研究问题','#5a55d8','#5a55d8','#fff');H.forEach(([hx,n],i)=>{s+=node(hx,124,96,'H'+(i+1),'#fff','#c9c6f5','#3b37a8');for(let k=0;k<n;k++){const tx=hx+(k-(n-1)/2)*54;s+=`<rect x="${tx-23}" y="208" width="46" height="22" rx="11" fill="#e9f7f9" stroke="#9bd8e2"/><text x="${tx}" y="223" text-anchor="middle" style="font-family:Helvetica,Arial,sans-serif;font-size:10px;fill:#1d7f90">T${[0,3,6][i]+k+1}</text>`;}});
+    return s+'</svg>';}
+  if(id==='scatter'){const P=[[0.8,64],[1.3,58],[1.6,61],[1.9,75],[2.2,69],[2.6,91],[2.9,72],[3.3,86],[3.7,80]],X=v=>70+(v-.5)*120,Y=v=>260-(v-50)*5;const n=P.length,mx=P.reduce((a,p)=>a+p[0],0)/n,my=P.reduce((a,p)=>a+p[1],0)/n,b=P.reduce((a,p)=>a+(p[0]-mx)*(p[1]-my),0)/P.reduce((a,p)=>a+(p[0]-mx)**2,0),a0=my-b*mx;
+    let s=`<svg viewBox="0 0 520 300" width="520" height="300" xmlns="http://www.w3.org/2000/svg" style="${ax}"><rect width="520" height="300" fill="#fff"/><text x="260" y="22" text-anchor="middle" style="font-size:13px;font-weight:bold">H1 · μ-ERD 强度与分类准确率（9 名被试）</text>`;
+    [50,60,70,80,90,100].forEach(v=>s+=`<line x1="70" x2="470" y1="${Y(v)}" y2="${Y(v)}" stroke="#e6e6e6"/><text x="62" y="${Y(v)+4}" text-anchor="end">${v}%</text>`);[1,2,3,4].forEach(v=>s+=`<text x="${X(v)}" y="278" text-anchor="middle">${v}</text>`);
+    s+=`<line x1="${X(.6)}" y1="${Y(a0+b*.6)}" x2="${X(3.9)}" y2="${Y(a0+b*3.9)}" stroke="#5a55d8" stroke-width="2" stroke-dasharray="6 4"/>`;P.forEach(p=>s+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="6" fill="#2fb8cf" fill-opacity=".85" stroke="#fff" stroke-width="1.5"/>`);
+    return s+`<text x="90" y="56" style="font-size:12px">ρ = 0.77，置换检验 p = 0.021</text><text x="270" y="296" text-anchor="middle">对侧 μ-ERD 强度（dB，取绝对值）</text><text x="20" y="150" transform="rotate(-90 20 150)" text-anchor="middle">分类准确率</text></svg>`;}
   if(id==='net'){let x=11,rnd=()=>(x=(x*16807)%2147483647)/2147483647;const n=Array.from({length:26},(_,i)=>[30+rnd()*460,22+rnd()*250,i<4]);let s='<svg viewBox="0 0 520 300" xmlns="http://www.w3.org/2000/svg"><rect width="520" height="300" fill="#f7f8fe"/>';n.forEach((a,i)=>n.forEach((b,j)=>{if(j>i&&Math.hypot(a[0]-b[0],a[1]-b[1])<120)s+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#9aa3d8" stroke-opacity=".5"/>`;}));n.forEach(a=>s+=`<circle cx="${a[0]}" cy="${a[1]}" r="${a[2]?11:5}" fill="${a[2]?'#5a55d8':'#2fb8cf'}" fill-opacity="${a[2]?1:.75}"/>`);return s+'</svg>';}
   if(id==='cursor'){let s='<svg viewBox="0 0 520 300" xmlns="http://www.w3.org/2000/svg"><rect width="520" height="300" fill="#f7f8fe"/>';for(let k=0;k<8;k++){const a=k*Math.PI/4,x=260+110*Math.cos(a),y=150+110*Math.sin(a);s+=`<circle cx="${x}" cy="${y}" r="16" fill="none" stroke="#c9cde3" stroke-width="2"/>`;}s+='<circle cx="370" cy="150" r="16" fill="#2fb8cf" fill-opacity=".2" stroke="#2fb8cf" stroke-width="2"/><path d="M260 150 L366 150" stroke="#5a55d8" stroke-width="3" stroke-dasharray="6 5" fill="none"/><path d="M260 150 C300 120 330 190 360 140 S400 170 384 158 S360 138 372 152" stroke="#e5484d" stroke-width="3" fill="none"/><circle cx="260" cy="150" r="6" fill="#161a2e"/><text x="40" y="250" style="font:13px Helvetica,Arial;fill:#5a55d8">离线解码：r = 0.82</text><text x="330" y="250" style="font:13px Helvetica,Arial;fill:#e5484d">闭环：过冲、难停住</text></svg>';return s;}
   return '';}
 const thumb=id=>fig(id).replace('<svg ','<svg preserveAspectRatio="xMidYMid slice" ');
-function decoSVG(){let x=7,rnd=()=>(x=(x*48271)%2147483647)/2147483647;const n=Array.from({length:34},()=>[rnd()*720,rnd()*460]);let s='<svg class="deco" viewBox="0 0 720 460" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="dg" cx="70%" cy="20%" r="70%"><stop offset="0" stop-color="#5a55d8" stop-opacity=".55"/><stop offset="1" stop-color="#2fb8cf" stop-opacity="0"/></radialGradient></defs>';n.forEach((a,i)=>n.forEach((b,j)=>{const d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(j>i&&d<130)s+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="url(#dg)" stroke-width="1"/>`;}));n.forEach(a=>s+=`<circle cx="${a[0]}" cy="${a[1]}" r="2.6" fill="url(#dg)"/>`);return s+'</svg>';}
+function decoSVG(){const W=760,H=480,N=28;let s=`<svg class="deco" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="dl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5a55d8" stop-opacity="0"/><stop offset=".5" stop-color="#6a64e0" stop-opacity=".5"/><stop offset="1" stop-color="#2fb8cf" stop-opacity=".65"/></linearGradient><radialGradient id="dg1" cx="64%" cy="30%" r="42%"><stop offset="0" stop-color="#8f8af0" stop-opacity=".24"/><stop offset="1" stop-color="#8f8af0" stop-opacity="0"/></radialGradient><radialGradient id="dg2" cx="90%" cy="62%" r="34%"><stop offset="0" stop-color="#5fd3e4" stop-opacity=".2"/><stop offset="1" stop-color="#5fd3e4" stop-opacity="0"/></radialGradient><linearGradient id="dmg" x1="0" y1="1" x2=".75" y2=".1"><stop offset="0" stop-color="#000"/><stop offset=".42" stop-color="#000"/><stop offset=".78" stop-color="#fff"/></linearGradient><mask id="dmk"><rect width="${W}" height="${H}" fill="url(#dmg)"/></mask></defs><rect width="${W}" height="${H}" fill="url(#dg1)"/><rect width="${W}" height="${H}" fill="url(#dg2)"/><g mask="url(#dmk)">`;
+  const yAt=(u,t,k)=>{const cy=250-215*u+30*Math.sin(u*3.2),sp=8+165*Math.pow(Math.abs(u-.55),1.55);return cy+t*sp*2+5*Math.sin(u*8.5+k*.55)*(1-.4*u);};
+  for(let k=0;k<N;k++){const t=k/(N-1)-.5;let p='';for(let x=250;x<=W+20;x+=12){const u=(x-250)/(W-230);p+=`${x},${yAt(u,t,k).toFixed(1)} `;}s+=`<polyline points="${p}" fill="none" stroke="url(#dl)" stroke-width="${(.6+.7*(1-Math.abs(t)*2)).toFixed(2)}" stroke-opacity="${(.35+.55*(1-Math.abs(t)*2)).toFixed(2)}" stroke-linejoin="round"/>`;}
+  [[.62,-.38,3],[.74,.12,9],[.86,-.1,15],[.55,.3,21],[.93,.36,25]].forEach(([u,t,k])=>{const cx=250+u*(W-230),cy=yAt(u,t,k);s+=`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="9" fill="#5a55d8" fill-opacity=".08"/><circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="2.6" fill="#5a55d8" fill-opacity=".6"/>`;});
+  return s+'</g></svg>';}
 
 /* ========== 内置内容 ========== */
 const CATS=['多模态神经信号记录','柔性/植入式电极','运动与语言神经解码','非侵入式交互','临床转化'];
@@ -810,19 +1234,37 @@ art('results/mi-eeg/figures/mu_power_contrast.png',{kind:'fig',fig:'contrast',la
 art('results/mi-eeg/report.md',{kind:'md',id:'f-report',label:'研究报告',grp:'报告'});art('results/mi-eeg/report.pdf',{kind:'pdf',id:'f-report',label:'研究报告 PDF',grp:'报告'});
 art('results/mi-eeg-h2/plan.md',{kind:'md',id:'f-h-plan',label:'第 2 轮计划',grp:'计划'});art('results/mi-eeg-h2/code/power_analysis.py',{kind:'code',id:'f-h-power',label:'功效分析代码',grp:'代码与数据'});art('results/mi-eeg-h2/figures/power_curve.png',{kind:'fig',fig:'power',label:'功效曲线',grp:'图表'});
 art('results/mi-eeg-h2/report.md',{kind:'md',id:'f-h-report',label:'假设与实验方案',grp:'报告'});art('results/mi-eeg-h2/report.pdf',{kind:'pdf',id:'f-h-report',label:'假设与实验方案 PDF',grp:'报告'});
+art('results/zf-sc-modules/plan.md',{kind:'md',id:'f-zm-plan',label:'研究计划',grp:'计划'});art('results/zf-sc-modules/code/modules.py',{kind:'code',id:'f-zm-code',label:'分析代码',grp:'代码与数据'});art('results/zf-sc-modules/modules.csv',{kind:'code',id:'f-zm-csv',label:'模块标签',grp:'代码与数据'});art('results/zf-sc-modules/figures/coassignment_modules.png',{kind:'fig',fig:'coassign',label:'图 1 · 共分配矩阵与模块',grp:'图表'});art('results/zf-sc-modules/report.md',{kind:'md',id:'f-zm-report',label:'研究报告',grp:'报告'});art('results/zf-sc-modules/report.pdf',{kind:'pdf',id:'f-zm-report',label:'研究报告 PDF',grp:'报告'});
+art('results/zf-sc-atlas/plan.md',{kind:'md',id:'f-za-plan',label:'研究计划',grp:'计划'});art('results/zf-sc-atlas/code/atlas_overlay.py',{kind:'code',id:'f-za-code',label:'作图代码',grp:'代码与数据'});art('results/zf-sc-atlas/figures/sc_atlas_overlay.png',{kind:'fig',fig:'atlas',label:'图 1 · 脑图谱网络叠加',grp:'图表'});art('results/zf-sc-atlas/report.md',{kind:'md',id:'f-za-report',label:'研究报告',grp:'报告'});art('results/zf-sc-atlas/report.pdf',{kind:'pdf',id:'f-za-report',label:'研究报告 PDF',grp:'报告'});
+art('results/mi-variability/plan.md',{kind:'md',id:'f-st-plan',label:'研究计划',grp:'计划'});art('results/mi-variability/code/analysis.py',{kind:'code',id:'f-st-code',label:'分析代码',grp:'代码与数据'});art('results/mi-variability/stats.csv',{kind:'code',id:'f-st-stats',label:'统计结果',grp:'代码与数据'});art('results/mi-variability/figures/erd_accuracy.png',{kind:'fig',fig:'scatter',label:'图 1 · μ-ERD 与准确率',grp:'图表'});art('results/mi-variability/report.md',{kind:'md',id:'f-st-report',label:'研究报告',grp:'报告'});art('results/mi-variability/report.pdf',{kind:'pdf',id:'f-st-report',label:'研究报告 PDF',grp:'报告'});
 const ART_IC={md:['file','#eeeffd','#5a55d8'],pdf:['file','#fdecec','#e5484d'],code:['code','#e9f7f9','#1d97ab'],fig:['chart','#eaf6ef','#12a05a']};
-const MODES={ask:['快速问答','讨论、解释、查文献，不运行分析'],std:['标准研究','制定计划、运行分析、写报告'],deep:['深度研究','多轮推进，每轮按结果决定是否继续，最多 3 轮']};
-const CONFIRMS={confirm:['请求确认','计划生成后停下来，等你批准再执行'],auto:['自动执行','不停顿，从计划一直跑到报告'],planonly:['只出计划','生成计划后停止，不执行']};
-const MODELS=[['Sage-A1.5','本地部署 · 256K 上下文'],['Claude Sonnet 5','外部 API']];
-const PROMPT={lit:'从本地 BCI 文献库检索侵入式脑机接口（iBCI）研究，选取 3 篇相关论文，列出题名、文献库 ID 和 DOI，简要梳理研究范式、算法、应用与挑战。',qa:'为什么离线运动轨迹的解码相关系数较高，闭环光标控制仍可能表现较差？',analysis:'比较左、右手运动想象时 C3/C4 的 μ 节律（8–13 Hz）功率差异，画出信号对比图和通道相关性热图，标注统计显著性，并生成报告。',hypo:'结合「运动想象 μ 节律对比」的分析结论和相关文献，提出 3 个可检验的科学假设。'};
-const EXAMPLES=[{k:'lit',lab:'文献调研',t:'侵入式 BCI 研究梳理',d:'检索本地文献库，选 3 篇代表论文，按范式、算法、应用、挑战归纳',tags:['iBCI','运动解码','言语假体'],fig:'net',set:{mode:'std'}},
- {k:'qa',lab:'交互问答',t:'离线解码好，闭环为何差',d:'从评估指标、实验范式和关键瓶颈三层解释，附文献依据',tags:['闭环控制','解码器','评估指标'],fig:'cursor',set:{mode:'ask'}},
- {k:'analysis',lab:'数据分析',t:'运动想象 μ 节律对比',d:'左右手想象时 C3/C4 的 μ 功率差异，出图、统计检验和报告',tags:['EEG','ERD','配对 t 检验'],fig:'contrast',set:{mode:'std',confirm:'confirm',data:['mi_eeg_demo']}},
- {k:'hypo',lab:'假设生成',t:'神经反馈增强 μ-ERD',d:'基于已有结论提出 3 个假设，为选定假设设计对照实验并估算样本量',tags:['深度研究','实验设计','统计功效'],fig:'power',set:{mode:'deep'}}];
+/* 模型接入：照端砚·生命科学「模型接入」。管的是一批模型系列（服务商 + 凭证 + 模型），不是一组全局设置。
+   原型里 API Key 只记「已填」，不保存填进来的值。 */
+const PROVS=[
+  {id:'intern',n:'书生 Intern',base:'https://chat.intern-ai.org.cn/api/v1',mk:'书'},
+  {id:'qwen',n:'Qwen',base:'https://openrouter.ai/api/v1',mk:'Q'},
+  {id:'deepseek',n:'DeepSeek',base:'https://api.deepseek.com',mk:'D',seed:['deepseek-flash','deepseek-v4-pro']},
+  {id:'gemini',n:'Gemini',base:'https://generativelanguage.googleapis.com/v1beta/openai',mk:'G'},
+  {id:'claude',n:'Claude',base:'https://api.anthropic.com/v1',mk:'C'},
+  {id:'custom',n:'自定义',base:'',mk:'＋'}];
+const provOf=id=>PROVS.find(p=>p.id===id)||PROVS[PROVS.length-1];
+const MSERIES=[
+  {id:'builtin',prov:'builtin',builtin:true,models:[{name:'Sage-A1.5',st:'na',note:'本地部署 · 256K 上下文'}]},
+  {id:'ms-ds',prov:'deepseek',label:'课题组共享',base:'https://api.deepseek.com',st:'ok',at:Date.now()-2*864e5,hasKey:true,models:[{name:'deepseek-flash',st:'ok'},{name:'deepseek-v4-pro',st:'ok'}]},
+  {id:'ms-qw',prov:'qwen',label:'个人试用',base:'https://openrouter.ai/api/v1',st:'untested',at:Date.now()-5*36e5,hasKey:true,models:[{name:'qwen3-8b',st:'untested'}]}];
+const msName=x=>x.builtin?'平台内置':(x.sname||provOf(x.prov).n);
+const msFind=id=>MSERIES.find(x=>x.id===id);
+/* 输入框里能选的：平台内置 + 测试通过的外部模型 */
+const usableModels=()=>MSERIES.flatMap(x=>x.models.filter(m=>x.builtin||m.st==='ok').map(m=>({sid:x.id,name:m.name,desc:x.builtin?m.note:(x.label&&x.label!==msName(x)?msName(x)+' · '+x.label:msName(x))})));
+function modelOk(cs){if(!usableModels().some(m=>m.sid===cs.msid&&m.name===cs.model)){cs.msid='builtin';cs.model='Sage-A1.5';}}
+const PROMPT={lit:'从本地 BCI 文献库检索侵入式脑机接口（iBCI）研究，选取 3 篇相关论文，列出题名、文献库 ID 和 DOI，简要梳理研究范式、算法、应用与挑战。',qa:'为什么离线运动轨迹的解码相关系数较高，闭环光标控制仍可能表现较差？',analysis:'比较左、右手运动想象时 C3/C4 的 μ 节律（8–13 Hz）功率差异，画出信号对比图和通道相关性热图，标注统计显著性，并生成报告。',hypo:'结合「运动想象 μ 节律对比」的分析结论和相关文献，提出 3 个可检验的科学假设。',zfmod:'用层级共识算法识别斑马鱼结构连接（SC）网络模块：先用迭代 Louvain 模块度优化生成 SC 共分配概率矩阵，再对它做 Ward 层级聚类得到模块标签。在矩阵上用粗边框标出 4 个模块，并在矩阵左侧画出树状图。分析使用 SC_matrix_directed_terminals_expanded.npy，分析前按 excluded_regions.npy 剔除对应脑区。',zfatlas:'把斑马鱼结构连接（SC）网络画到脑图谱上：用 SC_matrix_undirected_terminals_expanded.npy 构建双侧 SC 矩阵，剔除 excluded_regions.npy 中的脑区（两侧都要剔除），从图谱文件夹读取左右脑区质心并对齐到俯视和侧视投影图，再叠加网络，边按 SC 强度着色。',study:'研究个体差异、脑网络组织与行为表现之间的关系。'};
+const EXAMPLES=[{k:'zfmod',lab:'数据分析',t:'斑马鱼结构连接模块',d:'迭代 Louvain 生成共分配矩阵，Ward 层级聚类划出 4 个模块，矩阵左侧画树状图',tags:['斑马鱼','结构连接','层级聚类'],fig:'coassign',set:{data:['zebrafish_sc']}},
+ {k:'zfatlas',lab:'数据可视化',t:'结构连接网络叠加到脑图谱',d:'构建双侧结构连接矩阵，叠加到斑马鱼脑的俯视和侧视投影上，边按连接强度着色',tags:['斑马鱼','脑图谱','网络可视化'],fig:'atlas',set:{data:['zebrafish_sc']}},
+ {k:'study',lab:'研究规划',t:'个体差异、脑网络与行为',d:'把开放问题拆成可检验的假设和任务，你审核计划后执行，最后生成研究报告',tags:['研究规划','运动想象 EEG','假设检验'],fig:'tree',set:{data:['mi_eeg_demo']}}];
 
 /* ========== 状态 ========== */
-const state={view:'home',cur:null,speed:1,user:{name:'Zhexian',email:'zhexian@example.com'},prefs:{mode:'std',confirm:'confirm',model:'Sage-A1.5',deep:false,thinkOpen:false},draft:null,side:'arts',sideOpen:false,dataTab:'custom',dataSub:null,libQ:'',libCat:'',libGit:false,libK:10,libRes:null,lastSearch:0,skTab:'all',skQ:'',hisQ:'',hisF:'all',navMini:false,webSearch:true};
-const newDraft=()=>({mode:state.prefs.mode,confirm:state.prefs.confirm,model:state.prefs.model,deep:state.prefs.deep,sources:{lit:true,web:state.webSearch},data:[],refs:[]});
+const state={view:'home',cur:null,speed:1,user:{name:'Zhexian',email:'zhexian@example.com'},prefs:{model:'Sage-A1.5',msid:'builtin',thinkOpen:false},draft:null,side:'arts',sideOpen:false,dataTab:'custom',dataSub:null,libQ:'',libCat:'',libGit:false,libK:10,libRes:null,lastSearch:0,skTab:'all',skQ:'',hisQ:'',hisF:'all',navMini:false,webSearch:true};
+const newDraft=()=>({model:state.prefs.model,msid:state.prefs.msid,sources:{lit:true,web:state.webSearch},data:[],refs:[]});
 state.draft=newDraft();
 const researches=[];let rid=0;
 function mkR(o){const r=Object.assign({id:'r'+(++rid),title:'新研究',status:'idle',updated:Date.now(),arts:[],cites:new Set(),ctx:6200,turns:0,queue:[],cont:null,chips:null,pending:null,abort:false},newDraft(),o);r.el=h('div',{class:'thread'});researches.unshift(r);return r;}
@@ -837,11 +1279,12 @@ function renderNav(){const nav=$('#nav');nav.className='nav'+(state.navMini?' mi
   <button class="nv mini-only${state.view==='history'?' sel':''}" data-act="go" data-v="history" title="全部研究">${I('clock',18)}</button></div>
   <div class="nav-sec"><span>最近研究</span><button class="sec-link${state.view==='history'?' sel':''}" data-act="go" data-v="history">全部研究${I('chevR',13)}</button></div><div class="recent">${rec.length?rec.map(r=>`<div class="rc${state.view==='research'&&state.cur===r?' sel':''}" data-act="openR" data-id="${r.id}" title="${esc(r.title)}"><span class="st">${r.status==='running'?`<span class="spin" style="display:grid;color:var(--acc)">${I('loader',12)}</span>`:(r.status==='waiting'||r.status==='reply')?'<span class="dot"></span>':''}</span><span class="t">${esc(r.title)}</span><button class="ib" data-act="rMenu" data-id="${r.id}" title="更多">${I('more',14)}</button></div>`).join(''):'<div class="rc-empty">暂无研究</div>'}
   </div>
+  <div class="nav-bot"><button class="nv${state.view==='models'?' sel':''}" data-act="go" data-v="models" title="模型接入">${I('cpu',18)}<span>模型接入</span></button></div>
   <div class="user"><div class="avatar" data-act="userMenu" style="cursor:pointer">${esc(state.user.name[0].toUpperCase())}</div><span class="nm">${esc(state.user.name)}</span><button class="ib keep" data-act="userMenu" title="更多">${I('more',17)}</button></div>`;if(nav._h!==html){nav._h=html;nav.innerHTML=html;}}
 
 /* ========== 路由 ========== */
-function go(view,arg){if(view==='data'&&state.view!=='data')state.dataSub=null;const changed=state.view!==view||(view==='research'&&state.cur!==arg);state.view=view;if(view==='research')state.cur=arg;closeDD();renderNav();const m=$('#main');m.innerHTML='';
-  if(view==='home')m.append(vHome());else if(view==='research')m.append(vResearch(arg));else if(view==='data')m.append(vData());else if(view==='skills')m.append(vSkills());else if(view==='history')m.append(vHistory());else if(view==='profile')m.append(vProfile());if(changed&&m.firstElementChild)fx(m.firstElementChild,'enter');}
+function go(view,arg){if(view==='data'&&state.view!=='data')state.dataSub=null;const changed=state.view!==view||(view==='research'&&state.cur!==arg);state.view=view;if(view==='research')state.cur=arg;const hs=view==='research'?'#/research/'+arg.id:view==='home'?'':'#/'+view;if((location.hash||'')!==hs&&!state.routing)history.pushState(null,'',hs||location.pathname+location.search);closeDD();renderNav();const m=$('#main');m.innerHTML='';
+  if(view==='home')m.append(vHome());else if(view==='research')m.append(vResearch(arg));else if(view==='data')m.append(vData());else if(view==='skills')m.append(vSkills());else if(view==='history')m.append(vHistory());else if(view==='profile')m.append(vProfile());else if(view==='models')m.append(vModels());if(changed&&m.firstElementChild)fx(m.firstElementChild,'enter');}
 function refresh(r){renderNav();if(state.view==='research'&&state.cur===r){renderHead(r);renderSide(r);if(curCmp)curCmp.renderBar();}if(state.view==='history'&&hisDraw)hisDraw();}
 
 /* ========== 首页 ========== */
@@ -849,15 +1292,16 @@ function vHome(){const v=h('div',{class:'view'});const home=h('div',{class:'home
   home.append(h('h1',{class:'lockup','aria-label':'书生·端砚 × SeekBrain',html:`<span class="ss">${HB_CN}</span><span class="sep"></span><span class="sb"><img class="sbl" src="${SB_LOGO}" alt="SeekBrain"></span>`}),h('p',{class:'hero-s'},'从文献到数据，围绕脑机接口问题完成调研、分析与假设生成'));
   const c=mkComposer(state.draft,{big:true,placeholder:'描述你的研究问题…（/ 使用技能，@ 引用数据）',onSend:t=>startResearch(t,state.draft)});home.append(c.el);
   const ex=h('div',{class:'ex'},h('div',{class:'ex-h',html:I('brain',18)+'研究示例'}));const g=h('div',{class:'ex-grid'});
-  EXAMPLES.forEach(e=>g.append(h('button',{class:'exc',type:'button',onclick:()=>{const d=Object.assign(newDraft(),e.set);d.data=(e.set.data||[]).slice();startResearch(PROMPT[e.k],d,e.t);}},h('div',{class:'thumb',html:thumb(e.fig)+`<span class="lab">${e.lab}</span>`}),h('div',{class:'bd'},h('b',{},e.t),h('p',{},e.d),h('div',{class:'tags'},e.tags.map(t=>h('span',{class:'tag'},t)))))));
+  EXAMPLES.forEach(e=>g.append(h('button',{class:'exc',type:'button',onclick:()=>{const need=(e.set.data||[]).filter(id=>!dsInfo(id));if(need.length){c.setText(PROMPT[e.k]);toast('这个研究要用运动想象 EEG 数据，先上传或在「数据库」里选一份');return;}const d=Object.assign(newDraft(),e.set);d.data=(e.set.data||[]).slice();startResearch(PROMPT[e.k],d,e.t);}},h('div',{class:'thumb',html:thumb(e.fig)+`<span class="lab">${e.lab}</span>`}),h('div',{class:'bd'},h('b',{},e.t),h('p',{},e.d),h('div',{class:'tags'},e.tags.map(t=>h('span',{class:'tag'},t)))))));
   ex.append(g);home.append(ex);setTimeout(()=>c.ta.focus());return v;}
-function startResearch(text,d,title){const r=mkR({mode:d.mode,confirm:d.confirm,model:d.model,deep:d.deep,sources:Object.assign({},d.sources),data:d.data.slice(),refs:d.refs.slice()});r.title=title||autoTitle(text);if(d===state.draft)state.draft=newDraft();go('research',r);submit(r,text);}
+function startResearch(text,d,title){modelOk(d);const r=mkR({model:d.model,msid:d.msid,sources:Object.assign({},d.sources),data:d.data.slice(),refs:d.refs.slice()});r.title=title||autoTitle(text);if(d===state.draft)state.draft=newDraft();go('research',r);submit(r,text);}
 const autoTitle=t=>t.replace(/^(请|帮我|分析|从|为|结合)\s*/,'').replace(/[，。,.?？！!：:].*$/,'').slice(0,24)||'新研究';
 
 /* ========== 输入框 ========== */
 let curCmp=null,ddEl=null;
 function closeDD(){if(ddEl){ddEl.remove();ddEl=null;}}
 document.addEventListener('mousedown',e=>{if(ddEl&&!ddEl.contains(e.target)&&!e.target.closest('[data-dd]'))closeDD();},true);
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(ddEl){closeDD();return;}const L=$('#layer');if(L&&!L.querySelector('.ov.center')&&L.querySelector('.drawer'))closeLayer();});
 function openDD(anchor,build,o={}){closeDD();const el=h('div',{class:'dd'});build(el);document.body.append(el);const r=anchor.getBoundingClientRect(),w=el.offsetWidth,hh=el.offsetHeight;let x=o.right?r.right-w:r.left,y=r.bottom+6;if(y+hh>innerHeight-8)y=r.top-hh-6;x=Math.max(8,Math.min(x,innerWidth-w-8));el.style.left=x+'px';el.style.top=Math.max(8,y)+'px';ddEl=el;return el;}
 const ddItem=(title,desc,checked,fn,o={})=>h('button',{class:'di'+(o.danger?' danger':''),type:'button',onclick:fn,html:`<span class="ck">${checked?I('check',15):o.icon?I(o.icon,15):''}</span><span><b>${esc(title)}</b>${desc?`<small>${esc(desc)}</small>`:''}</span>`});
 function mkComposer(cs,o){const el=h('div',{class:'cmp'+(o.big?' big':'')}),pal=h('div',{class:'pal',hidden:true}),chips=h('div',{class:'cmp-chips'}),ta=h('textarea',{rows:o.big?3:1,placeholder:o.placeholder}),queue=h('div',{class:'queue',hidden:true}),bar=h('div',{class:'cmp-bar'});el.append(pal,queue,chips,ta,bar);
@@ -866,15 +1310,14 @@ function mkComposer(cs,o){const el=h('div',{class:'cmp'+(o.big?' big':'')}),pal=
   function renderBar(){const r=run(),running=r&&r.status==='running';ta.placeholder=running?'补充要求，本轮完成后送达…':o.placeholder;bar.innerHTML='';
     const b=(html,title,fn,dis)=>{const x=h('button',{class:'cb',type:'button',title,html,'data-dd':'1',disabled:dis||null});x.onclick=e=>fn(e.currentTarget);bar.append(x);return x;};
     b(I('clip',18),'上传数据文件',()=>pickFiles(id=>{if(!cs.data.includes(id))cs.data.push(id);renderChips();renderBar();})).classList.add('sq');
-    b(I('layers',16)+esc(MODES[cs.mode][0])+I('chevD',13),'研究方式',a=>openDD(a,d=>{d.append(h('div',{class:'dh'},'研究方式'));Object.keys(MODES).forEach(k=>d.append(ddItem(MODES[k][0],MODES[k][1],cs.mode===k,()=>{cs.mode=k;closeDD();renderBar();})));}),running);
-    b(I('shield',16)+esc(CONFIRMS[cs.confirm][0])+I('chevD',13),cs.mode==='ask'?'快速问答不执行分析，不需要确认':'执行前是否确认计划',a=>openDD(a,d=>{d.append(h('div',{class:'dh'},'执行前确认'));Object.keys(CONFIRMS).forEach(k=>d.append(ddItem(CONFIRMS[k][0],CONFIRMS[k][1],cs.confirm===k,()=>{cs.confirm=k;closeDD();renderBar();})));}),running||cs.mode==='ask');
     const nsrc=(cs.sources.lit?1:0)+(cs.sources.web?1:0)+cs.data.length;
     b(I('db',16)+'数据库'+(nsrc?`<span class="n">${nsrc}</span>`:'')+I('chevD',13),'选择这次研究用到的数据库',a=>openDD(a,function fill(d){d.innerHTML='';const tog=id=>{cs.data=cs.data.includes(id)?cs.data.filter(x=>x!==id):[...cs.data,id];};const re=()=>{renderChips();renderBar();fill(d);};
       d.append(h('div',{class:'dh'},'官方数据库'),ddItem('BCI 文献库','102,251 篇 · 文献检索',cs.sources.lit,()=>{cs.sources.lit=!cs.sources.lit;re();}),ddItem('斑马鱼全脑结构连接','内置示例数据',cs.data.includes('zebrafish_sc'),()=>{tog('zebrafish_sc');re();}),h('hr'),h('div',{class:'dh'},'自定义数据库'));
       const rd=readyDs();if(!rd.length)d.append(ddItem('上传数据文件','',false,()=>{closeDD();pickFiles(id=>{if(!cs.data.includes(id))cs.data.push(id);renderChips();renderBar();});},{icon:'upload'}));rd.forEach(ds=>d.append(ddItem(ds.name,`${ds.format} · ${ds.size}`,cs.data.includes(ds.id),()=>{tog(ds.id);re();})));
       d.append(h('hr'),ddItem('联网搜索','补充最新的网页信息',cs.sources.web,()=>{cs.sources.web=!cs.sources.web;re();}));}),running);
     bar.append(h('span',{class:'grow'}));
-    b(I('cpu',16)+esc(cs.model)+I('chevD',13),'模型',a=>openDD(a,d=>{d.append(h('div',{class:'dh'},'模型'));MODELS.forEach(m=>d.append(ddItem(m[0],m[1],cs.model===m[0],()=>{cs.model=m[0];closeDD();renderBar();})));d.append(h('hr'));const tg=h('button',{class:'tg'+(cs.deep?' on':''),type:'button',onclick:e=>{cs.deep=!cs.deep;e.currentTarget.classList.toggle('on',cs.deep);renderBar();}});d.append(h('div',{class:'di',style:'cursor:default;align-items:center'},h('span',{class:'ck',html:I('spark',15)}),h('span',{style:'flex:1',html:'<b>深度思考</b><small>思考更充分，速度更慢</small>'}),tg));},{right:true}),running);
+    if(!running)modelOk(cs);
+    b(I('cpu',16)+`<span class="mname">${esc(cs.model)}</span>`+I('chevD',13),'模型',a=>openDD(a,d=>{d.append(h('div',{class:'dh'},'模型'));usableModels().forEach(m=>d.append(ddItem(m.name,m.desc,cs.msid===m.sid&&cs.model===m.name,()=>{cs.model=m.name;cs.msid=m.sid;state.prefs.model=m.name;state.prefs.msid=m.sid;closeDD();renderBar();})));d.append(h('hr'),ddItem('管理模型接入','',false,()=>{closeDD();go('models');},{icon:'cpu'}));},{right:true}),running);
     if(running)bar.append(h('button',{class:'stop',type:'button',onclick:()=>stopR(r),html:I('stop',14)+'停止'}));
     else{const s=h('button',{class:'send',type:'button',title:'发送',html:I('up',18),onclick:send});s.disabled=!ta.value.trim();bar.append(s);}
     queue.hidden=!(r&&r.queue.length);if(r&&r.queue.length){queue.innerHTML='';queue.append(h('span',{html:I('clock',14)}),h('span',{},`${r.queue.length} 条消息将在本轮完成后送达`),h('button',{class:'btn sm ghost',onclick:()=>{ta.value=r.queue.join('\n');r.queue=[];renderBar();autosize();}},'撤回'));}}
@@ -896,7 +1339,7 @@ function vResearch(r){const v=h('div',{class:'rv'}),main=h('div',{class:'rv-main
   sc.addEventListener('scroll',()=>{r.stick=sc.scrollHeight-sc.scrollTop-sc.clientHeight<120;});r.stick=true;
   setTimeout(()=>{renderHead(r);renderSide(r);sc.scrollTop=sc.scrollHeight;curCmp.ta.focus();});return v;}
 function renderHead(r){const el=$('#rvHead');if(!el)return;const s=STATUS[r.status]||STATUS.idle;
-  const html=`<button class="rv-title" data-act="rename" data-id="${r.id}" title="重命名">${esc(r.title)}</button><span class="pill ${s[1]}">${r.status==='running'?`<span class="spin" style="display:grid">${I('loader',11)}</span>`:''}${s[0]}</span><span class="tag">${MODES[r.mode][0]}${r.mode==='std'?' · '+CONFIRMS[r.confirm][0]:r.mode==='deep'?' · 最多 3 轮':''}</span><span class="grow"></span>${r.arts.length||state.sideOpen?`<button class="hb${state.sideOpen?' on':''}" data-act="sideToggle" title="${state.sideOpen?'收起':'展开'}研究产物">${I('layers',15)}产物 <span id="artCount">${r.arts.length}</span></button>`:''}`;if(el._h!==html){el._h=html;el.innerHTML=html;}}
+  const html=`<button class="rv-title" data-act="rename" data-id="${r.id}" title="重命名">${esc(r.title)}</button><span class="pill ${s[1]}">${r.status==='running'?`<span class="spin" style="display:grid">${I('loader',11)}</span>`:''}${s[0]}</span><span class="grow"></span>${r.arts.length||state.sideOpen?`<button class="hb${state.sideOpen?' on':''}" data-act="sideToggle" title="${state.sideOpen?'收起':'展开'}研究产物">${I('layers',15)}产物 <span id="artCount">${r.arts.length}</span></button>`:''}`;if(el._h!==html){el._h=html;el.innerHTML=html;}}
 function updSideTabs(r){const c=$('#artCount');if(c)c.textContent=r.arts.length;else if(r.arts.length&&state.cur===r)renderHead(r);if(state.sideOpen&&!state.sidePreview&&state.cur===r)renderSide(r);}
 function artBody(a,big){if(a.kind==='md')return h('div',{class:'md'+(big?' lb-md':''),html:md(TX(a.id))});
   if(a.kind==='fig')return h('div',{class:'pv-fig',html:fig(a.fig).replace('width="520"','width="100%"').replace(/height="\d+"/,'')});
@@ -966,6 +1409,7 @@ const EX={
  async arts(r,x){const t=turn(r);x.list.forEach(p=>{if(!r.arts.includes(p))r.arts.push(p);});t.body.append(h('div',{class:'arts'},x.list.map(p=>artCard(p))));stick(r);},
  async stages(r,x){const run=runCard(r);const at=x.at||0;x.list.forEach((n,i)=>{const s=mkSec(run,n,i);if(i<at){s.status='done';s.extra=x.prevNote||'沿用上方的计划';drawSec(s);}});run.cur=at;const s=run.secs[at];if(s){s.status='run';s.el.classList.add('open');drawSec(s);}},
  async stage(r,x){const run=turn(r).run;if(!run)return;const c=run.secs[run.cur];if(c&&(c.status==='run'||c.status==='wait')){c.status='done';if(!state.prefs.thinkOpen)c.el.classList.remove('open');drawSec(c);}run.cur=x.i;const s=run.secs[x.i];if(s){s.status='run';s.el.classList.add('open');drawSec(s);}if(state.cur===r)updSideTabs(r);},
+ async chips(r,x){const t=turn(r);t.body.append(h('div',{class:'follow'},x.list.map(k=>{const e=EXAMPLES.find(e=>e.k===k);return h('button',{class:'fchip',type:'button',onclick:()=>{(e.set.data||[]).forEach(id=>{if(dsInfo(id)&&!r.data.includes(id))r.data.push(id);});submit(r,PROMPT[k]);}},e.t);})));stick(r);},
  async round(r,x){const t=turn(r);t.body.append(h('div',{class:'round',html:`<b>第 ${x.n} 轮</b> / 最多 3 轮`}));},
  async fn(r,x,inst){await x.f(r,inst);}};
 async function runSteps(r,steps,inst=false){r.status='running';r.abort=false;r.updated=Date.now();refresh(r);
@@ -976,29 +1420,36 @@ async function runSteps(r,steps,inst=false){r.status='running';r.abort=false;r.u
   catch(e){if(e===ABORT||e===null){if(r.curStep){r.curStep.classList.add('stop');$('.stp-ic',r.curStep).innerHTML=I('stop',10);$('.stp-s',r.curStep).textContent='已停止';r.curStep=null;}closeProc(r,true);turn(r).body.append(h('div',{class:'stopped-n'},'已停止。完成的步骤和产物都保留着，继续提问可以接着做。'));return finish(r,'stopped');}console.error(e);toast('出错了，刷新页面后再试');}
   finish(r,'done');}
 function finish(r,status){closeProc(r);r.turn=null;r.status=status;r.updated=Date.now();refresh(r);
-  if(r.queue.length){const q=r.queue.shift();addUser(r,q);runSteps(r,[{t:'text',md:'收到，在现有结果的基础上继续处理这条要求。'}]);}}
+  if(r.queue.length){const q=r.queue.shift();addUser(r,q);runSteps(r,pickScenario(r,q));}}
 function stopR(r){r.abort=true;if(r.pending){const p=r.pending;r.pending=null;p(null);}}
 function submit(r,text){if(r.status==='running'){r.queue.push(text);if(curCmp)curCmp.renderBar();return;}
-  if(r.pending){/* 计划卡片等待中时，输入框里的文字视为修改意见，写进计划卡片 */const p=r.pending;r.pending=null;p({act:'revise',fb:text});return;}
+  if(r.pending){/* 计划卡片等待中：表示同意的话视为批准，其余视为修改意见 */const p=r.pending;r.pending=null;p(/^(继续|开始|执行|批准|同意|确认|可以|行|好|没问题|按(这个|此)|就这样)/.test(text.trim())&&text.trim().length<=12?{act:'ok'}:{act:'revise',fb:text});return;}
   const att=[...r.data.map(id=>h('span',{class:'chip',html:I('db',13)+`<span>${esc((dsInfo(id)||{}).name||id)}</span>`})),...r.refs.map(i=>h('span',{class:'chip',html:I('book',13)+`<span>${esc(LIB[i].t)}</span>`}))];
   addUser(r,text,r.turns===0?att:null);
   if(r.cont){const c=r.cont;r.cont=null;r.chips=null;if(/结束|到这里|先停/.test(text))return runSteps(r,scFinishEarly(r));return runSteps(r,c);}
   runSteps(r,pickScenario(r,text));}
-function pickScenario(r,text){const lit=/文献|检索|论文|综述|梳理/.test(text),ana=/分析|画出|统计|功率|生成报告|运行|数据/.test(text);
-  if(/假设/.test(text)&&r.mode!=='ask')return scHypo(r);
-  if(r.mode==='ask'){if(ana&&!/为什么|怎么|如何|是否/.test(text))return scScope(r,text);return lit?scLit(r):scQa(r);}
-  if(r.mode==='deep')return scHypo(r);
-  return lit&&!ana?scLit(r):scAnalysis(r);}
+function pickScenario(r,text){const lit=/文献|检索|论文|综述|梳理/.test(text),ask=/为什么|为何|怎么|如何|是否|[吗呢][？?]?$|[？?]$/.test(text),ana=/分析|画出|统计|功率|生成报告|运行|数据/.test(text),zf=r.data.includes('zebrafish_sc')&&!r.data.some(id=>id!=='zebrafish_sc');
+  if(/共分配|Louvain|层级共识/.test(text))return scZfMod(r);
+  if(/脑图谱|投影图/.test(text)&&/结构连接|SC/.test(text))return scZfAtlas(r);
+  if(/个体差异/.test(text)&&/网络/.test(text))return scStudy(r);
+  if(/假设/.test(text))return scHypo(r);
+  if(zf&&(ana||/模块|网络|图谱|可视化/.test(text)))return /图谱|叠加|可视化|投影/.test(text)?scZfAtlas(r):scZfMod(r);
+  if(ana&&!(ask&&!r.data.length))return scAnalysis(r);
+  if(lit)return scLit(r);
+  if(/闭环|离线|解码/.test(text))return scQa(r);
+  return r.turns>1?scFallback(r,'这条要求还处理不了。可以说得具体些，比如要改哪张图、哪个参数，或者新建一项研究。',false):scFallback(r);}
+/* 没有对应脚本的问题：说明并给出能直接跑的研究 */
+function scFallback(r,msg,chips=true){return [{t:'text',md:msg||'没看懂这个问题。说说想研究什么、用哪份数据，或者从下面的研究开始。'},...(chips?[{t:'chips',list:['zfmod','zfatlas','study']}]:[])];}
+const noData=r=>scFallback(r,'这次研究还没有可用的数据。上传数据文件，或在「数据库」里选一份后再发送。',false);
 
 /* 计划确认卡片 */
 const PLAN_MI={goal:'比较左、右手运动想象期间 C3/C4 的 μ 节律功率变化，检验对侧 ERD 是否显著',sqs:[['SQ1','对侧 μ-ERD 是否存在？',['预处理：1–40 Hz 带通、平均参考、剔除伪迹试次','时频分解：计算 0.5–3.5 s 的 μ 功率（dB，相对基线）','统计：被试内配对 t 检验，C3、C4 做 FDR 校正']],['SQ2','感觉运动区通道间的功率相关结构',['计算 9 个通道 μ 功率的试次间相关，画热图']]],synth:'合并两条证据，报告效应量与结论边界',review:'自审通过 · 0 个阻塞问题',methods:'分析方法：时频功率对比、配对检验 + FDR'};
-function planHTML(p){return `<p class="goal"><b>研究目标</b>　${esc(p.goal)}</p>${p.sqs.map(s=>`<div class="sq"><b>${s[0]} · ${esc(s[1])}</b><ol>${s[2].map(t=>`<li>${esc(t)}</li>`).join('')}</ol></div>`).join('')}<p style="margin:6px 0"><b>综合</b>　${esc(p.synth)}</p>${p.note?`<div class="note">${esc(p.note)}</div>`:''}<div class="meta">${p.sqs.length} 个子问题 · ${p.sqs.reduce((n,s)=>n+s[2].length,0)} 个任务 · ${esc(p.methods)}</div>`;}
+function planHTML(p){return `<p class="goal"><b>研究目标</b>　${esc(p.goal)}</p>${p.sqs.map(s=>`<div class="sq"><b>${s[0]} · ${esc(s[1])}</b><ol>${s[2].map(t=>`<li>${esc(t)}</li>`).join('')}</ol></div>`).join('')}<p style="margin:6px 0"><b>综合</b>　${esc(p.synth)}</p>${p.note?`<div class="note">${esc(p.note)}</div>`:''}<div class="meta">${p.sqs.length} 个${p.unit||'子问题'} · ${p.sqs.reduce((n,s)=>n+s[2].length,0)} 个任务 · ${esc(p.methods)}</div>`;}
 async function planGate(r,x,inst){const t=turn(r),run=t.run,sec=run&&run.secs[run.cur],card=h('div',{class:'plan-card'});(sec?sec.bd:t.body).append(fx(card));let ver=1,cur=x.plan,prev=null;
   const setSec=(st,extra)=>{if(!sec)return;sec.status=st;sec.extra=extra||'';sec.link=x.path;if(st==='wait')sec.el.classList.add('open');drawSec(sec);};
   const skipRest=()=>{if(run)run.secs.forEach(s=>{if(s.status==='todo'){s.status='skip';drawSec(s);}});};
-  const draw=(st,foot)=>{const badge={pending:['待确认','waiting'],ok:['已批准','done'],auto:['自动执行','done'],held:['已保存，未执行','stopped'],busy:['修订中','running']}[st];card.className='plan-card '+st;card.innerHTML=`<div class="pc-h">${I('list',16)}<b>研究计划</b><span class="v">第 ${ver} 版</span><span class="pill ${badge[1]}">${badge[0]}</span><span class="grow"></span><a data-act="art" data-path="${x.path}">plan.md</a></div><div class="pc-b">${planHTML(cur)}</div>`;if(foot)card.append(foot);stick(r);};
-  if(inst||r.confirm==='auto'){draw(inst?'ok':'auto');setSec('run',inst?'计划已批准（第 1 版）':'计划已自动批准');return 'ok';}
-  if(r.confirm==='planonly'){draw('held',h('div',{class:'pc-f'},h('button',{class:'btn pri sm',onclick:()=>{r.confirm='confirm';submit(r,'按这个计划执行');}},'按此计划执行')));setSec('done','计划已保存，未执行');skipRest();return 'hold';}
+  const draw=(st,foot)=>{const badge={pending:['待确认','waiting'],ok:['已批准','done'],held:['已保存，未执行','stopped'],busy:['修订中','running']}[st];card.className='plan-card '+st;card.innerHTML=`<div class="pc-h">${I('list',16)}<b>研究计划</b><span class="v">第 ${ver} 版</span><span class="pill ${badge[1]}">${badge[0]}</span><span class="grow"></span><a data-act="art" data-path="${x.path}">plan.md</a></div><div class="pc-b">${planHTML(cur)}</div>`;if(foot)card.append(foot);stick(r);};
+  if(inst){draw('ok');setSec('run','计划已批准（第 1 版）');return 'ok';}
   for(;;){const fb=h('div',{class:'pc-f'});
     fb.append(h('button',{class:'btn pri sm',html:I('check',13)+'批准并执行','data-pc':'ok'}),h('button',{class:'btn sm','data-pc':'revise'},'提修改意见'),...(prev?[h('button',{class:'btn sm ghost','data-pc':'restore'},'恢复上一版')]:[]),h('span',{style:'flex:1'}),h('button',{class:'btn sm ghost','data-pc':'hold'},'暂不执行'));
     draw('pending',fb);setSec('wait');r.status='waiting';refresh(r);
@@ -1016,8 +1467,58 @@ function litStep(r,q,ps,n){if(r.sources.lit)return step('检索 BCI 文献库',`
 const readStep=i=>step('阅读全文',`${LIB[i].t} · ${LIB[i].len} 字`,{run:LIB[i].t,detail:`<div class="kvs"><span>文献库 ID</span><span><code>${LIB[i].short}</code></span><span>DOI</span><span>${LIB[i].doi||'无'}</span><span>长度</span><span>${LIB[i].len} 字（分 ${Math.ceil(parseInt(LIB[i].len.replace(',',''))/8192)} 段读取）</span></div>`,ms:800});
 function scLit(r){const q='invasive intracortical brain-computer interface';return [think('要从本地文献库找侵入式脑机接口的代表论文，选 3 篇，按范式、算法、应用、挑战梳理。先用英文和中文各检索一次，再读入选论文的全文。'),litStep(r,q,[0,1,2,9,3,8],8),litStep(r,'侵入式脑机接口 言语解码 长期稳定性',[1,2,0,6]),...(r.sources.lit?[0,1,2].map(readStep):[]),{t:'text',md:TX('a-lit'),cites:[0,1,2]}];}
 function scQa(r){return [think('这是机制解释类问题，不需要运行分析。先查文献库里讨论离线与闭环差异的论文，再按指标、范式、瓶颈三层回答。'),litStep(r,'offline decoding versus closed-loop cursor control',[0,9,2]),r.sources.lit?readStep(0):null,{t:'text',md:TX('a-qa')}];}
-function scScope(r,text){return [think('这个请求要运行分析、生成文件，超出快速问答的范围。',2),{t:'text',md:TX('a-scope'),action:{label:'切到标准研究并重新发送',fn:()=>{r.mode='std';refresh(r);submit(r,text);}}}];}
-function scAnalysis(r){const d='results/mi-eeg',A=p=>(rr,inst)=>{if(!rr.arts.includes(p))rr.arts.push(p);};const ds=r.data[0]||'mi_eeg_demo';return [
+const PLAN_ZM={goal:'用层级共识算法识别斑马鱼结构连接网络模块，在共分配矩阵上标出 4 个模块',sqs:[['SQ1','结构连接网络能分成哪些稳定的模块？',['预处理：读取有向 SC 矩阵，两个轴同时剔除 excluded_regions.npy 中的 5 个脑区','共分配矩阵：γ 取 0.7–2.2，迭代 Louvain 10,000 次，统计每对脑区落在同一模块的概率','层级聚类：对共分配矩阵做 Ward 聚类，取 4 个模块','作图：矩阵按聚类顺序排列，粗边框标出 4 个模块，左侧画树状图']]],synth:'报告每个模块的脑区数和模块内平均共分配概率',methods:'分析方法：Louvain 模块度优化、Ward 层级聚类'};
+const PLAN_ZA={goal:'把双侧结构连接网络叠加到斑马鱼脑图谱的俯视和侧视投影上',sqs:[['SQ1','结构连接网络在脑内怎样分布？',['构建双侧矩阵：把单侧无向 SC 矩阵拼成 140 × 140 的双侧矩阵','剔除脑区：两侧同时剔除 excluded_regions.npy 中的 5 个脑区','对齐坐标：读取左右脑区质心，翻转 y 坐标以匹配投影图方向','作图：在俯视（XY）和侧视（XZ）投影上画质心和边，边按 SC 强度着色']]],synth:'输出叠加图，说明颜色和节点的含义',methods:'分析方法：双侧矩阵构建、图谱坐标对齐、网络叠加作图'};
+const PLAN_ST={goal:'检验个体差异、感觉运动网络组织与运动想象表现之间的关系',sqs:[['H1','对侧 μ-ERD 越强的被试，分类准确率越高',['计算每名被试 C3 / C4 的对侧 μ-ERD 强度','CSP + LDA 做 10 折交叉验证，得到每人的分类准确率','Spearman 相关，置换检验 10,000 次']],['H2','感觉运动网络的模块化程度越高，分类准确率越高',['计算 22 通道 μ 频段相干矩阵','计算加权模块度 Q','与分类准确率做 Spearman 相关，置换检验']],['H3','个体差异在一次实验内是稳定的',['前后半程分别计算 μ-ERD，求组内相关系数（ICC）']]],synth:'汇总 3 个假设的证据，写清样本量带来的结论边界',unit:'假设',methods:'分析方法：CSP + LDA、相干网络模块度、Spearman 相关、ICC'};
+function zfStep(r){const ds=r.data.find(id=>id==='zebrafish_sc')||'zebrafish_sc';return step('识别数据集',`${(dsInfo(ds)||{}).name||ds} · 70 × 70 矩阵 · 剔除 5 个脑区`,{run:ds,detail:'<div class="kvs"><span>有向矩阵</span><span><code>SC_matrix_directed_terminals_expanded.npy</code> · 70 × 70</span><span>无向矩阵</span><span><code>SC_matrix_undirected_terminals_expanded.npy</code> · 70 × 70</span><span>剔除脑区</span><span><code>excluded_regions.npy</code> · 10、34、44、49、69</span><span>图谱</span><span>左右脑区质心 · 俯视 597 × 974 · 侧视 974 × 359</span><span>来源</span><span>Légaré et al. 2025 · CC BY 4.0</span></div>'});}
+function scZfMod(r){const d='results/zf-sc-modules',A=p=>rr=>{if(!rr.arts.includes(p))rr.arts.push(p);};return [
+  {t:'stages',list:['计划','执行','报告']},
+  think('数据和方法都写明了：Louvain 共分配矩阵加 Ward 层级聚类，取 4 个模块。先读数据集说明，确认要剔除的脑区，再找内置的分析方法。'),
+  step('建立研究目录',d,{ms:600}),zfStep(r),
+  step('匹配分析方法','找到内置方法：层级共识模块检测',{detail:'<div class="plist"><div class="pr"><span class="s">0.93</span>层级共识模块检测（结构 · 斑马鱼）</div><div class="pr"><span class="s">0.76</span>Louvain 模块度优化</div><div class="pr"><span class="s">0.70</span>Ward 层级聚类与树状图</div></div>'}),
+  step('制定研究计划','plan.md · 1 个子问题 · 4 个任务',{ms:1200,post:A(d+'/plan.md')}),
+  {t:'plan',plan:PLAN_ZM,path:d+'/plan.md'},
+  {t:'stage',i:1},
+  step('编写并运行分析代码','modules.py · 运行成功',{run:'正在运行…',log:['写入 code/modules.py','加载有向 SC 矩阵（70 × 70）','两个轴同时剔除 5 个脑区，保留 65 个','γ = 0.7–2.2，迭代 Louvain 10,000 次，生成共分配概率矩阵','Ward 聚类取 4 个模块：17 / 16 / 18 / 14 个脑区','输出 figures/coassignment_modules.png、modules.csv'],post:rr=>[d+'/code/modules.py',d+'/modules.csv',d+'/figures/coassignment_modules.png'].forEach(p=>A(p)(rr)),tok:8000}),
+  step('检查图表与结果','1 张图 · 模块标签表 · 通过',{ms:800}),
+  {t:'stage',i:2},
+  step('撰写报告并导出 PDF','report.md · report.pdf',{ms:1400,post:rr=>{A(d+'/report.md')(rr);A(d+'/report.pdf')(rr);},tok:5000}),
+  {t:'stage',i:3},
+  {t:'text',md:TX('a-zm')},
+  {t:'arts',list:[d+'/report.pdf',d+'/figures/coassignment_modules.png',d+'/code/modules.py',d+'/modules.csv']}];}
+function scZfAtlas(r){const d='results/zf-sc-atlas',A=p=>rr=>{if(!rr.arts.includes(p))rr.arts.push(p);};return [
+  {t:'stages',list:['计划','执行','报告']},
+  think('这是一次可视化：先把单侧矩阵拼成双侧，两侧都剔除指定脑区，再把质心坐标对齐到两张投影图。'),
+  step('建立研究目录',d,{ms:600}),zfStep(r),
+  step('匹配分析方法','找到内置方法：脑图谱网络叠加',{detail:'<div class="plist"><div class="pr"><span class="s">0.91</span>结构连接网络叠加到脑图谱（结构 · 斑马鱼）</div><div class="pr"><span class="s">0.72</span>双侧连接矩阵构建</div></div>'}),
+  step('制定研究计划','plan.md · 1 个子问题 · 4 个任务',{ms:1200,post:A(d+'/plan.md')}),
+  {t:'plan',plan:PLAN_ZA,path:d+'/plan.md'},
+  {t:'stage',i:1},
+  step('编写并运行作图代码','atlas_overlay.py · 运行成功',{run:'正在运行…',log:['写入 code/atlas_overlay.py','加载单侧无向 SC 矩阵（70 × 70），拼成 140 × 140 双侧矩阵','两侧各剔除 5 个脑区，保留 130 个节点','读取左右脑区质心，翻转 y 坐标对齐俯视投影（597 × 974）','把网络叠加到俯视和侧视投影，边按 SC 强度着色','输出 figures/sc_atlas_overlay.png'],post:rr=>[d+'/code/atlas_overlay.py',d+'/figures/sc_atlas_overlay.png'].forEach(p=>A(p)(rr)),tok:7000}),
+  step('检查图表','节点与投影对齐 · 通过',{ms:800}),
+  {t:'stage',i:2},
+  step('撰写报告并导出 PDF','report.md · report.pdf',{ms:1200,post:rr=>{A(d+'/report.md')(rr);A(d+'/report.pdf')(rr);},tok:4000}),
+  {t:'stage',i:3},
+  {t:'text',md:TX('a-za')},
+  {t:'arts',list:[d+'/report.pdf',d+'/figures/sc_atlas_overlay.png',d+'/code/atlas_overlay.py']}];}
+function scStudy(r){const d='results/mi-variability',A=p=>rr=>{if(!rr.arts.includes(p))rr.arts.push(p);};const ds=r.data.find(id=>dsInfo(id)&&id!=='zebrafish_sc')||(dsInfo('mi_eeg_demo')?'mi_eeg_demo':null);if(!ds)return noData(r);return [
+  {t:'stages',list:['计划','执行','报告']},
+  think('这是开放问题，要先拆成能检验的假设。先查文献补背景，再由规划和审核两个角色讨论出研究树，你确认后再执行。'),
+  step('识别数据集',`${(dsInfo(ds)||{}).name||ds} · 9 名被试 · 22 通道 · 250 Hz`,{run:ds}),
+  litStep(r,'individual differences motor imagery BCI performance',[4,5,9]),
+  step('拆解研究问题','3 个假设 · 7 个任务',{ms:1300,detail:'<div class="plist"><div class="pr"><span class="s">H1</span>对侧 μ-ERD 越强，分类准确率越高</div><div class="pr"><span class="s">H2</span>感觉运动网络模块化越高，分类准确率越高</div><div class="pr"><span class="s">H3</span>个体差异在一次实验内是稳定的</div></div>'}),
+  step('审核研究计划','2 条意见 · 已修订',{ms:1100,detail:'<div class="plist"><div class="pr"><span class="s">1</span>H2 改用加权模块度，避免阈值选择影响结论</div><div class="pr"><span class="s">2</span>只有 9 名被试，相关分析加置换检验</div></div>'}),
+  step('制定研究计划','plan.md · 3 个假设 · 7 个任务',{ms:1000,post:A(d+'/plan.md')}),
+  {t:'plan',plan:PLAN_ST,path:d+'/plan.md'},
+  {t:'stage',i:1},
+  step('并行执行 7 个任务','H1、H2、H3 全部完成',{run:'正在运行…',log:['H1 · 计算 9 名被试的对侧 μ-ERD 强度','H1 · CSP + LDA 分类准确率 58%–91%，中位数 72%','H2 · 计算 μ 频段相干矩阵与加权模块度','H3 · 前后半程 μ-ERD 的 ICC = 0.81','汇总 stats.csv，输出 figures/erd_accuracy.png'],post:rr=>[d+'/code/analysis.py',d+'/stats.csv',d+'/figures/erd_accuracy.png'].forEach(p=>A(p)(rr)),tok:12000}),
+  step('核对证据','H1 支持 · H2 不支持 · H3 支持',{ms:900}),
+  {t:'stage',i:2},
+  step('撰写报告并导出 PDF','report.md · report.pdf',{ms:1500,post:rr=>{A(d+'/report.md')(rr);A(d+'/report.pdf')(rr);},tok:6000}),
+  {t:'stage',i:3},
+  {t:'text',md:TX('a-st'),cites:[4,5]},
+  {t:'arts',list:[d+'/report.pdf',d+'/figures/erd_accuracy.png',d+'/code/analysis.py',d+'/stats.csv']}];}
+function scAnalysis(r){const d='results/mi-eeg',A=p=>(rr,inst)=>{if(!rr.arts.includes(p))rr.arts.push(p);};const ds=r.data.find(id=>dsInfo(id)&&id!=='zebrafish_sc')||(dsInfo('mi_eeg_demo')?'mi_eeg_demo':null);if(!ds)return noData(r);return [
   {t:'stages',list:['计划','执行','报告']},
   think('数据、分析目标和输出要求都齐了，这是一次完整研究。先建研究目录、识别数据结构，再匹配分析方法、查文献，然后写计划。'),
   step('建立研究目录',d,{ms:700,detail:`<div class="kvs"><span>研究目录</span><span><code>~/bci-workspace/${d}</code></span></div>`}),
@@ -1083,15 +1584,14 @@ function renderCustom(){const box=$('#customBox');if(!box)return;box.innerHTML='
   drop.onclick=()=>pickFiles();drop.addEventListener('dragover',e=>{e.preventDefault();drop.classList.add('drag');});drop.addEventListener('dragleave',()=>drop.classList.remove('drag'));drop.addEventListener('drop',e=>{e.preventDefault();drop.classList.remove('drag');startUploads([...e.dataTransfer.files]);});
   if(!DATASETS.length){box.append(drop);return;}
   const g=h('div',{class:'cgrid'},drop);DATASETS.forEach(ds=>g.append(dsCard(ds)));box.append(g);}
-function dsCard(ds){const st=ds.state||'ready',c=h('div',{class:'dcard '+st+(ds.confirm?' confirming':''),'data-ds':ds.id,'data-st':st});
+function dsCard(ds){const st=ds.state||'ready',c=h('div',{class:'dcard '+st,'data-ds':ds.id,'data-st':st});
   const head=`<div class="dc-h"><span class="dc-fi">${I('file',15)}</span><span class="dc-k">${esc(ds.format)}</span><span class="grow"></span>`;
-  if(ds.confirm){c.innerHTML=head+`</div><div class="dc-n">${esc(ds.name)}</div><div class="dc-q">删除这个数据文件？</div><div class="dc-a"><button class="btn sm danger-fill" data-act="dsDel" data-id="${ds.id}">删除</button><button class="btn sm ghost" data-act="dsDelCancel" data-id="${ds.id}">取消</button></div>`;return c;}
-  if(st==='ready'){c.innerHTML=head+`<button class="ib dc-x" title="删除 ${esc(ds.name)}" data-act="dsDelAsk" data-id="${ds.id}">${I('trash',15)}</button></div><div class="dc-n" title="${esc(ds.name)}">${esc(ds.name)}</div><div class="dc-m">上传于 ${fmtDate(ds.updated)} · ${ds.size}</div>`;c.setAttribute('data-act','openDs');c.setAttribute('data-id',ds.id);return c;}
+  if(st==='ready'){c.innerHTML=head+`<button class="ib dc-x" title="更多" data-act="dsMenu" data-id="${ds.id}">${I('more',16)}</button></div><div class="dc-n" title="${esc(ds.name)}">${esc(ds.name)}</div><div class="dc-m">上传于 ${fmtDate(ds.updated)} · ${ds.size}</div>`;c.setAttribute('data-act','openDs');c.setAttribute('data-id',ds.id);return c;}
   const label={queued:'等待上传',preparing:'正在校验文件…',saving:'正在保存…',failed:'上传失败'}[st]||`${ds.pct}% · ${speedTxt(ds.speed)}`;
   c.innerHTML=head+(st==='failed'?`<button class="ib dc-x" title="删除 ${esc(ds.name)}" data-act="dsCancel" data-id="${ds.id}">${I('trash',15)}</button>`:`<button class="ib dc-x" title="取消上传 ${esc(ds.name)}" data-act="dsCancel" data-id="${ds.id}">${I('x',15)}</button>`)+`</div><div class="dc-n" title="${esc(ds.name)}">${esc(ds.name)}</div>`+
     (st==='failed'?`<div class="dc-err">${label}</div><button class="btn sm" data-act="dsRetry" data-id="${ds.id}">${I('refresh',13)}重试</button>`:`<div class="prog${st==='saving'?' saving':''}"><i style="width:${st==='uploading'?ds.pct:st==='saving'?100:0}%"></i></div><div class="dc-m"><span class="dc-t">${label}</span>${st==='uploading'?'<span class="keep">文件上传中，请勿关闭页面</span>':''}</div>`);return c;}
 const speedTxt=b=>!b?'0 KB/s':b<1048576?(b/1024).toFixed(1)+' KB/s':(b/1048576).toFixed(1)+' MB/s';
-function updCard(ds){const old=$(`[data-ds="${ds.id}"]`);if(!old)return;const st=ds.state||'ready';if(st==='uploading'&&old.dataset.st==='uploading'&&!ds.confirm){const bar=old.querySelector('.prog i');if(bar)bar.style.width=ds.pct+'%';const t=old.querySelector('.dc-t');if(t)t.textContent=`${ds.pct}% · ${speedTxt(ds.speed)}`;return;}old.replaceWith(dsCard(ds));}
+function updCard(ds){const old=$(`[data-ds="${ds.id}"]`);if(!old)return;const st=ds.state||'ready';if(st==='uploading'&&old.dataset.st==='uploading'){const bar=old.querySelector('.prog i');if(bar)bar.style.width=ds.pct+'%';const t=old.querySelector('.dc-t');if(t)t.textContent=`${ds.pct}% · ${speedTxt(ds.speed)}`;return;}old.replaceWith(dsCard(ds));}
 let upInput=null;
 function pickFiles(onReady){if(!upInput){upInput=h('input',{type:'file',multiple:true,accept:FMT_ACCEPT,style:'display:none'});document.body.append(upInput);}upInput.onchange=()=>{startUploads([...upInput.files],onReady);upInput.value='';};upInput.click();}
 function startUploads(files,onReady){if(!files.length)return;
@@ -1139,8 +1639,10 @@ function openPaper(i){const p=LIB[i];let seg=1;const body=h('div',{class:'dw-b'}
 function addRef(i){if(!state.draft.refs.includes(i))state.draft.refs.push(i);toast('已加入，新建研究时会带上这篇文献',{label:'去新建研究',fn:()=>{closeLayer();go('home');}});}
 function openDs(id){const ds=DATASETS.find(d=>d.id===id);if(!ds||(ds.state||'ready')!=='ready')return;const used=researches.filter(r=>r.data.includes(id));
   const body=h('div',{class:'dw-b',html:`<div class="sec"><h5>文件</h5><div class="kvs"><span>名称</span><span>${esc(ds.name)}</span><span>格式</span><span>${ds.format}</span><span>大小</span><span>${ds.size}</span><span>上传于</span><span>${fmtDate(ds.updated)}</span></div></div><div class="sec"><h5>数据概况</h5>${ds.profile&&ds.profile.length?`<div class="kvs">${ds.profile.map(p=>`<span>${p[0]}</span><span>${esc(p[1])}</span>`).join('')}</div>`:'<div class="note-line">在研究里第一次用到时自动识别（文件、通道、采样率、被试）。</div>'}</div>${ds.readme?`<div class="sec"><h5>README.md</h5><div class="md" style="font-size:13px">${md(TX(ds.readme))}</div></div>`:''}<div class="sec"><h5>用在这些研究里</h5>${used.map(r=>`<div class="row click" data-act="openR" data-id="${r.id}">${I('clock',14)}<span class="grow">${esc(r.title)}</span></div>`).join('')||'<div class="note-line">还没有研究用过它</div>'}</div>`});
-  drawer(h('div',{html:`${esc(ds.name)}<div style="font-size:12.5px;font-weight:400;color:var(--dim)">${ds.format} · ${ds.size}</div>`}),body,[h('span',{style:'flex:1'}),h('button',{class:'btn pri',onclick:()=>{closeLayer();dsNew(id);}},'用它新建研究')]);}
+  drawer(h('div',{html:`${esc(ds.name)}<div style="font-size:12.5px;font-weight:400;color:var(--dim)">${ds.format} · ${ds.size}</div>`}),body,[h('button',{class:'btn danger',html:I('trash',14)+'删除',onclick:()=>dsDelete(id)}),h('span',{style:'flex:1'}),h('button',{class:'btn pri',onclick:()=>{closeLayer();dsNew(id);}},'用它新建研究')]);}
 function dsNew(id){state.draft.data=[id];go('home');}
+function dsDelete(id){const ds=dsInfo(id);if(!ds)return;const n=researches.filter(r=>r.turns&&r.data.includes(id)).length;
+  confirmDlg(`删除「${ds.name}」？`,(n?`有 ${n} 项研究用过这个文件。删除后，这些研究不能再用它重新分析，已生成的结果不受影响。`:'')+'删除后无法恢复。',()=>{const i=DATASETS.indexOf(ds);if(i>=0)DATASETS.splice(i,1);state.draft.data=state.draft.data.filter(x=>x!==id);researches.forEach(r=>{r.data=r.data.filter(x=>x!==id);});closeLayer();if(state.view==='data')renderCustom();toast('已删除');});}
 
 /* ========== 科学技能 ========== */
 function vSkills(){const v=h('div',{class:'view'}),pg=h('div',{class:'page'});v.append(pg);const T=[['all','全部',RECS.length+SKILLS.length],['rec','分析方法',RECS.length],['plan','研究规划',SKILLS.filter(s=>s.kind==='plan').length],['report','报告写作',SKILLS.filter(s=>s.kind==='report').length]];
@@ -1161,15 +1663,15 @@ function vHistory(){const v=h('div',{class:'view'}),pg=h('div',{class:'page'});v
   const seg=h('div',{class:'seg'});[['all','全部'],['running','进行中'],['waiting','待处理'],['done','已完成']].forEach(([k,l])=>seg.append(h('button',{class:state.hisF===k?'sel':'',type:'button',onclick:()=>{state.hisF=k;go('history');}},l)));
   pg.append(h('div',{style:'display:flex;gap:12px;align-items:center;margin-bottom:16px'},inp,h('span',{style:'flex:1'}),seg));const box=h('div');pg.append(box);
   function draw(){const q=state.hisQ.trim();const rows=researches.filter(r=>r.turns&&(!q||r.title.includes(q))&&(state.hisF==='all'||(state.hisF==='waiting'?['waiting','reply'].includes(r.status):state.hisF==='done'?['done','stopped'].includes(r.status):r.status===state.hisF))).sort((a,b)=>b.updated-a.updated);
-    if(!rows.length){box.innerHTML='<div class="empty-s" style="padding:50px">没有符合条件的研究</div>';return;}
-    box.innerHTML=`<table class="tbl2"><thead><tr><th>研究</th><th>方式</th><th>状态</th><th>产物</th><th>更新</th><th style="width:90px"></th></tr></thead><tbody>${rows.map(r=>{const s=STATUS[r.status];return `<tr class="click" data-act="openR" data-id="${r.id}"><td><div class="nm">${esc(r.title)}</div><small>${r.data.length?'数据：'+esc(r.data.join('、')):'未附数据'}</small></td><td>${MODES[r.mode][0]}</td><td><span class="pill ${s[1]}">${s[0]}</span></td><td style="color:var(--muted)">${r.arts.length}</td><td style="color:var(--dim)">${ago(r.updated)}</td><td style="text-align:right"><button class="ib" data-act="rMenu" data-id="${r.id}" title="更多">${I('more',16)}</button></td></tr>`;}).join('')}</tbody></table>`;}
+    if(!rows.length){box.innerHTML=`<div class="empty-s" style="padding:50px">${researches.some(r=>r.turns)?'没有符合条件的研究':'还没有研究'}</div>`;return;}
+    box.innerHTML=`<table class="tbl2"><thead><tr><th>研究</th><th>状态</th><th>产物</th><th>更新</th><th style="width:90px"></th></tr></thead><tbody>${rows.map(r=>{const s=STATUS[r.status];return `<tr class="click" data-act="openR" data-id="${r.id}"><td><div class="nm">${esc(r.title)}</div><small>${r.data.length?'数据：'+esc(r.data.join('、')):'未附数据'}</small></td><td><span class="pill ${s[1]}">${s[0]}</span></td><td style="color:var(--muted)">${r.arts.length}</td><td style="color:var(--dim)">${ago(r.updated)}</td><td style="text-align:right"><button class="ib" data-act="rMenu" data-id="${r.id}" title="更多">${I('more',16)}</button></td></tr>`;}).join('')}</tbody></table>`;}
   hisDraw=draw;draw();return v;}
 let hisDraw=null;
 
 /* ========== 弹层 ========== */
-function closeLayer(){$('#layer').innerHTML='';}
+function closeLayer(){$('#layer').innerHTML='';msDw=null;}
 function drawer(title,body,foot){closeLayer();const ov=h('div',{class:'ov'}),dw=h('div',{class:'drawer'});ov.addEventListener('mousedown',e=>{if(e.target===ov)closeLayer();});const hd=h('div',{class:'dw-h'},h('h3',{},title),h('button',{class:'ib',title:'关闭',html:I('x',17),onclick:closeLayer}));dw.append(hd,body);if(foot)dw.append(h('div',{class:'dw-f'},foot));ov.append(dw);$('#layer').append(ov);}
-function dialog(node){const ov=h('div',{class:'ov center'});ov.addEventListener('mousedown',e=>{if(e.target===ov)ov.remove();});ov.append(node);$('#layer').append(ov);return ()=>ov.remove();}
+function dialog(node){const prev=document.activeElement,ov=h('div',{class:'ov center'});const close=()=>{ov.remove();if(prev&&prev.focus&&document.contains(prev))prev.focus();};ov.addEventListener('mousedown',e=>{if(e.target===ov)close();});ov.addEventListener('keydown',e=>{if(e.isComposing||e.keyCode===229)return;if(e.key==='Escape'){e.stopPropagation();close();}else if(e.key==='Enter'&&e.target.tagName==='INPUT'){const b=[...ov.querySelectorAll('.dlg-f .btn.pri')].pop();if(b){e.preventDefault();b.click();}}});ov.append(node);$('#layer').append(ov);setTimeout(()=>{if(!ov.contains(document.activeElement)){const f=ov.querySelector('input,textarea')||ov.querySelector('.dlg-f .btn');if(f)f.focus();}});return close;}
 function confirmDlg(title,msg,fn,ok='删除'){let close;close=dialog(h('div',{class:'dlg',style:'width:420px'},h('div',{class:'dlg-h'},title),h('div',{class:'dlg-b',style:'color:var(--muted);font-size:13.5px'},msg),h('div',{class:'dlg-f'},h('button',{class:'btn',onclick:()=>close()},'取消'),h('button',{class:'btn pri',style:'background:var(--err);border-color:var(--err)',onclick:()=>{close();fn();}},ok))));}
 function renameR(r){if(state.view==='research'&&state.cur===r){const el=$('.rv-title');if(el){const inp=h('input',{class:'inp rv-title-in',value:r.title});const done=ok=>{if(ok&&inp.value.trim())r.title=inp.value.trim();const hd=$('#rvHead');if(hd)hd._h=null;refresh(r);};inp.addEventListener('keydown',e=>{if(e.key==='Enter')done(true);if(e.key==='Escape')done(false);});inp.addEventListener('blur',()=>done(true));el.replaceWith(inp);inp.focus();inp.select();return;}}
   let close;const inp=h('input',{class:'inp',value:r.title});close=dialog(h('div',{class:'dlg',style:'width:420px'},h('div',{class:'dlg-h'},'重命名研究'),h('div',{class:'dlg-b'},inp),h('div',{class:'dlg-f'},h('button',{class:'btn',onclick:()=>close()},'取消'),h('button',{class:'btn pri',onclick:()=>{if(inp.value.trim())r.title=inp.value.trim();close();refresh(r);}},'保存'))));setTimeout(()=>inp.select());}
@@ -1217,30 +1719,79 @@ function keyDlg(){let close;const nm=h('input',{class:'inp',placeholder:'例如�
   close=dialog(h('div',{class:'dlg',style:'width:460px'},h('div',{class:'dlg-h'},'创建密钥'),body,foot));setTimeout(()=>nm.focus());}
 
 
+/* ========== 模型接入 ========== */
+const MST={na:['平台提供','stopped'],untested:['未测试','stopped'],testing:['测试中','running'],ok:['已验证','done'],fail:['连不上','err']};
+const msPill=st=>{const x=MST[st]||MST.untested;return `<span class="pill ${x[1]}">${st==='testing'?`<span class="spin" style="display:grid">${I('loader',11)}</span>`:''}${x[0]}</span>`;};
+const msMark=x=>`<span class="prov-mk${x.builtin?' bi':''}">${x.builtin?AVATAR:esc(provOf(x.prov).mk)}</span>`;
+let msDraw=null,msDw=null;
+function vModels(){const v=h('div',{class:'view'}),pg=h('div',{class:'page wide'});v.append(pg);
+  pg.innerHTML=`<div class="page-h"><div><h1>模型接入</h1><p>管理研究使用的外部模型</p></div><span class="grow"></span><button class="btn pri" data-act="msNew">${I('plus',15)}接入外部大模型</button></div>`;
+  const inp=h('input',{class:'inp',placeholder:'搜索模型系列',value:state.msQ||'',style:'max-width:320px'});inp.addEventListener('input',()=>{state.msQ=inp.value;draw();});
+  const box=h('div',{class:'ms-box'});pg.append(h('div',{style:'margin-bottom:16px'},inp),box,h('p',{class:'ms-note'},'API Key 只保存在本机，不会随页面或导出文件外传。'));
+  function draw(){const q=(state.msQ||'').trim().toLowerCase();const rows=MSERIES.filter(x=>!q||(msName(x)+' '+(x.label||'')+' '+provOf(x.prov).n).toLowerCase().includes(q));
+    if(!rows.length){box.innerHTML='<div class="empty-s" style="padding:50px">没有匹配的模型系列</div>';return;}
+    const act=(t,a,x,dis)=>dis?`<button class="alnk" disabled title="${dis}">${t}</button>`:`<button class="alnk" data-act="${a}" data-id="${x.id}">${t}</button>`;
+    box.innerHTML=`<table class="tbl2 ms-tbl"><thead><tr><th>模型系列</th><th>凭证名称</th><th>授权状态</th><th>接口地址</th><th>已验证 / 模型数</th><th>更新时间</th><th>操作</th></tr></thead><tbody>${rows.map(x=>{const n=x.models.length,ok=x.models.filter(m=>m.st==='ok').length;
+      return `<tr><td><div class="ms-s">${msMark(x)}<div class="ms-nw"><div class="nm" title="${esc(msName(x))}">${esc(msName(x))}</div><small>${x.builtin?'内置':esc(provOf(x.prov).n)}</small></div></div></td><td>${x.builtin?'<span class="dim">—</span>':`<span class="ms-lb" title="${esc(x.label)}">${esc(x.label)}</span>`}</td><td>${msPill(x.st||'na')}</td><td><span class="ms-url" title="${esc(x.base||'')}">${esc(x.base||'—')}</span></td><td class="num">${x.builtin?n:ok+' / '+n}</td><td style="color:var(--dim)">${x.at?ago(x.at):'—'}</td><td><div class="acts">${act('测试','msTest',x,x.st==='testing'?'正在测试':'')}${act('模型管理','msModels',x)}${act('编辑','msEdit',x,x.builtin?'内置系列不能编辑':'')}${act('删除','msDel',x,x.builtin?'内置系列不能删除':'')}</div></td></tr>`;}).join('')}</tbody></table>`;}
+  msDraw=draw;draw();return v;}
+function msRefresh(){modelOk(state.prefs);if(state.draft)modelOk(state.draft);researches.forEach(r=>{if(r.status!=='running')modelOk(r);});if(state.view==='models'&&msDraw)msDraw();if(msDw)msDw();if(curCmp)curCmp.renderBar();}
+function fld(label,input,o={}){return h('div',{class:'fl'},h('label',{},label,o.req?h('span',{class:'req'},' *'):''),input,o.tip?h('small',{},o.tip):'');}
+function msPick(){let close,sel='deepseek';const grid=h('div',{class:'provs'});
+  const draw=()=>{grid.innerHTML='';PROVS.forEach(p=>grid.append(h('button',{class:'prov'+(sel===p.id?' sel':''),type:'button',onclick:()=>{sel=p.id;draw();},ondblclick:next,html:`<span class="prov-mk">${esc(p.mk)}</span><span class="pv-t"><b>${esc(p.n)}</b><small>${esc(p.base?p.base.replace(/^https?:\/\//,''):'自己填写接口地址')}</small></span>`})));};
+  function next(){close();msCred(provOf(sel),null);}
+  draw();close=dialog(h('div',{class:'dlg',style:'width:560px'},h('div',{class:'dlg-h'},'接入外部大模型'),h('div',{class:'dlg-b'},h('div',{class:'pv-lab'},'选择服务商'),grid),h('div',{class:'dlg-f'},h('button',{class:'btn',onclick:()=>close()},'取消'),h('button',{class:'btn pri',onclick:next},'下一步'))));}
+function msCred(pv,x){let close;const edit=!!x;const err=h('div',{class:'f-err'});
+  const sn=pv.id==='custom'?h('input',{class:'inp',maxlength:30,placeholder:'例如：组里部署的 vLLM',value:edit?(x.sname||''):''}):null;
+  const lb=h('input',{class:'inp',maxlength:50,placeholder:'例如：组里的 '+(pv.id==='custom'?'模型服务':pv.n),value:edit?x.label:(pv.id==='custom'?'':pv.n)});
+  const key=h('input',{class:'inp',type:'password',autocomplete:'off',spellcheck:'false',placeholder:edit&&x.hasKey?'已保存，留空不改':'粘贴 API Key'});
+  const base=h('input',{class:'inp mono',spellcheck:'false',placeholder:'https://…',value:edit?x.base:pv.base});
+  const save=()=>{const e=[];const s=sn?sn.value.trim():'',u=base.value.trim(),k=key.value.trim();
+    if(sn&&!s)e.push('请填写系列名称');if(!(edit&&x.hasKey)&&!k)e.push('请填写 API Key');if(!u)e.push('请填写接口地址');else{let ok=false;try{const p=new URL(u);ok=/^https?:$/.test(p.protocol)&&!!p.hostname;}catch(_){}if(!ok)e.push('接口地址格式不对，例如 https://api.example.com/v1');}
+    if(e.length){err.textContent=e.join('；');return;}
+    const lab=lb.value.trim()||(sn?s:pv.n);
+    if(edit){Object.assign(x,{label:lab,base:u,st:'untested',at:Date.now()},sn?{sname:s}:{},k?{hasKey:true}:{});x.models.forEach(m=>m.st='untested');close();msRefresh();toast('已保存，需要重新测试连接');}
+    else{MSERIES.push({id:'ms-'+Math.random().toString(36).slice(2,8),prov:pv.id,sname:s||undefined,label:lab,base:u,st:'untested',at:Date.now(),hasKey:true,models:(pv.seed||[]).map(n=>({name:n,st:'untested'}))});close();msRefresh();toast('已接入，测试通过后可在研究中选用');}};
+  const body=h('div',{class:'dlg-b'},...(sn?[fld('系列名称',sn,{req:1,tip:'显示在模型系列列表中的名称'})]:[]),fld('凭证名称',lb),fld('API Key',key,{req:1,tip:'只保存在本机'}),fld('接口地址（Base URL）',base,{req:1}),err);
+  close=dialog(h('div',{class:'dlg',style:'width:480px'},h('div',{class:'dlg-h'},edit?`编辑「${x.label}」凭证`:`添加 ${pv.n} 凭证`),body,h('div',{class:'dlg-f'},h('button',{class:'btn',onclick:()=>close()},'取消'),h('button',{class:'btn pri',onclick:save},edit?'保存':'确定'))));setTimeout(()=>(sn||(edit?key:key)).focus());}
+function msTest(x,m){const tgt=m?[m]:x.models;if(!m)x.st='testing';tgt.forEach(t=>{if(!x.builtin)t.st='testing';});msRefresh();
+  setTimeout(()=>{if(!MSERIES.includes(x)||(m&&!x.models.includes(m)))return;if(!x.builtin&&(!m||x.st!=='ok')){x.st='ok';x.at=Date.now();}tgt.forEach(t=>{if(!x.builtin)t.st='ok';});msRefresh();
+    toast(m?`${m.name} 连接正常`:x.models.length?`${msName(x)} 连接正常，${x.models.length} 个模型可用`:`${msName(x)} 连接正常，还没有模型`);},1100);}
+function msModels(x){const body=h('div',{class:'dw-b'}),foot=x.builtin?null:h('button',{class:'btn pri',onclick:()=>msModelDlg(x)},'添加模型');
+  const draw=()=>{if(!MSERIES.includes(x)){closeLayer();msDw=null;return;}
+    body.innerHTML=`<table class="tbl2"><thead><tr><th>模型名称</th><th>授权状态</th><th style="width:110px">操作</th></tr></thead><tbody>${x.models.map((m,i)=>`<tr><td><div class="nm mono">${esc(m.name)}</div>${m.note?`<small>${esc(m.note)}</small>`:''}</td><td><div class="ms-st">${msPill(x.builtin?'na':m.st)}<button class="alnk" data-mt="test" data-i="${i}"${m.st==='testing'?' disabled':''}>测试</button></div></td><td><div class="acts">${x.builtin?'<button class="alnk" disabled title="内置模型不能修改">编辑</button><button class="alnk" disabled title="内置模型不能删除">删除</button>':`<button class="alnk" data-mt="edit" data-i="${i}">编辑</button><button class="alnk" data-mt="del" data-i="${i}">删除</button>`}</div></td></tr>`).join('')||'<tr><td colspan="3"><div class="empty-s">还没有模型</div></td></tr>'}</tbody></table>${x.builtin?'<p class="ms-note">内置模型由平台提供，不能修改。</p>':''}`;
+    $$('[data-mt]',body).forEach(b=>b.onclick=()=>{const m=x.models[+b.dataset.i];if(b.dataset.mt==='test')msTest(x,m);else if(b.dataset.mt==='edit')msModelDlg(x,m);else confirmDlg(`删除模型「${m.name}」？`,'删除后，研究里就不能再选用这个模型。',()=>{x.models.splice(x.models.indexOf(m),1);msRefresh();toast('已删除');});});};
+  draw();drawer(msName(x)+' · 模型管理',body,foot);msDw=draw;}
+function msModelDlg(x,m){let close;const err=h('div',{class:'f-err'});const inp=h('input',{class:'inp mono',spellcheck:'false',placeholder:'例如：deepseek-flash',value:m?m.name:''});
+  const save=()=>{const n=inp.value.trim();if(!n){err.textContent='请填写模型名称';return;}if(x.models.some(o=>o!==m&&o.name===n)){err.textContent='这个系列里已经有 '+n;return;}
+    if(m){if(m.name!==n){m.name=n;m.st='untested';}}else x.models.push({name:n,st:'untested'});close();msRefresh();toast(m?'已保存':'已添加，测试通过后可在研究中选用');};
+  close=dialog(h('div',{class:'dlg',style:'width:440px'},h('div',{class:'dlg-h'},m?'编辑模型':`给「${x.label}」添加模型`),h('div',{class:'dlg-b'},fld('模型名称',inp,{req:1,tip:'需与服务商文档中的模型名称一致'}),err),h('div',{class:'dlg-f'},h('button',{class:'btn',onclick:()=>close()},'取消'),h('button',{class:'btn pri',onclick:save},m?'保存':'添加'))));setTimeout(()=>inp.focus());}
+
 /* ========== 事件委托 ========== */
-const ACT={go:a=>go(a.dataset.v),navMini:()=>{state.navMini=!state.navMini;renderNav();},openR:a=>{closeLayer();const r=getR(a.dataset.id);if(r)go('research',r);},
+const ACT={go:a=>go(a.dataset.v),msNew:()=>msPick(),msTest:a=>{const x=msFind(a.dataset.id);if(x)msTest(x);},msModels:a=>{const x=msFind(a.dataset.id);if(x)msModels(x);},msEdit:a=>{const x=msFind(a.dataset.id);if(x)msCred(provOf(x.prov),x);},msDel:a=>{const x=msFind(a.dataset.id);if(!x)return;const n=x.models.length;const inUse=state.prefs.msid===x.id||researches.some(r=>r.msid===x.id);confirmDlg(`删除「${x.label}」？`,`API Key 会一起从本机删除，无法恢复。${n?`其下的 ${n} 个模型也会删除。`:''}${inUse?'正在选用这些模型的研究会改用 Sage-A1.5。':''}`,()=>{MSERIES.splice(MSERIES.indexOf(x),1);msRefresh();toast('已删除');});},navMini:()=>{state.navMini=!state.navMini;renderNav();},openR:a=>{closeLayer();const r=getR(a.dataset.id);if(r)go('research',r);},
   rMenu:(a,e)=>{e.stopPropagation();const r=getR(a.dataset.id);openDD(a,d=>d.append(ddItem('重命名','',false,()=>{closeDD();renameR(r);},{icon:'edit'}),ddItem('删除','',false,()=>{closeDD();deleteR(r);},{icon:'trash',danger:true})),{right:true});},
   userMenu:a=>userMenu(a),rename:a=>renameR(getR(a.dataset.id)),
   art:a=>{const p=a.dataset.path;if(!ART[p])return;if(state.view!=='research'){const r=researches.find(x=>x.arts.includes(p));if(!r)return;go('research',r);}state.sideOpen=true;renderHead(state.cur);renderSide(state.cur,p);},
   cite:a=>openPaper(+a.dataset.i-1),
   paper:a=>openPaper(+a.dataset.i),addRef:a=>addRef(+a.dataset.i),copyId:a=>{toast('已复制文献库 ID');},openDs:a=>openDs(a.dataset.id),dsNew:(a,e)=>{e.stopPropagation();dsNew(a.dataset.id);},
   dataTab:a=>{state.dataTab=a.dataset.t;go('data');},skTab:a=>{state.skTab=a.dataset.t;go('skills');},skill:a=>openSkill(a.dataset.id,false),recipe:a=>openSkill(a.dataset.id,true),
-  openLib:()=>{state.dataSub='lib';go('data');},openUrl:a=>{if(a.dataset.url)window.open(a.dataset.url,'_blank','noopener');},dsDelAsk:(a,e)=>{e.stopPropagation();const d=dsInfo(a.dataset.id);d.confirm=true;updCard(d);},dsDelCancel:(a,e)=>{e.stopPropagation();const d=dsInfo(a.dataset.id);d.confirm=false;updCard(d);},dsDel:(a,e)=>{e.stopPropagation();const i=DATASETS.findIndex(d=>d.id===a.dataset.id);if(i>=0)DATASETS.splice(i,1);state.draft.data=state.draft.data.filter(x=>x!==a.dataset.id);renderCustom();toast('已删除');},dsCancel:(a,e)=>{e.stopPropagation();const d=dsInfo(a.dataset.id);d.cancel=true;DATASETS.splice(DATASETS.indexOf(d),1);renderCustom();},dsRetry:(a,e)=>{e.stopPropagation();const d=dsInfo(a.dataset.id);Object.assign(d,{state:'queued',pct:0,retried:true});updCard(d);upQueue.push({ds:d});runUploads();},topic:a=>{const t=TOPICS[+a.dataset.i];state.libQ=t[2];const inp=$('.ls-in');if(inp)inp.value=t[2];libSearch();},libClear:()=>{state.libQ='';state.libRes=null;const inp=$('.ls-in');if(inp){inp.value='';inp.focus();}renderLib();},sideToggle:()=>{const r=state.cur;state.sideOpen=!state.sideOpen;renderSide(r);renderHead(r);},
+  openLib:()=>{state.dataSub='lib';go('data');},openUrl:a=>{if(a.dataset.url)window.open(a.dataset.url,'_blank','noopener');},dsMenu:(a,e)=>{e.stopPropagation();const id=a.dataset.id;openDD(a,d=>d.append(ddItem('用它新建研究','',false,()=>{closeDD();dsNew(id);},{icon:'plus'}),ddItem('删除','',false,()=>{closeDD();dsDelete(id);},{icon:'trash',danger:true})),{right:true});},dsCancel:(a,e)=>{e.stopPropagation();const d=dsInfo(a.dataset.id);d.cancel=true;DATASETS.splice(DATASETS.indexOf(d),1);renderCustom();},dsRetry:(a,e)=>{e.stopPropagation();const d=dsInfo(a.dataset.id);Object.assign(d,{state:'queued',pct:0,retried:true});updCard(d);upQueue.push({ds:d});runUploads();},topic:a=>{const t=TOPICS[+a.dataset.i];state.libQ=t[2];const inp=$('.ls-in');if(inp)inp.value=t[2];libSearch();},libClear:()=>{state.libQ='';state.libRes=null;const inp=$('.ls-in');if(inp){inp.value='';inp.focus();}renderLib();},sideToggle:()=>{const r=state.cur;state.sideOpen=!state.sideOpen;renderSide(r);renderHead(r);},
   compact:a=>{const r=getR(a.dataset.id);r.ctx=Math.round(r.ctx*.4);r.el.append(h('div',{class:'round',html:'已压缩早期对话 · 计划、结论和产物路径已保留'}));renderHead(r);renderSide(r);stick(r);}};
 document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(a&&ACT[a.dataset.act]){e.preventDefault();ACT[a.dataset.act](a,e);}});
 
 /* ========== 启动 ========== */
 async function seed(){state.seeding=true;researches.forEach(r=>r.abort=true);researches.length=0;const mk=async(o,text,sc,agoMin)=>{const r=mkR(o);r.title=o.title;addUser(r,text,o.data&&o.data.length?o.data.map(id=>h('span',{class:'chip',html:I('db',13)+`<span>${esc((dsInfo(id)||{}).name||id)}</span>`})):null);await runSteps(r,sc(r),true);r.updated=Date.now()-agoMin*60000;return r;};
-  await mk({title:'运动想象 μ 节律对比',mode:'std',data:['mi_eeg_demo']},PROMPT.analysis,scAnalysis,1500);
-  await mk({title:'侵入式 BCI 研究梳理',mode:'std'},PROMPT.lit,scLit,130);
-  await mk({title:'离线解码好，闭环为何差',mode:'ask'},PROMPT.qa,scQa,200);
-  await mk({title:'神经反馈增强 μ-ERD：假设与实验方案',mode:'deep'},PROMPT.hypo,scHypo,1440*2);
+  await mk({title:'运动想象 μ 节律对比',data:['mi_eeg_demo']},PROMPT.analysis,scAnalysis,1500);
+  await mk({title:'侵入式 BCI 研究梳理'},PROMPT.lit,scLit,130);
+  await mk({title:'离线解码好，闭环为何差'},PROMPT.qa,scQa,200);
+  await mk({title:'神经反馈增强 μ-ERD：假设与实验方案'},PROMPT.hypo,scHypo,1440*2);
   researches.forEach(r=>{r.status='done';});state.seeding=false;}
 $$('img.logo').forEach(i=>i.src=LOGO);
 $('#lgLock').innerHTML=`${HB_CN}<span class="sep"></span><img class="sbl" src="${SB_LOGO}" alt="SeekBrain">`;
 document.title='书生·端砚 × SeekBrain';
 $('#lgForm').onsubmit=async e=>{e.preventDefault();const u=$('#lgUser').value.trim(),p=$('#lgPw').value;if(!u||!p){$('#lgErr').textContent='请输入账号和密码';return;}$('#lgBtn').disabled=true;await sleep(500);$('#lgBtn').disabled=false;if(p==='wrong'){$('#lgErr').textContent='账号或密码不正确';return;}$('#login').hidden=true;$('#lgErr').textContent='';};
-seed().then(()=>go('home'));
+function route(){state.routing=true;try{const m=(location.hash||'').match(/^#\/(\w+)(?:\/(\w+))?/);const r=m&&m[1]==='research'?getR(m[2]):null;if(r)go('research',r);else if(m&&['data','history','models','profile'].includes(m[1]))go(m[1]);else go('home');}finally{state.routing=false;}const hs=state.view==='research'?'#/research/'+state.cur.id:state.view==='home'?'':'#/'+state.view;if((location.hash||'')!==hs)history.replaceState(null,'',hs||location.pathname+location.search);}
+addEventListener('popstate',()=>{closeLayer();closeDD();route();});
+seed().then(route);
 
 </script>
 </body>
