@@ -513,6 +513,26 @@ h1.pf-name{margin:0}
 
 /* 完成的阶段和步骤用主题色，浅绿底上的绿色对勾对比太弱 */
 .stp.ok .stp-ic,.rs.done .rs-n{background:var(--soft);color:var(--acc)}
+
+/* 配色统一到主题色 */
+.pill.waiting{background:var(--soft);color:var(--acc)}
+.rc .dot{background:var(--acc)}
+.plan-card.pending{border-color:#bcb8f1;box-shadow:none}
+.pc-b .note{background:var(--soft);color:#3b37a8}
+.notice{background:var(--soft);color:#3b37a8}
+.dc-m .keep{color:var(--acc)}
+/* 流式输出时末尾的光标 */
+.answer .live>:last-child::after,.answer .live>ul:last-child>li:last-child::after,.answer .live>ol:last-child>li:last-child::after{content:"";display:inline-block;width:7px;height:1.05em;margin-left:3px;vertical-align:-3px;border-radius:2px;background:var(--acc);animation:caret 1s steps(2,start) infinite}
+.answer .live>ul:last-child::after,.answer .live>ol:last-child::after{content:none}
+@keyframes caret{to{visibility:hidden}}
+@media (prefers-reduced-motion:reduce){.answer .live>*::after{animation:none}}
+
+/* 输入框定高：数据标签放进底部工具栏单行显示，勾选数据不改变输入框高度；首页输入框文字多时框内滚动 */
+.cmp-bar .cmp-chips{flex:1 1 auto;min-width:0;display:flex;flex-wrap:nowrap;align-items:center;gap:6px;margin:0 6px;overflow-x:auto;scrollbar-width:none}
+.cmp-bar .cmp-chips::-webkit-scrollbar{display:none}
+.cmp-bar .cmp-chips:not(:empty){margin-bottom:0}
+.cmp-bar .cmp-chips .chip{flex-shrink:0;max-width:200px;height:28px}
+.cmp.big textarea{height:84px!important;max-height:84px;overflow-y:auto}
 </style>
 </head>
 <body>
@@ -1461,7 +1481,7 @@ document.addEventListener('mousedown',e=>{if(ddEl&&!ddEl.contains(e.target)&&!e.
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(ddEl){closeDD();return;}const L=$('#layer');if(L&&!L.querySelector('.ov.center')&&L.querySelector('.drawer'))closeLayer();else if(L&&!L.children.length&&!e.isComposing&&$('#login').hidden&&state.view==='research'&&state.sideOpen&&matchMedia('(max-width:1280px)').matches)closeSide();});
 function openDD(anchor,build,o={}){closeDD();const el=h('div',{class:'dd'});build(el);document.body.append(el);const r=anchor.getBoundingClientRect(),w=el.offsetWidth;let hh=el.offsetHeight;const below=innerHeight-r.bottom-14,above=r.top-14;let y;if(hh<=below)y=r.bottom+6;else if(hh<=above)y=r.top-hh-6;else{const dn=below>=above;el.style.maxHeight=Math.max(160,dn?below:above)+'px';el.style.overflowY='auto';hh=el.offsetHeight;y=dn?r.bottom+6:r.top-hh-6;}let x=o.right?r.right-w:r.left;x=Math.max(8,Math.min(x,innerWidth-w-8));el.style.left=x+'px';el.style.top=Math.max(8,y)+'px';ddEl=el;el._a=anchor;if(anchor.hasAttribute&&anchor.hasAttribute('aria-haspopup'))anchor.setAttribute('aria-expanded','true');return el;}
 const ddItem=(title,desc,checked,fn,o={})=>h('button',{class:'di'+(o.danger?' danger':''),type:'button',onclick:fn,html:`<span class="ck">${checked?I('check',15):o.icon?I(o.icon,15):''}</span><span><b>${esc(title)}</b>${desc?`<small>${esc(desc)}</small>`:''}</span>`});
-function mkComposer(cs,o){const el=h('div',{class:'cmp'+(o.big?' big':'')}),pal=h('div',{class:'pal',hidden:true}),chips=h('div',{class:'cmp-chips'}),ta=h('textarea',{rows:o.big?3:1,placeholder:o.placeholder}),queue=h('div',{class:'queue',hidden:true}),bar=h('div',{class:'cmp-bar'});el.append(pal,queue,chips,ta,bar);
+function mkComposer(cs,o){const el=h('div',{class:'cmp'+(o.big?' big':'')}),pal=h('div',{class:'pal',hidden:true}),chips=h('div',{class:'cmp-chips'}),ta=h('textarea',{rows:o.big?3:1,placeholder:o.placeholder}),queue=h('div',{class:'queue',hidden:true}),bar=h('div',{class:'cmp-bar'});el.append(pal,queue,ta,bar);
   const run=()=>o.r;const autosize=()=>{ta.style.height='auto';ta.style.height=Math.min(220,ta.scrollHeight)+'px';};
   function renderChips(){chips.innerHTML='';cs.data.forEach(id=>chips.append(h('span',{class:'chip',html:I('db',13)+`<span>${esc((dsInfo(id)||{}).name||id)}</span>`},h('button',{class:'x',title:'移除',html:I('x',12),onclick:()=>{cs.data=cs.data.filter(x=>x!==id);renderChips();}}))));cs.refs.forEach(i=>chips.append(h('span',{class:'chip',html:I('book',13)+`<span>${esc(LIB[i].t)}</span>`},h('button',{class:'x',title:'移除',html:I('x',12),onclick:()=>{cs.refs=cs.refs.filter(x=>x!==i);renderChips();}}))));}
   function renderBar(){const r=run(),running=r&&r.status==='running';ta.placeholder=running?'补充要求，本轮完成后送达…':o.placeholder;bar.innerHTML='';
@@ -1472,7 +1492,7 @@ function mkComposer(cs,o){const el=h('div',{class:'cmp'+(o.big?' big':'')}),pal=
       d.append(h('div',{class:'dh'},'官方数据库'),ddItem('BCI 文献库','102,251 篇 · 文献检索',cs.sources.lit,()=>{cs.sources.lit=!cs.sources.lit;re();}),ddItem('斑马鱼全脑结构连接','内置示例数据',cs.data.includes('zebrafish_sc'),()=>{tog('zebrafish_sc');re();}),h('hr'),h('div',{class:'dh'},'自定义数据库'));
       const rd=readyDs();if(!rd.length)d.append(ddItem('上传数据文件','',false,()=>{closeDD();pickFiles(id=>{if(!cs.data.includes(id))cs.data.push(id);renderChips();renderBar();});},{icon:'upload'}));rd.forEach(ds=>d.append(ddItem(ds.name,`${ds.format} · ${ds.size}`,cs.data.includes(ds.id),()=>{tog(ds.id);re();})));
       }),running);
-    bar.append(h('span',{class:'grow'}));
+    bar.append(chips);
     if(!running)modelOk(cs);
     b(I('cpu',16)+`<span class="mname">${esc(cs.model)}</span>`+I('chevD',13),'模型',a=>openDD(a,d=>{d.append(h('div',{class:'dh'},'模型'));usableModels().forEach(m=>d.append(ddItem(m.name,m.desc,cs.msid===m.sid&&cs.model===m.name,()=>{cs.model=m.name;cs.msid=m.sid;state.prefs.model=m.name;state.prefs.msid=m.sid;closeDD();renderBar();})));d.append(h('hr'),ddItem('管理模型接入','',false,()=>{closeDD();go('models');},{icon:'cpu'}));},{right:true}),running);
     if(running)bar.append(h('button',{class:'stop',type:'button',onclick:()=>stopR(r),html:I('stop',14)+'停止'}));
@@ -1554,7 +1574,9 @@ function drawSec(s){const st=s.status;const node=st==='done'?I('check',12):st===
   if(s.sumEl.textContent!==sum)s.sumEl.textContent=sum;s.linkEl.hidden=!(s.link&&st!=='wait');if(s.link)s.linkEl.dataset.path=s.link;}
 function proc(r){const run=runCard(r);if(run.cur<0){const s=mkSec(run,'思考与执行过程',0);s.flat=true;s.status='run';s.el.classList.add('open');run.cur=0;drawSec(s);}return run.secs[Math.min(run.cur,run.secs.length-1)];}
 function closeProc(r,stopped){const t=r.turn;if(!t||!t.run)return;t.run.secs.forEach(s=>{if(s.status==='run'||s.status==='wait'){s.status=stopped?'stop':'done';if(!state.prefs.thinkOpen||stopped)s.el.classList.remove('open');drawSec(s);}else if(stopped&&s.status==='todo'){s.status='skip';drawSec(s);}});t.run=null;}
-async function typeText(r,text,inst,render){if(inst){render(text);return;}const n=text.length,c=Math.max(3,Math.round(n/120));let i=0;while(i<n){i=Math.min(n,i+c);render(text.slice(0,i));stick(r);await wait(r,16,false);}}
+const nextFrame=()=>new Promise(res=>{let d=false;const f=()=>{if(!d){d=true;res();}};requestAnimationFrame(f);setTimeout(f,50);});
+async function streamTo(r,n,cps,onFrame){const v=cps*state.speed,t0=performance.now();let i=0;while(i<n){if(r.abort)throw ABORT;await nextFrame();const k=Math.min(n,Math.floor((performance.now()-t0)/1000*v)+1);if(k!==i){i=k;onFrame(i);stick(r);}}}
+async function typeText(r,text,inst,render){if(inst){render(text);return;}await streamTo(r,text.length,Math.max(90,text.length/2.5),i=>render(text.slice(0,i)));}
 const EX={
  async think(r,x,inst){const p=proc(r);p.curStep='正在思考';drawSec(p);const el=h('div',{class:'th'},h('em',{},'思考'));const tx=h('span');el.append(tx);p.bd.append(fx(el));await typeText(r,x.text,inst,v=>tx.textContent=v);p.sim+=x.dur||4;r.ctx+=Math.round(x.text.length*1.1);},
  async step(r,x,inst){const p=proc(r);p.curStep=x.title;p.n++;drawSec(p);
@@ -1564,7 +1586,7 @@ const EX={
    if(x.log){const lg=h('pre',{class:'log'});d.innerHTML='';d.append(lg);if(!inst){d.hidden=false;more.textContent='收起';}for(const l of x.log){if(typeof l==='function'){await l(r,inst,s=>{lg.textContent+=(lg.textContent?'\n':'')+s;stick(r);});continue;}lg.textContent+=(lg.textContent?'\n':'')+l;stick(r);await wait(r,650,inst);}}
    else await wait(r,(x.ms||900),inst);
    if(x.post)x.post(r,inst);sub.textContent=x.sub||'';ic.innerHTML=I('check',12);st.classList.add('ok');r.curStep=null;p.sim+=x.dur||5;r.ctx+=x.tok||1800;drawSec(p);if(x.log&&!inst){d.hidden=true;more.textContent='详情';}if(state.cur===r)updSideTabs(r);},
- async text(r,x,inst){const t=turn(r);const el=h('div',{class:'answer md',html:md(x.md)});t.body.append(el);if(!inst){const kids=[...el.children];kids.forEach(k=>k.classList.add('rv-hide'));try{for(const k of kids){await wait(r,110,false);k.classList.remove('rv-hide');fx(k,'rv-in');stick(r);}}finally{kids.forEach(k=>k.classList.remove('rv-hide'));}}(x.md.match(/〔(\d+)〕/g)||[]).forEach(m=>r.cites.add(+m.replace(/\D/g,'')-1));(x.cites||[]).forEach(i=>r.cites.add(i));r.ctx+=Math.round(x.md.length*1.1);
+ async text(r,x,inst){const t=turn(r);const el=h('div',{class:'answer md'});t.body.append(el);if(inst)el.innerHTML=md(x.md);else{const blocks=x.md.replace(/\r/g,'').split(/\n{2,}/).filter(b=>b.trim()),whole=b=>/^\s*(\||!\[|```|<<<)/.test(b),total=blocks.filter(b=>!whole(b)).reduce((n,b)=>n+b.length,0),cps=Math.max(140,total/4);for(const b of blocks){if(whole(b)){const w=h('div',{html:md(b)}),kids=[...w.children];el.append(...kids);kids.forEach(k=>fx(k,'rv-in'));stick(r);await wait(r,90,false);continue;}const live=h('div',{class:'live'});el.append(live);try{await streamTo(r,b.length,cps,i=>{live.innerHTML=md(b.slice(0,i));});}finally{live.replaceWith(...live.childNodes);}}}(x.md.match(/〔(\d+)〕/g)||[]).forEach(m=>r.cites.add(+m.replace(/\D/g,'')-1));(x.cites||[]).forEach(i=>r.cites.add(i));r.ctx+=Math.round(x.md.length*1.1);
    if(x.action)t.body.append(h('div',{class:'follow'},h('button',{class:'fchip',type:'button',onclick:x.action.fn,html:I('bolt',14)+esc(x.action.label)})));stick(r);},
  async arts(r,x){const t=turn(r);x.list.forEach(p=>{if(!r.arts.includes(p))r.arts.push(p);});t.body.append(h('div',{class:'arts'},x.list.map(p=>artCard(p))));stick(r);},
  async stages(r,x){const run=runCard(r);const at=x.at||0;x.list.forEach((n,i)=>{const s=mkSec(run,n,i);if(i<at){s.status='done';s.extra=x.prevNote||'沿用上方的计划';drawSec(s);}});run.cur=at;const s=run.secs[at];if(s){s.status='run';s.el.classList.add('open');drawSec(s);}},
