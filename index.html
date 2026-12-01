@@ -536,6 +536,13 @@ h1.pf-name{margin:0}
 
 /* 首页输入框高于后面的「研究示例」，向下弹出的 @ 数据面板不被压住 */
 .home>.cmp{z-index:5}
+
+.sd-n{display:none!important}
+.pc-f[hidden]{display:none}
+.chip[hidden]{display:none}
+.cmp-bar .cmp-chips{overflow:hidden}
+.chip.more{flex-shrink:0;padding:0 10px;color:var(--acc);background:var(--soft);border-color:#d6d4f6;cursor:pointer;font-weight:500}
+.cmp-bar .cmp-chips{flex:1 1 0}
 </style>
 </head>
 <body>
@@ -1480,7 +1487,9 @@ function openDD(anchor,build,o={}){closeDD();const el=h('div',{class:'dd'});buil
 const ddItem=(title,desc,checked,fn,o={})=>h('button',{class:'di'+(o.danger?' danger':''),type:'button',onclick:fn,html:`<span class="ck">${checked?I('check',15):o.icon?I(o.icon,15):''}</span><span><b>${esc(title)}</b>${desc?`<small>${esc(desc)}</small>`:''}</span>`});
 function mkComposer(cs,o){const el=h('div',{class:'cmp'+(o.big?' big':'')}),pal=h('div',{class:'pal',hidden:true}),chips=h('div',{class:'cmp-chips'}),ta=h('textarea',{rows:o.big?3:1,placeholder:o.placeholder}),queue=h('div',{class:'queue',hidden:true}),bar=h('div',{class:'cmp-bar'});el.append(pal,queue,ta,bar);
   const run=()=>o.r;const autosize=()=>{ta.style.height='auto';ta.style.height=Math.min(220,ta.scrollHeight)+'px';};
-  function renderChips(){chips.innerHTML='';cs.data.forEach(id=>chips.append(h('span',{class:'chip',html:I('db',13)+`<span>${esc((dsInfo(id)||{}).name||id)}</span>`},h('button',{class:'x',title:'移除',html:I('x',12),onclick:()=>{cs.data=cs.data.filter(x=>x!==id);renderChips();}}))));cs.refs.forEach(i=>chips.append(h('span',{class:'chip',html:I('book',13)+`<span>${esc(LIB[i].t)}</span>`},h('button',{class:'x',title:'移除',html:I('x',12),onclick:()=>{cs.refs=cs.refs.filter(x=>x!==i);renderChips();}}))));}
+  function renderChips(){chips.innerHTML='';cs.data.forEach(id=>{const nm=(dsInfo(id)||{}).name||id;chips.append(h('span',{class:'chip','data-name':nm,title:nm,html:I('db',13)+`<span>${esc(nm)}</span>`},h('button',{class:'x',title:'移除',html:I('x',12),onclick:()=>{cs.data=cs.data.filter(x=>x!==id);renderChips();}})));});cs.refs.forEach(i=>chips.append(h('span',{class:'chip','data-name':LIB[i].t,title:LIB[i].t,html:I('book',13)+`<span>${esc(LIB[i].t)}</span>`},h('button',{class:'x',title:'移除',html:I('x',12),onclick:()=>{cs.refs=cs.refs.filter(x=>x!==i);renderChips();}}))));if(chips.isConnected)fitChips();else requestAnimationFrame(fitChips);}
+  function fitChips(){const old=chips.querySelector('.chip.more');if(old)old.remove();const kids=[...chips.children];kids.forEach(c=>c.hidden=false);const W=chips.clientWidth;if(!kids.length||!W||chips.scrollWidth<=W+1)return;const gap=6,moreW=54;let used=0,shown=0;for(const c of kids){const w=c.offsetWidth+(shown?gap:0);if(used+w+gap+moreW<=W){used+=w;shown++;}else break;}const hid=kids.slice(shown);hid.forEach(c=>c.hidden=true);const names=hid.map(c=>c.dataset.name).join('、');chips.append(h('button',{class:'chip more',type:'button',title:names,'aria-label':`还有 ${hid.length} 项：${names}`,onclick:()=>{const b=[...bar.querySelectorAll('.cb')].find(x=>x.title==='选择这次研究用到的数据库');if(b)b.click();}},'+'+hid.length));}
+  if('ResizeObserver' in window)new ResizeObserver(()=>fitChips()).observe(chips);
   function renderBar(){const r=run(),running=r&&r.status==='running';ta.placeholder=running?'补充要求，本轮完成后送达…':o.placeholder;bar.innerHTML='';
     const b=(html,title,fn,dis,menu=true)=>{const x=h('button',{class:'cb',type:'button',title,html,'data-dd':'1',disabled:dis||null,'aria-haspopup':menu?'menu':null,'aria-expanded':menu?'false':null});x.onclick=e=>fn(e.currentTarget);bar.append(x);if(menu&&ddEl&&ddEl._a&&!ddEl._a.isConnected&&ddEl._a.title===title){ddEl._a=x;x.setAttribute('aria-expanded','true');}return x;};
     b(I('clip',18),'上传数据文件',()=>pickFiles(id=>{if(!cs.data.includes(id))cs.data.push(id);renderChips();renderBar();}),null,false).classList.add('sq');
@@ -1489,7 +1498,7 @@ function mkComposer(cs,o){const el=h('div',{class:'cmp'+(o.big?' big':'')}),pal=
       d.append(h('div',{class:'dh'},'官方数据库'),ddItem('BCI 文献库','102,251 篇 · 文献检索',cs.sources.lit,()=>{cs.sources.lit=!cs.sources.lit;re();}),ddItem('斑马鱼全脑结构连接','内置示例数据',cs.data.includes('zebrafish_sc'),()=>{tog('zebrafish_sc');re();}),h('hr'),h('div',{class:'dh'},'自定义数据库'));
       const rd=readyDs();if(!rd.length)d.append(ddItem('上传数据文件','',false,()=>{closeDD();pickFiles(id=>{if(!cs.data.includes(id))cs.data.push(id);renderChips();renderBar();});},{icon:'upload'}));rd.forEach(ds=>d.append(ddItem(ds.name,`${ds.format} · ${ds.size}`,cs.data.includes(ds.id),()=>{tog(ds.id);re();})));
       }),running);
-    bar.append(chips);
+    bar.append(chips);if(bar.isConnected)fitChips();else requestAnimationFrame(fitChips);
     if(!running)modelOk(cs);
     b(I('cpu',16)+`<span class="mname">${esc(cs.model)}</span>`+I('chevD',13),'模型',a=>openDD(a,d=>{d.append(h('div',{class:'dh'},'模型'));usableModels().forEach(m=>d.append(ddItem(m.name,m.desc,cs.msid===m.sid&&cs.model===m.name,()=>{cs.model=m.name;cs.msid=m.sid;state.prefs.model=m.name;state.prefs.msid=m.sid;closeDD();renderBar();})));d.append(h('hr'),ddItem('管理模型接入','',false,()=>{closeDD();go('models');},{icon:'cpu'}));},{right:true}),running);
     if(running)bar.append(h('button',{class:'stop',type:'button',onclick:()=>stopR(r),html:I('stop',14)+'停止'}));
@@ -1572,6 +1581,7 @@ function proc(r){const run=runCard(r);if(run.cur<0){const s=mkSec(run,'思考与
 function closeProc(r,stopped){const t=r.turn;if(!t||!t.run)return;t.run.secs.forEach(s=>{if(s.status==='run'||s.status==='wait'){s.status=stopped?'stop':'done';if(!state.prefs.thinkOpen||stopped)s.el.classList.remove('open');drawSec(s);}else if(stopped&&s.status==='todo'){s.status='skip';drawSec(s);}});t.run=null;}
 const nextFrame=()=>new Promise(res=>{let d=false;const f=()=>{if(!d){d=true;res();}};requestAnimationFrame(f);setTimeout(f,50);});
 async function streamTo(r,n,cps,onFrame){const v=cps*state.speed,t0=performance.now();let i=0;while(i<n){if(r.abort)throw ABORT;await nextFrame();const k=Math.min(n,Math.floor((performance.now()-t0)/1000*v)+1);if(k!==i){i=k;onFrame(i);stick(r);}}}
+async function streamDom(r,root,cps){if(!root)return;const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),nodes=[];let n;while((n=tw.nextNode()))if(n.nodeValue.trim())nodes.push([n,n.nodeValue]);const els=[...root.querySelectorAll('*')];els.forEach(e=>e.classList.add('sd-n'));nodes.forEach(([t])=>t.nodeValue='');const total=nodes.reduce((a,[,v])=>a+v.length,0),unhide=e=>{e.classList.remove('sd-n');if(!e.classList.length)e.removeAttribute('class');},show=t=>{for(let e=t.parentElement;e&&e!==root;e=e.parentElement)unhide(e);};let k=0,off=0;try{await streamTo(r,total,cps||Math.max(160,total/2.2),i=>{while(k<nodes.length&&off+nodes[k][1].length<=i){nodes[k][0].nodeValue=nodes[k][1];show(nodes[k][0]);off+=nodes[k][1].length;k++;}if(k<nodes.length&&i>off){nodes[k][0].nodeValue=nodes[k][1].slice(0,i-off);show(nodes[k][0]);}});}finally{nodes.forEach(([t,v])=>t.nodeValue=v);els.forEach(unhide);}}
 async function typeText(r,text,inst,render){if(inst){render(text);return;}await streamTo(r,text.length,Math.max(90,text.length/2.5),i=>render(text.slice(0,i)));}
 const EX={
  async think(r,x,inst){const p=proc(r);p.curStep='正在思考';drawSec(p);const el=h('div',{class:'th'},h('em',{},'思考'));const tx=h('span');el.append(tx);p.bd.append(fx(el));await typeText(r,x.text,inst,v=>tx.textContent=v);p.sim+=x.dur||4;r.ctx+=Math.round(x.text.length*1.1);},
@@ -1584,11 +1594,11 @@ const EX={
    if(x.post)x.post(r,inst);sub.textContent=x.sub||'';ic.innerHTML=I('check',12);st.classList.add('ok');r.curStep=null;p.sim+=x.dur||5;r.ctx+=x.tok||1800;drawSec(p);if(x.log&&!inst){d.hidden=true;more.textContent='详情';}if(state.cur===r)updSideTabs(r);},
  async text(r,x,inst){const t=turn(r);const el=h('div',{class:'answer md'});t.body.append(el);if(inst)el.innerHTML=md(x.md);else{const blocks=x.md.replace(/\r/g,'').split(/\n{2,}/).filter(b=>b.trim()),whole=b=>/^\s*(\||!\[|```|<<<)/.test(b),total=blocks.filter(b=>!whole(b)).reduce((n,b)=>n+b.length,0),cps=Math.max(140,total/4);for(const b of blocks){if(whole(b)){const w=h('div',{html:md(b)}),kids=[...w.children];el.append(...kids);kids.forEach(k=>fx(k,'rv-in'));stick(r);await wait(r,90,false);continue;}const live=h('div',{class:'live'});el.append(live);try{await streamTo(r,b.length,cps,i=>{live.innerHTML=md(b.slice(0,i));});}finally{live.replaceWith(...live.childNodes);}}}(x.md.match(/〔(\d+)〕/g)||[]).forEach(m=>r.cites.add(+m.replace(/\D/g,'')-1));(x.cites||[]).forEach(i=>r.cites.add(i));r.ctx+=Math.round(x.md.length*1.1);
    if(x.action)t.body.append(h('div',{class:'follow'},h('button',{class:'fchip',type:'button',onclick:x.action.fn,html:I('bolt',14)+esc(x.action.label)})));stick(r);},
- async arts(r,x){const t=turn(r);x.list.forEach(p=>{if(!r.arts.includes(p))r.arts.push(p);});t.body.append(h('div',{class:'arts'},x.list.map(p=>artCard(p))));stick(r);},
+ async arts(r,x,inst){const t=turn(r);x.list.forEach(p=>{if(!r.arts.includes(p))r.arts.push(p);});const box=h('div',{class:'arts'});t.body.append(box);for(const p of x.list){box.append(fx(artCard(p),'rv-in'));stick(r);if(!inst)await wait(r,90,false);}},
  async stages(r,x){const run=runCard(r);const at=x.at||0;x.list.forEach((n,i)=>{const s=mkSec(run,n,i);if(i<at){s.status='done';s.extra=x.prevNote||'沿用上方的计划';drawSec(s);}});run.cur=at;const s=run.secs[at];if(s){s.status='run';s.el.classList.add('open');drawSec(s);}},
  async stage(r,x){const run=turn(r).run;if(!run)return;const c=run.secs[run.cur];if(c&&(c.status==='run'||c.status==='wait')){c.status='done';if(!state.prefs.thinkOpen)c.el.classList.remove('open');drawSec(c);}run.cur=x.i;const s=run.secs[x.i];if(s){s.status='run';s.el.classList.add('open');drawSec(s);}if(state.cur===r)updSideTabs(r);},
  async chips(r,x){const t=turn(r);t.body.append(h('div',{class:'follow'},x.list.map(k=>{const e=EXAMPLES.find(e=>e.k===k);return h('button',{class:'fchip',type:'button',onclick:ev=>{(e.set.data||[]).forEach(id=>{if(dsInfo(id)&&!r.data.includes(id))r.data.push(id);});submit(r,PROMPT[k],ev.currentTarget);}},e.t);})));stick(r);},
- async round(r,x){const t=turn(r);t.body.append(h('div',{class:'round',html:`<b>第 ${x.n} 轮</b> / 最多 3 轮`}));},
+ async round(r,x){const t=turn(r);t.body.append(h('div',{class:'round',html:`<b>第 ${x.n} 轮</b>`}));},
  async fn(r,x,inst){await x.f(r,inst);}};
 async function runSteps(r,steps,inst=false){r.status='running';r.abort=false;r.updated=Date.now();refresh(r);
   try{for(let i=0;i<steps.length;i++){const x=steps[i];if(!x)continue;
@@ -1638,7 +1648,7 @@ async function planGate(r,x,inst){const t=turn(r),run=t.run,sec=run&&run.secs[ru
   if(x.fb)await revise(x.fb);
   for(;;){const fb=h('div',{class:'pc-f'});
     fb.append(h('button',{class:'btn pri sm',html:I('check',13)+'批准并执行','data-pc':'ok'}),h('button',{class:'btn sm','data-pc':'revise'},'提修改意见'),...(prev?[h('button',{class:'btn sm ghost','data-pc':'restore'},'恢复上一版')]:[]),h('span',{style:'flex:1'}),h('button',{class:'btn sm ghost','data-pc':'hold'},'暂不执行'));
-    draw('pending',fb);setSec('wait');r.status='waiting';refresh(r);anchorTo(r,card);
+    draw('pending',fb);fb.hidden=true;try{await streamDom(r,card.querySelector('.pc-b'));}finally{fb.hidden=false;}fx(fb,'rv-in');setSec('wait');r.status='waiting';refresh(r);anchorTo(r,card);
     const res=await new Promise(res=>{r.pending=res;$$('[data-pc]',card).forEach(b=>b.onclick=()=>{const a=b.dataset.pc;if(a==='revise'){fb.innerHTML='';const tip=h('div',{class:'f-err',id:uid('pc-e'),role:'alert',hidden:true},'请写下要修改的地方'),ta=h('textarea',{placeholder:'例如：基线改成 −2–0 s','aria-label':'修改意见','aria-describedby':tip.id});ta.addEventListener('input',()=>{if(ta.value.trim()&&!tip.hidden){tip.hidden=true;ta.removeAttribute('aria-invalid');}});fb.append(ta,tip,h('div',{style:'display:flex;gap:8px;width:100%'},h('button',{class:'btn pri sm',onclick:()=>{if(ta.value.trim()){r.pending=null;res({act:'revise',fb:ta.value.trim()});}else{tip.hidden=false;ta.setAttribute('aria-invalid','true');ta.focus();}}},'提交修改'),h('button',{class:'btn sm ghost',onclick:()=>{r.pending=null;res({act:'cancel'});}},'取消')));setTimeout(()=>ta.focus());return;}r.pending=null;res({act:a});});});
     r.status='running';refresh(r);if(!res)throw ABORT;
     r.stick=true;if(res.act==='said'){const ok=isOK(res.text);settle(ok);r.said={text:res.text,x:ok?null:Object.assign({},x,{plan:cur,ver,fb:res.text})};return 'said';}if(res.act==='ok'){draw('ok');setSec('run',`计划已批准（第 ${ver} 版）`);return 'ok';}if(res.act==='hold'){const hf=h('div',{class:'pc-f'},h('button',{class:'btn pri sm',onclick:()=>submit(r,'按这个计划执行')},'按此计划执行'));draw('held',hf);setSec('done','计划已保存，未执行');skipRest();r.hold={x:Object.assign({},x,{plan:cur,ver,fb:''}),foot:hf,mark:settle};return 'hold';}
@@ -1900,10 +1910,9 @@ function userMenu(a){const nb=$('#nav').getBoundingClientRect(),ub=$('.user').ge
   const w=Math.max(200,nb.width-24);el.style.width=w+'px';el.style.left=(nb.left+12)+'px';el.style.top=(ub.top-el.offsetHeight-8)+'px';}
 let pfTab='account';
 const PF={uid:'10086521',phone:'138****8000',email:'zhexian@example.com',github:null,wechat:null};
-const KEYS=[{name:'默认密钥',tail:'a3f9',created:Date.now()-12*864e5,used:Date.now()-2*36e5}];
 function vProfile(){const v=h('div',{class:'view'}),pg=h('div',{class:'pf'});v.append(pg);
   const L=h('aside',{class:'pf-l'},h('h1',{class:'pf-name'},state.user.name),h('div',{class:'pf-id'},'ID '+PF.uid),h('div',{class:'pf-sep'}));
-  [['account','账号信息','idcard'],['keys','密钥管理','key']].forEach(([k,l,ic])=>L.append(h('button',{class:'pf-nav'+(pfTab===k?' sel':''),type:'button',html:I(ic,17)+`<span>${l}</span>`,onclick:()=>{pfTab=k;go('profile');}})));
+  [['account','账号信息','idcard']].forEach(([k,l,ic])=>L.append(h('button',{class:'pf-nav'+(pfTab===k?' sel':''),type:'button',html:I(ic,17)+`<span>${l}</span>`,onclick:()=>{pfTab=k;go('profile');}})));
   const R=h('section',{class:'pf-r'});pg.append(L,R);
   const row=(ic,k,val,act,dim)=>h('div',{class:'pf-row'},h('span',{class:'pf-ic',html:I(ic,19)}),h('span',{class:'pf-k'},k),h('span',{class:'pf-v'+(dim?' dim':'')},val),h('span',{class:'pf-a'},act||''));
   const link=(t,fn)=>h('button',{class:'pf-link',type:'button',onclick:fn},t),solid=(t,fn)=>h('button',{class:'pf-btn',type:'button',onclick:fn},t);
@@ -1913,10 +1922,7 @@ function vProfile(){const v=h('div',{class:'view'}),pg=h('div',{class:'pf'});v.a
       row('wechat','微信',PF.wechat||'未绑定',PF.wechat?link('解绑',()=>{PF.wechat=null;go('profile');toast('已解绑微信');}):solid('绑定',()=>bindDlg('wechat')),!PF.wechat),
       h('div',{class:'pf-h',style:'margin-top:56px'},h('h3',{},'账户管理')),
       row('lock','密码','*********',solid('设置',pwdDlg)),
-      row('ucircle','注销账号','',link('注销',()=>confirmDlg('注销账号？','注销后，你的研究记录、上传的数据和密钥都会删除，且无法恢复。',()=>{toast('账号已注销');logout();},'注销账号'))));}
-  else{R.append(h('div',{class:'pf-h'},h('h3',{},'密钥管理'),solid('创建密钥',keyDlg)),h('p',{class:'pf-ds'},'用于在脚本或其他工具里调用 SeekBrain 研究与 BCI 文献库接口。密钥只在创建时完整显示一次，请妥善保存。'));
-    if(!KEYS.length)R.append(h('div',{class:'empty-s',style:'padding:40px'},'还没有密钥'));
-    KEYS.forEach(k=>R.append(h('div',{class:'pf-row'},h('span',{class:'pf-ic',html:I('key',19)}),h('span',{class:'pf-k'},k.name),h('span',{class:'pf-v'},h('code',{class:'pf-key'},'sk-••••••••••••'+k.tail),h('small',{},`创建于 ${fmtDate(k.created)} · ${k.used?'最近使用 '+ago(k.used):'从未使用'}`)),h('span',{class:'pf-a'},link('删除',()=>confirmDlg(`删除密钥「${k.name}」？`,'删除后，使用这个密钥的脚本会立即无法调用接口。',()=>{KEYS.splice(KEYS.indexOf(k),1);go('profile');toast('已删除密钥');}))))));}
+      row('ucircle','注销账号','',link('注销',()=>confirmDlg('注销账号？','注销后，你的研究记录和上传的数据都会删除，且无法恢复。',()=>{toast('账号已注销');logout();},'注销账号'))));}
   return v;}
 function editDlg(kind){const isP=kind==='phone';let close,timer;const fmtOk=v=>isP?/^1\d{10}$/.test(v):/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v),fmtMsg=isP?'手机号码格式不对':'邮箱地址格式不对';const inp=h('input',{class:'inp',placeholder:isP?'11 位手机号码':'name@example.com','aria-label':isP?'新手机号码':'新邮箱地址'}),code=h('input',{class:'inp',placeholder:'6 位数字',style:'flex:1','aria-label':'验证码'});
   const send=h('button',{class:'btn',type:'button',style:'height:38px',onclick:()=>{if(!inp.value.trim())return toast(isP?'请先填写手机号码':'请先填写邮箱地址');if(!fmtOk(inp.value.trim()))return toast(fmtMsg);let n=60;send.disabled=true;send.textContent=`${n} 秒后重发`;timer=setInterval(()=>{n--;send.textContent=`${n} 秒后重发`;if(n<=0){clearInterval(timer);send.disabled=false;send.textContent='获取验证码';}},1000);toast('验证码已发送');}},'获取验证码');
@@ -1928,12 +1934,6 @@ function bindDlg(kind){let close;const gh=kind==='github';close=dialog(h('div',{
 function pwdDlg(){let close;const f=(ph,lb)=>h('input',{class:'inp',type:'password',placeholder:ph,autocomplete:'off','aria-label':lb});const a=f('','当前密码'),b=f('至少 8 位','新密码'),c=f('','确认新密码');
   close=dialog(h('div',{class:'dlg',style:'width:420px'},h('div',{class:'dlg-h'},'设置密码'),h('div',{class:'dlg-b'},h('div',{class:'fl'},h('label',{},'当前密码'),a),h('div',{class:'fl'},h('label',{},'新密码'),b),h('div',{class:'fl',style:'margin-bottom:0'},h('label',{},'确认新密码'),c)),
     h('div',{class:'dlg-f'},h('button',{class:'btn',onclick:()=>close()},'取消'),h('button',{class:'btn pri',onclick:()=>{if(!a.value)return toast('请填写当前密码');if(b.value.length<8)return toast('新密码至少 8 位');if(b.value!==c.value)return toast('两次输入的新密码不一致');close();toast('密码已更新');}},'保存密码'))));setTimeout(()=>a.focus());}
-function keyDlg(){let close,shown=false;const nm=h('input',{class:'inp',placeholder:'例如：实验室服务器','aria-label':'名称'});const body=h('div',{class:'dlg-b'},h('div',{class:'fl',style:'margin-bottom:0'},h('label',{},'名称'),nm));const foot=h('div',{class:'dlg-f'});
-  const create=()=>{const name=nm.value.trim()||'未命名密钥';const hex=[...crypto.getRandomValues(new Uint8Array(20))].map(b=>b.toString(16).padStart(2,'0')).join('');const full='sk-sb-'+hex;KEYS.unshift({name,tail:hex.slice(-4),created:Date.now(),used:null});
-    shown=true;body.innerHTML='';body.append(h('p',{style:'margin:0 0 10px;font-size:13.5px;color:var(--muted)'},'这是密钥唯一一次完整显示，请现在复制保存。'),h('code',{class:'pf-key full'},full));
-    foot.innerHTML='';foot.append(h('button',{class:'btn',html:I('copy',14)+'复制',onclick:()=>{(navigator.clipboard?navigator.clipboard.writeText(full):Promise.reject()).then(()=>toast('已复制'),()=>toast('请手动选中复制'));}}),h('button',{class:'btn pri',onclick:()=>close()},'完成'));setTimeout(()=>{const cb=foot.querySelector('.btn');if(cb)cb.focus();});};
-  foot.append(h('button',{class:'btn',onclick:()=>close()},'取消'),h('button',{class:'btn pri',onclick:create},'创建密钥'));
-  close=dialog(h('div',{class:'dlg',style:'width:460px'},h('div',{class:'dlg-h'},'创建密钥'),body,foot),{locked:()=>shown,onClose:()=>{if(shown&&state.view==='profile')go('profile');}});setTimeout(()=>nm.focus());}
 
 
 /* ========== 模型接入 ========== */
