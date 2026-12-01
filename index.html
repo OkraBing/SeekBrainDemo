@@ -303,7 +303,6 @@ button,.rc,.exc,.art,.dcard,.ocard,.topic,.ri,.chip,.pf-row{transition:backgroun
 .pf-ds{margin:-6px 0 14px;font-size:13.5px;color:var(--muted)}
 .pf-key{font-family:var(--mono);font-size:13px;color:var(--text)}.pf-key.full{display:block;padding:10px 12px;border-radius:8px;background:#f5f6fa;border:1px solid var(--line);word-break:break-all;user-select:all}
 .qr{width:150px;height:150px;margin:6px auto 12px;border:1px dashed #cfd4e3;border-radius:12px;display:grid;place-items:center;color:var(--dim);font-size:13px;background:#fafbfd}
-.demo-tag{flex-shrink:0;height:20px;padding:0 8px;border-radius:10px;background:#fff4e0;color:#b56a00;font-size:11px;font-weight:600;display:inline-flex;align-items:center;cursor:default}.nav.mini .demo-tag{display:none}
 .ls-gap{height:28px}
 /* 科学数据 */
 .dpage{max-width:1120px}
@@ -832,7 +831,7 @@ const STATUS={running:['进行中','running'],waiting:['等待确认','waiting']
 
 /* ========== 导航 ========== */
 function renderNav(){const nav=$('#nav');nav.className='nav'+(state.navMini?' mini':'');const rec=researches.filter(r=>r.turns>0).sort((a,b)=>b.updated-a.updated).slice(0,8);
-  const html=`<div class="nav-top"><div class="brand" data-act="go" data-v="home" title="书生·端砚" style="cursor:pointer">${HB_CN}${AVATAR}</div><span class="demo-tag" title="页面里的研究、文献和数据都是演示内容">演示</span><button class="ib nav-collapse" data-act="navMini" title="${state.navMini?'展开导航':'收起导航'}">${I('chevL',15)}</button></div>
+  const html=`<div class="nav-top"><div class="brand" data-act="go" data-v="home" title="书生·端砚" style="cursor:pointer">${HB_CN}${AVATAR}</div><button class="ib nav-collapse" data-act="navMini" title="${state.navMini?'展开导航':'收起导航'}">${I('chevL',15)}</button></div>
   <div class="nav-items"><button class="nv first${state.view==='home'?' sel':''}" data-act="go" data-v="home" title="新建研究">${I('plus',19)}<span>新建研究</span></button>
   <button class="nv${state.view==='data'?' sel':''}" data-act="go" data-v="data" title="科学数据">${I('db',18)}<span>科学数据</span></button>
   <button class="nv mini-only${state.view==='history'?' sel':''}" data-act="go" data-v="history" title="全部研究">${I('clock',18)}</button></div>
