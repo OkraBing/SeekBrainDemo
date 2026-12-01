@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SeekBrain · 脑机接口专家（改造原型）</title>
+<title>书生·端砚 × SeekBrain</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNS4xMTQzNSIgZmlsbD0id2hpdGUiLz4KPHBhdGggZD0iTTEyLjM1NTQgMTguMjg4OEMxMy4wNjYyIDE4LjI4ODggMTMuNjQyNCAxOC44NjUyIDEzLjY0MjQgMTkuNTc2VjIxLjI3QzEzLjY0MjQgMjEuOTgwOSAxMy4wNjYyIDIyLjU1NzIgMTIuMzU1NCAyMi41NTczQzExLjY0NDUgMjIuNTU3MyAxMS4wNjgxIDIxLjk4MDkgMTEuMDY4MSAyMS4yN1YxOS41NzZDMTEuMDY4MSAxOC44NjUxIDExLjY0NDUgMTguMjg4OCAxMi4zNTU0IDE4LjI4ODhaIiBmaWxsPSIjMTgzODg5Ii8+CjxwYXRoIGQ9Ik0yMC42MjkzIDE4LjI4ODhDMjEuMzQwMiAxOC4yODg4IDIxLjkxNjYgMTguODY1MiAyMS45MTY2IDE5LjU3NlYyMS4yN0MyMS45MTY2IDIxLjk4MDkgMjEuMzQwMiAyMi41NTcyIDIwLjYyOTMgMjIuNTU3M0MxOS45MTg0IDIyLjU1NzMgMTkuMzQyMSAyMS45ODA5IDE5LjM0MjEgMjEuMjdWMTkuNTc2QzE5LjM0MjEgMTguODY1MSAxOS45MTg0IDE4LjI4ODggMjAuNjI5MyAxOC4yODg4WiIgZmlsbD0iIzE4Mzg4OSIvPgo8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTExLjIwMSA3Ljc1MTgxQzExLjMxIDcuNzA4NzUgMTEuNDIwOSA3LjY2NzA2IDExLjUzMzggNy42MjY4MUMxMS42NTAzIDcuNTg1MjUgMTEuNzY5IDcuNTQ1MjIgMTEuODg5OCA3LjUwNjc2QzEyLjEzMTQgNy40Mjk4MiAxMi4zODE1IDcuMzU5MjUgMTIuNjQwMyA3LjI5NTNDMTIuNzY5NyA3LjI2MzMzIDEyLjkwMTMgNy4yMzMgMTMuMDM1MSA3LjIwNDQyQzEzLjEwMiA3LjE5MDEzIDEzLjE2OTQgNy4xNzY0MyAxMy4yMzc0IDcuMTYzMDFDMTMuNDQxNCA3LjEyMjc1IDEzLjY1MDQgNy4wODYzOSAxMy44NjQ1IDcuMDU0MTVDMTQuMDA3MyA3LjAzMjY2IDE0LjE1MjMgNy4wMTI4NSAxNC4yOTk3IDYuOTk1MDRDMTQuNzQxNyA2Ljk0MTYxIDE1LjIwNDUgNi45MDUxOCAxNS42ODkgNi44ODY3MUMxNS45MzEyIDYuODc3NDcgMTYuMTc4OCA2Ljg3MjY1IDE2LjQzMTkgNi44NzI2NEMxNi42MjQxIDYuODcyNjQgMTYuODEzIDYuODc1NjMgMTYuOTk4OSA2Ljg4MDk4QzE3LjEzOCA2Ljg4NDk4IDE3LjI3NTQgNi44OTAyIDE3LjQxMTEgNi44OTcxMkMxNy42MTggNi45MDc2OCAxNy44MjA4IDYuOTIxODcgMTguMDE5NyA2LjkzOTA1QzE4LjEyNjEgNi45NDgyNCAxOC4yMzE0IDYuOTU3OTYgMTguMzM1NiA2Ljk2OUMxOC40NTEzIDYuOTgxMjcgMTguNTY1NiA2Ljk5NTEyIDE4LjY3ODYgNy4wMDk2MkMxOC43MTIyIDcuMDEzOTQgMTguNzQ1NyA3LjAxNzg3IDE4Ljc3OTEgNy4wMjIzOEMxOC43OTYxIDcuMDI0NjggMTguODEyOSA3LjAyNzMzIDE4LjgyOTkgNy4wMjk2OEMxOC45NTg2IDcuMDQ3NTIgMTkuMDg1NSA3LjA2NjUgMTkuMjEwNiA3LjA4NzIzQzE5LjMxMzQgNy4xMDQyNiAxOS40MTQ5IDcuMTIyNzIgMTkuNTE1MyA3LjE0MTY1QzE5LjYxODYgNy4xNjExMyAxOS43MjA3IDcuMTgxMTQgMTkuODIxNSA3LjIwMjU5QzE5Ljg0MDIgNy4yMDY1OCAxOS44NTg5IDcuMjEwNzggMTkuODc3NSA3LjIxNDgzQzE5Ljk5MTcgNy4yMzk2NiAyMC4xMDQzIDcuMjY1NjUgMjAuMjE1MyA3LjI5Mjk2QzIwLjIzODMgNy4yOTg2MiAyMC4yNjEyIDcuMzA0NjQgMjAuMjg0IDcuMzEwNEMyMC4zMjU2IDcuMzIwOSAyMC4zNjcxIDcuMzMxMzQgMjAuNDA4MiA3LjM0MjE4QzIwLjQzOTYgNy4zNTA0MiAyMC40NzA3IDcuMzU4OTkgMjAuNTAxNyA3LjM2NzQ0QzIwLjUzMDYgNy4zNzUyOSAyMC41NTk1IDcuMzgyODQgMjAuNTg4MiA3LjM5MDg3QzIwLjYzMzYgNy40MDM2IDIwLjY3ODcgNy40MTY3OCAyMC43MjM2IDcuNDI5OTRDMjAuNzM5OSA3LjQzNDcgMjAuNzU2MSA3LjQzOTQ0IDIwLjc3MjMgNy40NDQyNkMyMC44MTg3IDcuNDU4MDggMjAuODY0OCA3LjQ3MjQzIDIwLjkxMDYgNy40ODY3MUMyMC45MjQ3IDcuNDkxMTIgMjAuOTM4OSA3LjQ5NTI4IDIwLjk1MyA3LjQ5OTczQzIxLjAwMTggNy41MTUxMSAyMS4wNTAxIDcuNTMwOTcgMjEuMDk4MSA3LjU0Njg2QzIxLjEwOTMgNy41NTA1NyAyMS4xMjA1IDcuNTU0MDcgMjEuMTMxNyA3LjU1NzhDMjEuMTY5NSA3LjU3MDQ1IDIxLjIwNzEgNy41ODMzOCAyMS4yNDQ0IDcuNTk2MzRDMjEuMjY3OSA3LjYwNDQ4IDIxLjI5MTQgNy42MTIzIDIxLjMxNDggNy42MjA1NkMyMS4zNTYxIDcuNjM1MjEgMjEuMzk3MSA3LjY1MDMyIDIxLjQzNzkgNy42NjUzNUMyMS40NTI0IDcuNjcwNjYgMjEuNDY2OCA3LjY3NTg4IDIxLjQ4MTIgNy42ODEyNEMyMS41MTQ5IDcuNjkzODIgMjEuNTQ4MyA3LjcwNjk0IDIxLjU4MTcgNy43MTk3OEMyMS42MDk0IDcuNzMwNDQgMjEuNjM3IDcuNzQwOTggMjEuNjY0NSA3Ljc1MTgxQzIxLjY4MzggNy43NTk0NSAyMS43MDMxIDcuNzY3MjcgMjEuNzIyMyA3Ljc3NDk5QzIxLjc1ODQgNy43ODk0OSAyMS43OTQ0IDcuODAzOTMgMjEuODMwMSA3LjgxODc0QzIxLjg1MjkgNy44MjgxOCAyMS44NzU1IDcuODM3ODIgMjEuODk4MSA3Ljg0NzM4QzIxLjkzMDIgNy44NjA5NyAyMS45NjIyIDcuODc0NDQgMjEuOTkzOSA3Ljg4ODI3QzIyLjAxODkgNy44OTkxNSAyMi4wNDM2IDcuOTEwMzEgMjIuMDY4NCA3LjkyMTM0QzIyLjA5NSA3LjkzMzE5IDIyLjEyMTUgNy45NDUgMjIuMTQ3OCA3Ljk1NzAyQzIyLjE3NzIgNy45NzA0NCAyMi4yMDY1IDcuOTg0MDEgMjIuMjM1NiA3Ljk5NzY0QzIyLjI2MTIgOC4wMDk2NSAyMi4yODY4IDguMDIxNjggMjIuMzEyMiA4LjAzMzg0QzIyLjMzNjggOC4wNDU2MyAyMi4zNjEyIDguMDU3NTggMjIuMzg1NiA4LjA2OTUyQzIyLjQxMTMgOC4wODIxMSAyMi40MzY5IDguMDk0NzggMjIuNDYyNCA4LjEwNzU0QzIyLjQ4NzYgOC4xMjAxNCAyMi41MTI1IDguMTMzMDYgMjIuNTM3NCA4LjE0NTgyQzIyLjU2NDcgOC4xNTk3OCAyMi41OTE5IDguMTczNTkgMjIuNjE4OSA4LjE4Nzc1QzIyLjY0NzMgOC4yMDI2NSAyMi42NzU1IDguMjE3OTQgMjIuNzAzNiA4LjIzMzA2QzIyLjcyMTggOC4yNDI4OCAyMi43NDAxIDguMjUyNTggMjIuNzU4MiA4LjI2MjQ5QzIyLjc4NjIgOC4yNzc3NSAyMi44MTQgOC4yOTMxMSAyMi44NDE2IDguMzA4NThDMjIuODY3OSA4LjMyMzM0IDIyLjg5NDIgOC4zMzgxNyAyMi45MjAyIDguMzUzMTFDMjIuOTMxNiA4LjM1OTY2IDIyLjk0MyA4LjM2NjMyIDIyLjk1NDMgOC4zNzI5QzIyLjk4ODIgOC4zOTI1MyAyMy4wMjIgOC40MTIwOCAyMy4wNTU0IDguNDMyMDJDMjMuMDc4MiA4LjQ0NTYyIDIzLjEwMDggOC40NTk0MiAyMy4xMjMzIDguNDczMTdDMjMuMTQ5OSA4LjQ4OTMyIDIzLjE3NjMgOC41MDU1MSAyMy4yMDI1IDguNTIxODZDMjMuMjE0OCA4LjUyOTUzIDIzLjIyNyA4LjUzNzMzIDIzLjIzOTIgOC41NDUwNEMyMy4yNzAyIDguNTY0NTQgMjMuMzAwOSA4LjU4NDEyIDIzLjMzMTQgOC42MDM4OUMyMy4zNTE5IDguNjE3MTggMjMuMzcyMyA4LjYzMDU5IDIzLjM5MjYgOC42NDRDMjMuNDIwOCA4LjY2MjYgMjMuNDQ4OSA4LjY4MTE1IDIzLjQ3NjcgOC42OTk5OUMyMy40OTE2IDguNzEwMDQgMjMuNTA2MyA4LjcyMDMzIDIzLjUyMSA4LjczMDQ2QzIzLjU0NzkgOC43NDg4OSAyMy41NzQ3IDguNzY3MjcgMjMuNjAxMiA4Ljc4NTkzQzIzLjYyMjUgOC44MDA5MiAyMy42NDM3IDguODE2MTEgMjMuNjY0OCA4LjgzMTI0QzIzLjY4NzYgOC44NDc2MSAyMy43MTA0IDguODYzOTMgMjMuNzMzIDguODgwNDZDMjMuNzQ5OSA4Ljg5Mjg2IDIzLjc2NjcgOC45MDU0NiAyMy43ODM1IDguOTE3OTZDMjMuODA5MSA4LjkzNjk4IDIzLjgzNDYgOC45NTYwMiAyMy44NTk4IDguOTc1MjVDMjMuODc4NCA4Ljk4OTQxIDIzLjg5NjkgOS4wMDM2OSAyMy45MTUzIDkuMDE3OTZDMjMuOTM3NSA5LjAzNTE4IDIzLjk1OTcgOS4wNTI0IDIzLjk4MTcgOS4wNjk3OEMyMy45OTk4IDkuMDg0MTMgMjQuMDE3OSA5LjA5ODU1IDI0LjAzNTggOS4xMTMwMUMyNC4wNTk1IDkuMTMyMDQgMjQuMDgzMSA5LjE1MTA5IDI0LjEwNjQgOS4xNzAzQzI0LjEyMTcgOS4xODI4OSAyNC4xMzY4IDkuMTk1NjYgMjQuMTUyIDkuMjA4MzJDMjQuMTc3MyA5LjIyOTQxIDI0LjIwMjQgOS4yNTA1NyAyNC4yMjczIDkuMjcxODZDMjQuMjQxNCA5LjI4Mzk2IDI0LjI1NTQgOS4yOTYxNiAyNC4yNjk0IDkuMzA4MzJDMjQuMjkyMiA5LjMyODA3IDI0LjMxNDkgOS4zNDc3OCAyNC4zMzc0IDkuMzY3N0MyNC4zNTYzIDkuMzg0NDggMjQuMzc1MiA5LjQwMTMxIDI0LjM5MzkgOS40MTgyMkMyNC40MTIzIDkuNDM0OCAyNC40MzA1IDkuNDUxNTIgMjQuNDQ4NiA5LjQ2ODIyQzI0LjQ2OTYgOS40ODc1IDI0LjQ5MDQgOS41MDY4NSAyNC41MTExIDkuNTI2MjlDMjQuNTI2NyA5LjU0MDk0IDI0LjU0MjMgOS41NTU1NyAyNC41NTc3IDkuNTcwM0MyNC41Nzc1IDkuNTg5MTUgMjQuNTk3MSA5LjYwODA5IDI0LjYxNjYgOS42MjcwN0MyNC42MzUzIDkuNjQ1MjUgMjQuNjUzOSA5LjY2MzQ1IDI0LjY3MjMgOS42ODE3NkMyNC42ODc0IDkuNjk2NzggMjQuNzAyNCA5LjcxMTk3IDI0LjcxNzQgOS43MjcwN0MyNC43MzY0IDkuNzQ2MjcgMjQuNzU1NiA5Ljc2NTI5IDI0Ljc3NDQgOS43ODQ2MkMyNC43OTI0IDkuODAzMDkgMjQuODEgOS44MjE3NyAyNC44Mjc4IDkuODQwMzVDMjQuODQ1NiA5Ljg1ODk5IDI0Ljg2MzMgOS44Nzc1OSAyNC44ODA5IDkuODk2MzRDMjQuODkzMSA5LjkwOTQgMjQuOTA1MiA5LjkyMjU1IDI0LjkxNzQgOS45MzU2N0MyNC45NDE3IDkuOTYyMDIgMjQuOTY1OCA5Ljk4ODUxIDI0Ljk4OTggMTAuMDE1MUMyNC45OTU4IDEwLjAyMTkgMjUuMDAxOSAxMC4wMjg2IDI1LjAwOCAxMC4wMzU0QzI1LjAzMzQgMTAuMDYzOCAyNS4wNTg2IDEwLjA5MjQgMjUuMDgzNSAxMC4xMjExQzI1LjA5MjcgMTAuMTMxNiAyNS4xMDE3IDEwLjE0MjMgMjUuMTEwOCAxMC4xNTI5QzI1LjEzMzcgMTAuMTc5NCAyNS4xNTY0IDEwLjIwNTggMjUuMTc4OCAxMC4yMzI1QzI1LjE5MDcgMTAuMjQ2NyAyNS4yMDI1IDEwLjI2MSAyNS4yMTQyIDEwLjI3NTJDMjUuMjMxNiAxMC4yOTYzIDI1LjI0ODkgMTAuMzE3NCAyNS4yNjYxIDEwLjMzODVDMjUuMzE0OSAxMC4zOTg4IDI1LjM2MjUgMTAuNDU5NiAyNS40MDkzIDEwLjUyMDhDMjUuNDIwOCAxMC41MzU4IDI1LjQzMjMgMTAuNTUwOCAyNS40NDM3IDEwLjU2NTlDMjUuNDU2NyAxMC41ODMyIDI1LjQ2OTYgMTAuNjAwNiAyNS40ODI1IDEwLjYxOEMyNS40OTc0IDEwLjYzODEgMjUuNTEyMyAxMC42NTgyIDI1LjUyNyAxMC42Nzg0QzI1LjU0MzcgMTAuNzAxNCAyNS41NjAzIDEwLjcyNDUgMjUuNTc2NyAxMC43NDc2QzI1LjU5MDcgMTAuNzY3MiAyNS42MDQ2IDEwLjc4NjggMjUuNjE4NCAxMC44MDY1QzI1LjYyOTMgMTAuODIyMiAyNS42NDAxIDEwLjgzNzkgMjUuNjUxIDEwLjg1MzZDMjUuNjY3OCAxMC44NzgxIDI1LjY4NDYgMTAuOTAyNyAyNS43MDEyIDEwLjkyNzNDMjUuNzEzMyAxMC45NDUzIDI1LjcyNTIgMTAuOTYzNCAyNS43MzcyIDEwLjk4MTVDMjUuNzQ5MyAxMC45OTk4IDI1Ljc2MTYgMTEuMDE4IDI1Ljc3MzYgMTEuMDM2NEMyNS43ODgzIDExLjA1ODkgMjUuODAyNyAxMS4wODE2IDI1LjgxNzEgMTEuMTA0MkMyNS44MyAxMS4xMjQzIDI1Ljg0MjcgMTEuMTQ0NiAyNS44NTU0IDExLjE2NDhDMjUuODY3NiAxMS4xODQ0IDI1Ljg3OTggMTEuMjA0IDI1Ljg5MTggMTEuMjIzN0MyNS45MDM3IDExLjI0MjkgMjUuOTE1NiAxMS4yNjIyIDI1LjkyNzMgMTEuMjgxNUMyNS45Mzc2IDExLjI5ODYgMjUuOTQ3OCAxMS4zMTU3IDI1Ljk1OCAxMS4zMzI4QzI1Ljk5NyAxMS4zOTg0IDI2LjAzNTIgMTEuNDY0NCAyNi4wNzIzIDExLjUzMDdDMjYuMDgzMSAxMS41NTAxIDI2LjA5MzkgMTEuNTY5NCAyNi4xMDQ2IDExLjU4ODhDMjYuMTE3OCAxMS42MTI5IDI2LjEzMDkgMTEuNjM3IDI2LjE0MzkgMTEuNjYxMkMyNi4xNTE4IDExLjY3NTggMjYuMTU5NiAxMS42OTA1IDI2LjE2NzQgMTEuNzA1MkMyNi4yMDI5IDExLjc3MjIgMjYuMjM3NSAxMS44Mzk2IDI2LjI3MTMgMTEuOTA3M0MyNi4yODM1IDExLjkzMTkgMjYuMjk1NyAxMS45NTY1IDI2LjMwNzcgMTEuOTgxMkMyNi4zMTQ3IDExLjk5NTYgMjYuMzIxNyAxMi4wMDk5IDI2LjMyODYgMTIuMDI0MkMyNi4zMzkxIDEyLjA0NjEgMjYuMzQ5NCAxMi4wNjgxIDI2LjM1OTggMTIuMDkwMUMyNi4zNzE4IDEyLjExNTYgMjYuMzg0IDEyLjE0MTEgMjYuMzk1NyAxMi4xNjY3QzI2LjQwMyAxMi4xODI0IDI2LjQxMDIgMTIuMTk4MiAyNi40MTc0IDEyLjIxNDFDMjYuNDI5MSAxMi4yNCAyNi40NDA3IDEyLjI2NjEgMjYuNDUyMyAxMi4yOTIyQzI2LjQ2MDcgMTIuMzExMyAyNi40NjkyIDEyLjMzMDUgMjYuNDc3NSAxMi4zNDk3QzI2LjQ4NzQgMTIuMzcyNCAyNi40OTczIDEyLjM5NSAyNi41MDY5IDEyLjQxNzdDMjYuNTE0MiAxMi40MzQ4IDI2LjUyMTQgMTIuNDUxOSAyNi41Mjg2IDEyLjQ2OUMyNi41MzY3IDEyLjQ4ODUgMjYuNTQ0NSAxMi41MDgxIDI2LjU1MjUgMTIuNTI3NkMyNi41ODA0IDEyLjU5NTUgMjYuNjA3MyAxMi42NjM3IDI2LjYzMzUgMTIuNzMyQzI2LjY1MyAxMi43ODI3IDI2LjY3MTcgMTIuODMzNSAyNi42OTAzIDEyLjg4NDRDMjYuNzAzOCAxMi45MjE0IDI2LjcxNzYgMTIuOTU4MiAyNi43MzA2IDEyLjk5NTNDMjYuNzQ2OCAxMy4wNDEzIDI2Ljc2MiAxMy4wODc1IDI2Ljc3NzUgMTMuMTMzNkMyNi43OTIgMTMuMTc2NyAyNi44MDY2IDEzLjIxOTggMjYuODIwNSAxMy4yNjNDMjYuODMxNyAxMy4yOTgxIDI2Ljg0MjQgMTMuMzMzMyAyNi44NTMzIDEzLjM2ODVDMjYuODY5NiAxMy40MjEyIDI2Ljg4NiAxMy40NzM5IDI2LjkwMTUgMTMuNTI2OEMyNi45MTUyIDEzLjU3NCAyNi45MjgyIDEzLjYyMTIgMjYuOTQxMyAxMy42Njg1QzI2Ljk1MjIgMTMuNzA4IDI2Ljk2MzEgMTMuNzQ3NCAyNi45NzM2IDEzLjc4N0MyNi45ODc1IDEzLjgzOTYgMjcuMDAwNiAxMy44OTIzIDI3LjAxMzcgMTMuOTQ1QzI3LjAyMjIgMTMuOTc5MyAyNy4wMzExIDE0LjAxMzQgMjcuMDM5MiAxNC4wNDc2QzI3LjA1MjkgMTQuMTA1MSAyNy4wNjU4IDE0LjE2MjcgMjcuMDc4NiAxNC4yMjAzQzI3LjA4NTUgMTQuMjUxNyAyNy4wOTI3IDE0LjI4MzEgMjcuMDk5NCAxNC4zMTQ2QzI3LjExMTggMTQuMzcyOCAyNy4xMjM0IDE0LjQzMTEgMjcuMTM0OCAxNC40ODkzQzI3LjE0MSAxNC41MjA5IDI3LjE0NzQgMTQuNTUyNSAyNy4xNTMzIDE0LjU4NDFDMjcuMTYyMyAxNC42MzE5IDI3LjE3MDUgMTQuNjc5OCAyNy4xNzg4IDE0LjcyNzZDMjcuMTg1OSAxNC43Njc4IDI3LjE5MzMgMTQuODA3OSAyNy4xOTk5IDE0Ljg0ODJDMjcuMjA4OCAxNC45MDI0IDI3LjIxNjggMTQuOTU2NyAyNy4yMjQ5IDE1LjAxMDlDMjcuMjMgMTUuMDQ0OCAyNy4yMzUyIDE1LjA3ODYgMjcuMjQgMTUuMTEyNUMyNy4yNDc3IDE1LjE2NjkgMjcuMjU0NyAxNS4yMjEyIDI3LjI2MTYgMTUuMjc1NUMyNy4yNjYzIDE1LjMxMjMgMjcuMjcxMSAxNS4zNDkgMjcuMjc1NCAxNS4zODU3QzI3LjI5MzEgMTUuNTM1MiAyNy4zMDggMTUuNjg0MiAyNy4zMjAyIDE1LjgzMjVDMjcuMzIyMiAxNS44NTY5IDI3LjMyNDQgMTUuODgxMiAyNy4zMjYyIDE1LjkwNTVDMjcuMzMgMTUuOTU1NSAyNy4zMzMxIDE2LjAwNTQgMjcuMzM2NCAxNi4wNTUyQzI3LjMzODggMTYuMDkyNCAyNy4zNDEzIDE2LjEyOTYgMjcuMzQzNCAxNi4xNjY3QzI3LjM0NjYgMTYuMjIyOSAyNy4zNDg4IDE2LjI3OTEgMjcuMzUxMiAxNi4zMzUxQzI3LjM1MjYgMTYuMzY3MyAyNy4zNTQ1IDE2LjM5OTQgMjcuMzU1NiAxNi40MzE1QzI3LjM1NzYgMTYuNDg1IDI3LjM1ODggMTYuNTM4NCAyNy4zNjAxIDE2LjU5MTdDMjcuMzYwOCAxNi42MjI4IDI3LjM2MTkgMTYuNjUzOSAyNy4zNjI0IDE2LjY4NDlDMjcuMzgwOSAxNy43OTY0IDI3LjI1ODkgMTguODM5IDI3LjA2NTMgMTkuNzA2QzI4LjE2NTMgMjAuMDA2IDI5Ljg5NDYgMjAuOTU5NiAyOS4wOTg2IDIzLjQzOTNMMjkuMDY0OCAyMy41Mzk2QzI4LjMzNjIgMjUuNjI4MyAyNi4xNzI2IDI2LjUzNTYgMjQuNTMxOSAyNi4zMDZDMjMuNzQzIDI3LjU5NDkgMjEuMDE4NSAzMC4xNzI2IDE2LjQzMTkgMzAuMTcyNkwxNi4yMTgxIDMwLjE3MDhDMTEuNzU3OSAzMC4wOTI0IDkuMDE4OTYgMjcuNTc0NyA4LjE5ODYxIDI2LjMwNkM3LjEyNjY3IDI2LjM5MzQgNC43ODYzMSAyNS45NTk4IDMuODc0MTMgMjMuNTU1MkwzLjgzMTk0IDIzLjQzOTNDMi45NTIwMiAyMC45MzI3IDQuNzk4NTkgMTkuOTA2IDUuODMxOTQgMTkuNzA2QzUuNzg2NjMgMTkuNTA1NSA1Ljc0NTA4IDE5LjI5NTYgNS43MDgyNCAxOS4wNzc2QzUuNjU5MTIgMTguNzg2OSA1LjYxODQ1IDE4LjQ4MTkgNS41ODc5MyAxOC4xNjU2QzUuNTY1MDUgMTcuOTI4NCA1LjU0NzgzIDE3LjY4NDkgNS41Mzc0MSAxNy40MzY0QzUuNTIzNTEgMTcuMTA1MSA1LjUyMTQ0IDE2Ljc2NDkgNS41MzMyNCAxNi40MTlDNS41NDUwNSAxNi4wNzMgNS41NzA4NSAxNS43MjEzIDUuNjEyNDEgMTUuMzY2OUM1LjY1Mzk2IDE1LjAxMjcgNS43MTEyOSAxNC42NTU4IDUuNzg2NjMgMTQuMjk5NUM1LjgwNTQ3IDE0LjIxMDQgNS44MjU0MSAxNC4xMjEzIDUuODQ2NTMgMTQuMDMyM0M1Ljg4ODc1IDEzLjg1NDMgNS45MzU3MiAxMy42NzY3IDUuOTg3NDEgMTMuNDk5N0M2LjAxMzI1IDEzLjQxMTMgNi4wNDAxIDEzLjMyMjkgNi4wNjg0IDEzLjIzNDlDNi4xMzkxNyAxMy4wMTQ3IDYuMjE3NzUgMTIuNzk2IDYuMzA0NiAxMi41Nzk0QzYuMzIxOTQgMTIuNTM2MiA2LjMzOTcxIDEyLjQ5MzEgNi4zNTc3MiAxMi40NUM2LjM5Mzc5IDEyLjM2MzcgNi40MzExOCAxMi4yNzc5IDYuNDY5OTYgMTIuMTkyNEM2LjQ4OTM3IDEyLjE0OTcgNi41MDkyNCAxMi4xMDcxIDYuNTI5MzQgMTIuMDY0NkM2LjU2OTQ5IDExLjk3OTYgNi42MTA4NiAxMS44OTUgNi42NTM4MiAxMS44MTA5QzYuNjc1MzIgMTEuNzY4OSA2LjY5NzIzIDExLjcyNyA2LjcxOTQ0IDExLjY4NTFDNi44MDgyMyAxMS41MTgxIDYuOTAyNzcgMTEuMzUzMSA3LjAwMzMgMTEuMTkwNkM3LjAyODQ2IDExLjE0OTkgNy4wNTM5NCAxMS4xMDk0IDcuMDc5ODYgMTEuMDY5QzcuMTMxNjMgMTAuOTg4NCA3LjE4NDkzIDEwLjkwODQgNy4yMzk3NSAxMC44MjkyQzcuMjc0NzQgMTAuNzc4NiA3LjMxMDUzIDEwLjcyODQgNy4zNDY3OSAxMC42Nzg0TDIuNjk4NjEgMTEuNTM5M0wzLjgzMTk0IDcuODA1OThMOC43MzUzMyA5LjE5Mzc0QzguNzcxNDkgOS4xNjM2NiA4LjgwNzgxIDkuMTMzNTQgOC44NDQ3IDkuMTAzODlMNi45OTg2MSA3LjgwNTk4TDkuMzY1MjggNS4wMzkzMUwxMS4yMDEgNy43NTE4MVpNMjIuOTY1MyAxMy4yMDZDMjAuMTMxOSAxMi4xMzkzIDE4LjQzMTkgMTQuMzA2IDE2LjQzMTkgMTQuMTA2QzE0LjQzMTkgMTMuOTA2IDEyLjk2NTMgMTIuMzA2IDEwLjAzMTkgMTMuMjA2QzcuMDk4NjEgMTQuMTA2IDcuMzMxOTQgMTcuODcyNiA3LjY2NTI4IDE5LjcwNkM3LjkzMTk0IDIxLjE3MjYgOC4yMzE5NCAyMy4zMDYgOC4yMzE5NCAyMy4zMDZDNy43NzgyNSAyMy4zMTU0IDYuODIzMjcgMjIuODA2OSA2LjE1NDA4IDIwLjg2NTZMNi4wNTk4MSAyMC44ODQxQzUuNzM0MzQgMjAuOTQ3MSA1LjMwMjA4IDIxLjE0NyA1LjA0NzU3IDIxLjQ2MkM0Ljg1ODU2IDIxLjY5NTkgNC42NDUwNCAyMi4xMzM0IDQuOTYzOTcgMjMuMDQxOUM1LjU4OTIyIDI0LjgyMjkgNy4yOTU2MiAyNS4xNzU2IDguMTAwOTUgMjUuMTA5OUw4LjgxNjMyIDI1LjA1MTZMOS4yMDYxNiAyNS42NTQ0QzkuODQ4NTYgMjYuNjQ4IDEyLjMwNTEgMjguOTcyNiAxNi40MzE5IDI4Ljk3MjZDMjAuNTUzOCAyOC45NzI2IDIyLjkxMTcgMjYuNjU0IDIzLjUwODIgMjUuNjc5NEwyMy45MTg5IDI1LjAwODZMMjQuNjk4MSAyNS4xMTc3QzI1Ljg5IDI1LjI4NDYgMjcuNDcxIDI0LjU4MjkgMjcuOTU1OSAyMy4wNzI2QzI4LjI0OSAyMi4xNTk2IDI4LjAzOTcgMjEuNzM0MiAyNy44NTY5IDIxLjUwNjVDMjcuNjExIDIxLjIwMDIgMjcuMTgxIDIwLjk4MTUgMjYuNzQ5NCAyMC44NjM4TDI2LjY5OTQgMjAuODVDMjYuMjczMSAyMS45NjQxIDI1LjU4MTkgMjMuMjA5NCAyNC43MzE5IDIzLjMwNkMyNC43MzE5IDIzLjMwNiAyNS4wMTg2IDIxLjY1MjYgMjUuMjMxOSAxOS43MDZDMjUuNDk4NiAxNy4yNzI2IDI1Ljc5ODYgMTQuMjcyNiAyMi45NjUzIDEzLjIwNloiIGZpbGw9IiMxODM4ODkiLz4KPHBhdGggZD0iTTE2LjUxNSAxLjgyNzMzQzE5LjIzMDIgMS44MjczNSAyMS40MzE0IDMuNzY3NDUgMjEuNDMxNCA2LjE2MDY3QzIxLjQzMTQgNi40MDE2NSAyMS40MDg1IDYuNjM3OTQgMjEuMzY1NSA2Ljg2ODIyQzIwLjQ4NTkgNi4zMzc5IDE4LjY0NDQgNS45NzI2NSAxNi41MTUgNS45NzI2NEMxNC4zODU1IDUuOTcyNjQgMTIuNTQzOSA2LjMzNzg2IDExLjY2NDIgNi44NjgyMkMxMS42MjEzIDYuNjM3OTUgMTEuNTk4NiA2LjQwMTY0IDExLjU5ODYgNi4xNjA2N0MxMS41OTg2IDMuNzY3NDMgMTMuNzk5OCAxLjgyNzMzIDE2LjUxNSAxLjgyNzMzWiIgZmlsbD0iIzE4Mzg4OSIvPgo8L3N2Zz4K">
 <style>
 :root{--bg:#f4f6fb;--nav:#fbfcfe;--card:#fff;--line:#e3e7f0;--line2:#eef1f7;--hover:#f1f3fa;--text:#161a2e;--muted:#565d73;--dim:#8a91a5;--acc:#5a55d8;--acc-h:#4b46c4;--acc2:#2fb8cf;--soft:#eeeffd;--ok:#12a05a;--warn:#df8600;--err:#e5484d;--serif:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC","SimSun",Georgia,serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"PingFang SC",monospace;--shadow:0 1px 2px rgba(20,24,60,.04),0 10px 30px -14px rgba(20,24,60,.16)}
@@ -303,6 +303,8 @@ button,.rc,.exc,.art,.dcard,.ocard,.topic,.ri,.chip,.pf-row{transition:backgroun
 .pf-ds{margin:-6px 0 14px;font-size:13.5px;color:var(--muted)}
 .pf-key{font-family:var(--mono);font-size:13px;color:var(--text)}.pf-key.full{display:block;padding:10px 12px;border-radius:8px;background:#f5f6fa;border:1px solid var(--line);word-break:break-all;user-select:all}
 .qr{width:150px;height:150px;margin:6px auto 12px;border:1px dashed #cfd4e3;border-radius:12px;display:grid;place-items:center;color:var(--dim);font-size:13px;background:#fafbfd}
+.demo-tag{flex-shrink:0;height:20px;padding:0 8px;border-radius:10px;background:#fff4e0;color:#b56a00;font-size:11px;font-weight:600;display:inline-flex;align-items:center;cursor:default}.nav.mini .demo-tag{display:none}
+.ls-gap{height:28px}
 /* 科学数据 */
 .dpage{max-width:1120px}
 .crumb{display:flex;align-items:center;gap:8px;margin:-8px 0 14px;font-size:13px;color:var(--dim)}.crumb b{color:var(--text);font-weight:500}
@@ -380,7 +382,7 @@ button,.rc,.exc,.art,.dcard,.ocard,.topic,.ri,.chip,.pf-row{transition:backgroun
 <body>
 <div id="login" hidden>
   <form class="lg" id="lgForm">
-    <div class="b" style="flex-direction:column;align-items:flex-start;gap:4px"><div class="lk" id="lgLock"></div><p>脑机接口研究助手 · 登录后继续</p></div>
+    <div class="b" style="flex-direction:column;align-items:flex-start;gap:4px"><div class="lk" id="lgLock"></div><p>登录后继续使用</p></div>
     <div class="fl"><label>账号</label><input class="inp" id="lgUser" autocomplete="off" placeholder="邮箱或用户名"></div>
     <div class="fl"><label>密码</label><input class="inp" id="lgPw" type="password" autocomplete="off" placeholder="密码"></div>
     <div class="err" id="lgErr"></div>
@@ -394,9 +396,9 @@ button,.rc,.exc,.art,.dcard,.ocard,.topic,.ri,.chip,.pf-row{transition:backgroun
 </div>
 <div id="layer"></div>
 <div id="toasts"></div>
-<script type="text/plain" id="f-readme"># mi_eeg_demo（演示数据集）
+<script type="text/plain" id="f-readme"># mi_eeg_demo
 
-运动想象 EEG 样例，仅用于界面演示，不是真实实验数据。
+左右手运动想象 EEG 数据。
 
 - 被试：9 人（sub-01 … sub-09）
 - 通道：22（10-20 系统），采样率 250 Hz
@@ -438,8 +440,6 @@ workflow:
 </script>
 <script type="text/plain" id="f-plan"># 分析计划：左右手运动想象的 μ 节律对比
 
-> 演示内容 · 由 SeekBrain Plan Agent 生成
-
 ## 研究目标
 
 比较左、右手运动想象期间 C3 / C4 的 μ 节律（8–13 Hz）功率变化，检验对侧去同步化（ERD）是否显著。
@@ -461,7 +461,7 @@ workflow:
 
 样本量 9 人；结论只针对这个范式和这个频段，不外推到在线控制表现。
 </script>
-<script type="text/plain" id="f-analysis">"""左右手运动想象 μ 节律对比（演示脚本）"""
+<script type="text/plain" id="f-analysis">"""左右手运动想象 μ 节律对比"""
 from pathlib import Path
 import numpy as np
 from scipy import signal, stats
@@ -499,8 +499,6 @@ C4,left,right,-3.08,-1.29,-4.31,8,0.0026,0.0026,-1.44
 </script>
 <script type="text/plain" id="f-report"># 左右手运动想象的 μ 节律对比
 
-> 演示报告 · 数值为示例，不代表真实实验结果
-
 ## 摘要
 
 在 9 名被试的运动想象 EEG 中，μ 节律（8–13 Hz）呈现对侧去同步化：右手想象时 C3 功率下降更明显，左手想象时 C4 下降更明显。两处差异经 FDR 校正后均显著。
@@ -534,8 +532,8 @@ C4,left,right,-3.08,-1.29,-4.31,8,0.0026,0.0026,-1.44
 
 ## 参考文献
 
-1. 〔示例 A〕皮层内微电极阵列的运动意图解码与二维光标控制。文献库 ID `9c1f4e0b…e27a`，DOI 10.0000/example.a
-2. 〔示例 C〕植入式电极长期记录稳定性与解码器再校准策略。文献库 ID `b7e2a913…04cd`
+1. 皮层内微电极阵列的运动意图解码与二维光标控制。文献库 ID `9c1f4e0b…e27a`，DOI 10.0000/example.a
+2. 植入式电极长期记录稳定性与解码器再校准策略。文献库 ID `b7e2a913…04cd`
 </script>
 <script type="text/plain" id="f-planbeta"># 分析计划：运动想象 β 回弹（草案）
 
@@ -559,7 +557,7 @@ C4,left,right,-3.08,-1.29,-4.31,8,0.0026,0.0026,-1.44
 </script>
 <script type="text/plain" id="f-h-plan"># 第 2 轮计划：H2 的对照实验设计与功效评估
 
-> 演示内容 · Deep Research 第 2 轮
+> 深度研究 · 第 2 轮
 
 ## 假设 H2
 
@@ -572,7 +570,7 @@ C4,left,right,-3.08,-1.29,-4.31,8,0.0026,0.0026,-1.44
 3. 功效分析：按 d = 0.8、α = 0.05（双侧）、功效 0.80 求每组样本量，画功效曲线
 4. 写实验方案与统计分析计划
 </script>
-<script type="text/plain" id="f-h-power">"""H2 两组比较的功效曲线（演示脚本）"""
+<script type="text/plain" id="f-h-power">"""H2 两组比较的功效曲线"""
 import numpy as np
 from statsmodels.stats.power import TTestIndPower
 
@@ -582,7 +580,7 @@ print(f"每组需要 {int(np.ceil(n))} 人")  # 26
 </script>
 <script type="text/plain" id="f-h-report"># 假设生成与实验方案：神经反馈能否增强对侧 μ-ERD
 
-> 演示报告 · Deep Research 共 2 轮 · 数值为示例
+> 深度研究 · 共 2 轮
 
 ## 三个可检验假设
 
@@ -612,13 +610,13 @@ print(f"每组需要 {int(np.ceil(n))} 人")  # 26
 - H2 是由结果启发的后续假设，需要独立数据确证。
 </script>
 
-<script type="text/plain" id="a-lit">在本地 BCI 文献库里检索到 8 篇候选，按相关度选了 3 篇（**以下为演示数据**）：
+<script type="text/plain" id="a-lit">检索到 8 篇候选，按相关度选了 3 篇：
 
 | # | 题名 | 文献库 ID | DOI |
 |---|---|---|---|
-| 1 | 〔示例 A〕皮层内微电极阵列的运动意图解码与二维光标控制 | `9c1f4e0b…e27a` | 10.0000/example.a |
-| 2 | 〔示例 B〕基于循环神经网络的言语神经假体：从尝试发音到文本 | `41d87fa2…9b30` | 10.0000/example.b |
-| 3 | 〔示例 C〕植入式电极长期记录稳定性与解码器再校准策略 | `b7e2a913…04cd` | 无 |
+| 1 | 皮层内微电极阵列的运动意图解码与二维光标控制 | `9c1f4e0b…e27a` | 10.0000/example.a |
+| 2 | 基于循环神经网络的言语神经假体：从尝试发音到文本 | `41d87fa2…9b30` | 10.0000/example.b |
+| 3 | 植入式电极长期记录稳定性与解码器再校准策略 | `b7e2a913…04cd` | 无 |
 
 ### 研究范式
 
@@ -643,7 +641,6 @@ print(f"每组需要 {int(np.ceil(n))} 人")  # 26
 3. 通道数、带宽与无线传输
 4. 手术风险与伦理问题
 
-每条结论后的编号对应上表，可以用文献库 ID 读全文核对。
 </script>
 <script type="text/plain" id="a-qa">两个数字量的是不同的东西，离线相关系数高并不保证闭环好用。分三层看：
 
@@ -667,11 +664,8 @@ print(f"每组需要 {int(np.ceil(n))} 人")  # 26
 
 用闭环数据再校准解码器（按受试者的真实意图重新标注训练数据），并且直接用在线指标评估。
 
-以上机制是领域通识，两处引用为演示数据。
 </script>
-<script type="text/plain" id="a-scope">现在是**快速问答**，只讨论和解释，不运行分析、不生成文件。
-
-要执行这次分析并出报告，切到「标准研究」再发送。想先聊聊思路的话，直接问就行。
+<script type="text/plain" id="a-scope">快速问答只讨论和解释，不运行分析。
 </script>
 <script type="text/plain" id="a-plan">计划写好了，放在 [plans/mi-beta-plan.md](file:plans/mi-beta-plan.md)，没有执行任何分析。
 
@@ -683,7 +677,7 @@ print(f"每组需要 {int(np.ceil(n))} 人")  # 26
 
 你可以直接说要改哪一段，我在这份文件上修订。确认后用 `/research` 执行。
 </script>
-<script type="text/plain" id="a-analysis">分析完成，结果在 `results/mi-eeg/`（**数值为演示数据**）。
+<script type="text/plain" id="a-analysis">
 
 **结论**：μ 节律呈现对侧去同步化。右手想象时 C3 功率下降更明显，左手想象时 C4 下降更明显，两处差异经 FDR 校正后均显著。
 
@@ -694,9 +688,8 @@ print(f"每组需要 {int(np.ceil(n))} 人")  # 26
 
 **结论边界**：样本量 9 人；只看了 μ 频段和 C3 / C4；离线功率差异不等于在线控制表现。
 
-报告见 [report.md](file:results/mi-eeg/report.md) 和 [report.pdf](file:results/mi-eeg/report.pdf)，两张图在 `figures/` 下。
 </script>
-<script type="text/plain" id="a-hypo1">第 1 轮完成。结合 `results/mi-eeg` 的结论和检索到的文献，提出 3 个可检验假设（**演示内容**）：
+<script type="text/plain" id="a-hypo1">结合「运动想象 μ 节律对比」的结论和文献，提出 3 个可检验的假设：
 
 | 编号 | 假设 | 怎么检验 | 现有数据能否支持 |
 |---|---|---|---|
@@ -706,9 +699,9 @@ print(f"每组需要 {int(np.ceil(n))} 人")  # 26
 
 本轮探索性检查：H1 在 9 人中相关方向一致（r = 0.61），未达显著。
 
-研究决策：**继续**。下一轮建议围绕一个假设设计实验并评估样本量。你想推进哪一个？
+下一轮可以选一个假设，设计对照实验并估算样本量。推进哪一个？
 </script>
-<script type="text/plain" id="a-hypo2">第 2 轮完成，研究决策：**结束**。最终报告已导出 PDF。
+<script type="text/plain" id="a-hypo2">
 
 **H2 的实验方案**
 
@@ -720,7 +713,6 @@ print(f"每组需要 {int(np.ceil(n))} 人")  # 26
 
 **需要注意**：d = 0.8 来自 9 人数据的探索性估计，偏乐观；如果真实效应是 d = 0.5，每组要 64 人。
 
-报告见 [report.md](file:results/mi-eeg-h2/report.md) 和 [report.pdf](file:results/mi-eeg-h2/report.pdf)。
 </script>
 <script type="text/plain" id="sys">You are SeekBrain, a neuroscience research assistant running on Pi. Help the user think through questions and carry out the work they request.
 
@@ -769,13 +761,13 @@ function md(src){const L=src.split('\n');let o='',i=0,m;const blk=/^(#{1,4}\s|``
     const p=[];while(i<L.length&&L[i].trim()&&!blk.test(L[i]))p.push(L[i++]);if(!p.length)p.push(L[i++]);o+='<p>'+mdInline(p.join(' '))+'</p>';}
   return o;}
 function fig(id){const ax='font-family:Helvetica,Arial,sans-serif;font-size:11px;fill:#333';
-  if(id==='contrast'){const g=[['C3',-1.12,-3.41],['C4',-3.08,-1.29]];const y=v=>50+(-v)*42;let s=`<svg viewBox="0 0 520 300" width="520" height="300" xmlns="http://www.w3.org/2000/svg" style="${ax}"><rect width="520" height="300" fill="#fff"/><text x="260" y="22" text-anchor="middle" style="font-size:13px;font-weight:bold">μ 功率（8–13 Hz，相对基线）· 演示数据</text>`;
+  if(id==='contrast'){const g=[['C3',-1.12,-3.41],['C4',-3.08,-1.29]];const y=v=>50+(-v)*42;let s=`<svg viewBox="0 0 520 300" width="520" height="300" xmlns="http://www.w3.org/2000/svg" style="${ax}"><rect width="520" height="300" fill="#fff"/><text x="260" y="22" text-anchor="middle" style="font-size:13px;font-weight:bold">μ 功率（8–13 Hz，相对基线）</text>`;
     for(let v=0;v>=-5;v--)s+=`<line x1="70" x2="480" y1="${y(v)}" y2="${y(v)}" stroke="${v?'#e6e6e6':'#333'}"/><text x="62" y="${y(v)+4}" text-anchor="end">${v}</text>`;
     s+=`<text x="22" y="150" transform="rotate(-90 22 150)" text-anchor="middle">功率变化 (dB)</text>`;
     g.forEach((r,i)=>{const cx=180+i*200;[[r[1],'#5a55d8',-34],[r[2],'#2fb8cf',6]].forEach(b=>{s+=`<rect x="${cx+b[2]}" y="${y(0)}" width="28" height="${y(b[0])-y(0)}" fill="${b[1]}"/><line x1="${cx+b[2]+14}" x2="${cx+b[2]+14}" y1="${y(b[0])-14}" y2="${y(b[0])+14}" stroke="#222"/>`;});
       const deep=Math.min(r[1],r[2]);s+=`<path d="M${cx-20} ${y(deep)+26} v6 h40 v-6" fill="none" stroke="#222"/><text x="${cx}" y="${y(deep)+46}" text-anchor="middle" style="font-size:13px">**</text><text x="${cx}" y="42" text-anchor="middle" style="font-weight:bold">${r[0]}</text>`;});
     return s+`<rect x="350" y="268" width="11" height="11" fill="#5a55d8"/><text x="366" y="278">左手想象</text><rect x="430" y="268" width="11" height="11" fill="#2fb8cf"/><text x="446" y="278">右手想象</text><text x="70" y="278">** p &lt; 0.01（FDR 校正）</text></svg>`;}
-  if(id==='heatmap'){const ch=['FC3','FCz','FC4','C3','Cz','C4','CP3','CPz','CP4'],pos=ch.map((c,i)=>[i%3,Math.floor(i/3)]);let s=`<svg viewBox="0 0 520 380" width="520" height="380" xmlns="http://www.w3.org/2000/svg" style="${ax}"><rect width="520" height="380" fill="#fff"/><text x="250" y="22" text-anchor="middle" style="font-size:13px;font-weight:bold">通道间 μ 功率相关（Pearson r）· 演示数据</text>`;
+  if(id==='heatmap'){const ch=['FC3','FCz','FC4','C3','Cz','C4','CP3','CPz','CP4'],pos=ch.map((c,i)=>[i%3,Math.floor(i/3)]);let s=`<svg viewBox="0 0 520 380" width="520" height="380" xmlns="http://www.w3.org/2000/svg" style="${ax}"><rect width="520" height="380" fill="#fff"/><text x="250" y="22" text-anchor="middle" style="font-size:13px;font-weight:bold">通道间 μ 功率相关（Pearson r）</text>`;
     const c=r=>{const t=Math.max(0,Math.min(1,r));return `rgb(${Math.round(244-154*t)},${Math.round(245-160*t)},${Math.round(251-35*t)})`;};
     ch.forEach((a,i)=>{s+=`<text x="88" y="${62+i*33}" text-anchor="end">${a}</text><text x="${112+i*33}" y="352" text-anchor="middle">${a}</text>`;ch.forEach((b,j)=>{const d=Math.hypot(pos[i][0]-pos[j][0],pos[i][1]-pos[j][1]);const r=i===j?1:Math.max(.18,.92-.24*d+(((i*7+j*13)%5)-2)*.02);s+=`<rect x="${96+j*33}" y="${42+i*33}" width="32" height="32" fill="${c(r)}"/><text x="${112+j*33}" y="${62+i*33}" text-anchor="middle" style="font-size:9px;fill:${r>.6?'#fff':'#333'}">${r.toFixed(2)}</text>`;});});
     for(let k=0;k<=20;k++)s+=`<rect x="420" y="${42+(20-k)*14.8}" width="14" height="15" fill="${c(k/20)}"/>`;
@@ -790,7 +782,7 @@ function fig(id){const ax='font-family:Helvetica,Arial,sans-serif;font-size:11px
 const thumb=id=>fig(id).replace('<svg ','<svg preserveAspectRatio="xMidYMid slice" ');
 function decoSVG(){let x=7,rnd=()=>(x=(x*48271)%2147483647)/2147483647;const n=Array.from({length:34},()=>[rnd()*720,rnd()*460]);let s='<svg class="deco" viewBox="0 0 720 460" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="dg" cx="70%" cy="20%" r="70%"><stop offset="0" stop-color="#5a55d8" stop-opacity=".55"/><stop offset="1" stop-color="#2fb8cf" stop-opacity="0"/></radialGradient></defs>';n.forEach((a,i)=>n.forEach((b,j)=>{const d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(j>i&&d<130)s+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="url(#dg)" stroke-width="1"/>`;}));n.forEach(a=>s+=`<circle cx="${a[0]}" cy="${a[1]}" r="2.6" fill="url(#dg)"/>`);return s+'</svg>';}
 
-/* ========== 演示数据 ========== */
+/* ========== 内置内容 ========== */
 const CATS=['多模态神经信号记录','柔性/植入式电极','运动与语言神经解码','非侵入式交互','临床转化'];
 const LIB=[['A','9c1f4e0b','e27a','皮层内微电极阵列的运动意图解码与二维光标控制',2,'10.0000/example.a',true,'在两名四肢瘫痪受试者的运动皮层植入微电极阵列，用卡尔曼滤波解码运动意图，实现二维光标控制，并比较开环与闭环条件下的解码表现。','48,210'],
  ['B','41d87fa2','9b30','基于循环神经网络的言语神经假体：从尝试发音到文本',2,'10.0000/example.b',true,'记录受试者尝试发音时的皮层活动，用循环神经网络解码音素序列，再接语言模型纠错，输出文本。','61,774'],
@@ -804,9 +796,9 @@ const LIB=[['A','9c1f4e0b','e27a','皮层内微电极阵列的运动意图解码
  ['J','64ac1b5f','e0d3','闭环解码器自适应：在线重新校准方法比较',2,'10.0000/example.j',true,'比较三种在线自适应方法在闭环光标任务中的命中率、到达时间与稳定性。','41,256'],
  ['K','b85f02e7','17bc','SSVEP 拼写器的信息传输率优化',3,'10.0000/example.k',true,'通过刺激频率编码与滤波器组分析提高 SSVEP 拼写器的信息传输率。','27,903'],
  ['L','3ea9d4c6','90f7','植入式 BCI 临床试验的伦理与长期随访',4,null,false,'回顾植入式 BCI 临床试验中的知情同意、设备移除与长期随访问题。','24,512']]
- .map(([k,head,tail,t,cat,doi,gh,abs,len],i)=>({i,k,t:`〔示例 ${k}〕${t}`,cat:CATS[cat],doi,gh,abs,len,id:hx(head,tail),short:head+'…'+tail}));
-const DATASETS=[{id:'mi_eeg_demo',name:'mi_eeg_demo.zip',format:'ZIP',type:'EEG',desc:'运动想象 EEG 演示数据',size:'1.2 GB',files:11,updated:Date.now()-3*864e5,profile:[['被试','9 人'],['通道','22（10-20 系统）'],['采样率','250 Hz'],['试次','每人 144（左手 72 / 右手 72）'],['文件','sub-01 … sub-09.npz、channels.tsv、README.md']],readme:'f-readme'},
- {id:'ecog_speech_demo',name:'ecog_speech_demo.h5',format:'HDF5',type:'ECoG',desc:'尝试发音时的皮层电图演示数据',size:'3.8 GB',files:26,updated:Date.now()-9*864e5,profile:[['被试','2 人'],['通道','128'],['采样率','1000 Hz'],['试次','每人 460 个句子'],['文件','sub-*/ecog.h5、transcripts.csv']]}];
+ .map(([k,head,tail,t,cat,doi,gh,abs,len],i)=>({i,k,t,cat:CATS[cat],doi,gh,abs,len,id:hx(head,tail),short:head+'…'+tail}));
+const DATASETS=[{id:'mi_eeg_demo',name:'mi_eeg_demo.zip',format:'ZIP',type:'EEG',desc:'左右手运动想象 EEG',size:'1.2 GB',files:11,updated:Date.now()-3*864e5,profile:[['被试','9 人'],['通道','22（10-20 系统）'],['采样率','250 Hz'],['试次','每人 144（左手 72 / 右手 72）'],['文件','sub-01 … sub-09.npz、channels.tsv、README.md']],readme:'f-readme'},
+ {id:'ecog_speech_demo',name:'ecog_speech_demo.h5',format:'HDF5',type:'ECoG',desc:'尝试发音时的皮层电图',size:'3.8 GB',files:26,updated:Date.now()-9*864e5,profile:[['被试','2 人'],['通道','128'],['采样率','1000 Hz'],['试次','每人 460 个句子'],['文件','sub-*/ecog.h5、transcripts.csv']]}];
 const SKILL_CN={'plan-anatomical-methods':'解剖方法规划','plan-animal-models':'动物模型选择','plan-behavioral-analysis':'行为分析规划','plan-genetic-molecular':'遗传与分子方法规划','plan-neuronal-activity':'神经活动实验规划','plan-theory-modeling':'理论与建模规划','report-cellular-neurophysiology':'细胞神经生理','report-cognitive-neuroscience':'认知神经科学','report-computational-fundamentals':'计算神经科学基础','report-dayan-abbott':'理论神经科学（Dayan & Abbott）','report-exploring-brain':'探索脑（Exploring the Brain）','report-fundamental-neuroscience':'基础神经科学','report-ion-channels':'离子通道','report-izhikevich-dynamics':'神经元动力学（Izhikevich）','report-neural-science':'神经科学原理','report-neurobiology':'神经生物学','report-neuron-to-brain':'从神经元到脑','report-neuronal-dynamics':'神经元动力学模型','report-purves-neuroscience':'神经科学（Purves）','report-wang-cognition':'认知回路动力学'};
 const SKILL_D={'plan-anatomical-methods':'规划神经系统组织、神经元形态、显微成像、投射或突触连接的解剖分析。','plan-animal-models':'为研究选择动物模型，判断物种、制备方式和向人类外推的限度。','plan-behavioral-analysis':'定义行为测量，选择自然或受控任务对比，解释行为表型。','plan-genetic-molecular':'规划遗传操作、基因或蛋白表达测量、转录组细胞分类。','plan-neuronal-activity':'规划电生理、神经活动成像、环路操控或连接的生理检验。','plan-theory-modeling':'需要生物物理、神经编码、环路计算或学习模型时，把模型假设和数据连起来。'};
 const SKILLS=Object.keys(SKILL_CN).map(id=>({id,name:SKILL_CN[id],kind:id.startsWith('plan')?'plan':'report',desc:SKILL_D[id]||'撰写报告时，按这本教材的知识体系解读结果，区分已知机制与本研究的新发现。'}));
@@ -822,7 +814,7 @@ art('results/mi-eeg-h2/report.md',{kind:'md',id:'f-h-report',label:'假设与实
 const ART_IC={md:['file','#eeeffd','#5a55d8'],pdf:['file','#fdecec','#e5484d'],code:['code','#e9f7f9','#1d97ab'],fig:['chart','#eaf6ef','#12a05a']};
 const MODES={ask:['快速问答','讨论、解释、查文献，不运行分析'],std:['标准研究','制定计划、运行分析、写报告'],deep:['深度研究','多轮推进，每轮按结果决定是否继续，最多 3 轮']};
 const CONFIRMS={confirm:['请求确认','计划生成后停下来，等你批准再执行'],auto:['自动执行','不停顿，从计划一直跑到报告'],planonly:['只出计划','生成计划后停止，不执行']};
-const MODELS=[['Sage-A1.5','本地部署 · 256K 上下文 · 支持工具调用'],['Claude Sonnet 5','外部 API · 由管理员接入']];
+const MODELS=[['Sage-A1.5','本地部署 · 256K 上下文'],['Claude Sonnet 5','外部 API']];
 const PROMPT={lit:'从本地 BCI 文献库检索侵入式脑机接口（iBCI）研究，选取 3 篇相关论文，列出题名、文献库 ID 和 DOI，简要梳理研究范式、算法、应用与挑战。',qa:'为什么离线运动轨迹的解码相关系数较高，闭环光标控制仍可能表现较差？',analysis:'比较左、右手运动想象时 C3/C4 的 μ 节律（8–13 Hz）功率差异，画出信号对比图和通道相关性热图，标注统计显著性，并生成报告。',hypo:'结合「运动想象 μ 节律对比」的分析结论和相关文献，提出 3 个可检验的科学假设。'};
 const EXAMPLES=[{k:'lit',lab:'文献调研',t:'侵入式 BCI 研究梳理',d:'检索本地文献库，选 3 篇代表论文，按范式、算法、应用、挑战归纳',tags:['iBCI','运动解码','言语假体'],fig:'net',set:{mode:'std'}},
  {k:'qa',lab:'交互问答',t:'离线解码好，闭环为何差',d:'从评估指标、实验范式和关键瓶颈三层解释，附文献依据',tags:['闭环控制','解码器','评估指标'],fig:'cursor',set:{mode:'ask'}},
@@ -840,7 +832,7 @@ const STATUS={running:['进行中','running'],waiting:['等待确认','waiting']
 
 /* ========== 导航 ========== */
 function renderNav(){const nav=$('#nav');nav.className='nav'+(state.navMini?' mini':'');const rec=researches.filter(r=>r.turns>0).sort((a,b)=>b.updated-a.updated).slice(0,8);
-  const html=`<div class="nav-top"><div class="brand" data-act="go" data-v="home" title="书生·端砚" style="cursor:pointer">${HB_CN}${AVATAR}</div><button class="ib nav-collapse" data-act="navMini" title="${state.navMini?'展开导航':'收起导航'}">${I('chevL',15)}</button></div>
+  const html=`<div class="nav-top"><div class="brand" data-act="go" data-v="home" title="书生·端砚" style="cursor:pointer">${HB_CN}${AVATAR}</div><span class="demo-tag" title="页面里的研究、文献和数据都是演示内容">演示</span><button class="ib nav-collapse" data-act="navMini" title="${state.navMini?'展开导航':'收起导航'}">${I('chevL',15)}</button></div>
   <div class="nav-items"><button class="nv first${state.view==='home'?' sel':''}" data-act="go" data-v="home" title="新建研究">${I('plus',19)}<span>新建研究</span></button>
   <button class="nv${state.view==='data'?' sel':''}" data-act="go" data-v="data" title="科学数据">${I('db',18)}<span>科学数据</span></button>
   <button class="nv mini-only${state.view==='history'?' sel':''}" data-act="go" data-v="history" title="全部研究">${I('clock',18)}</button></div>
@@ -874,22 +866,22 @@ function mkComposer(cs,o){const el=h('div',{class:'cmp'+(o.big?' big':'')}),pal=
   function renderChips(){chips.innerHTML='';cs.data.forEach(id=>chips.append(h('span',{class:'chip',html:I('db',13)+`<span>${esc((dsInfo(id)||{}).name||id)}</span>`},h('button',{class:'x',title:'移除',html:I('x',12),onclick:()=>{cs.data=cs.data.filter(x=>x!==id);renderChips();}}))));cs.refs.forEach(i=>chips.append(h('span',{class:'chip',html:I('book',13)+`<span>${esc(LIB[i].t)}</span>`},h('button',{class:'x',title:'移除',html:I('x',12),onclick:()=>{cs.refs=cs.refs.filter(x=>x!==i);renderChips();}}))));}
   function renderBar(){const r=run(),running=r&&r.status==='running';ta.placeholder=running?'补充要求，本轮完成后送达…':o.placeholder;bar.innerHTML='';
     const b=(html,title,fn,dis)=>{const x=h('button',{class:'cb',type:'button',title,html,'data-dd':'1',disabled:dis||null});x.onclick=e=>fn(e.currentTarget);bar.append(x);return x;};
-    b(I('clip',18),'上传文件（上传后加入这次研究）',()=>pickFiles(id=>{if(!cs.data.includes(id))cs.data.push(id);renderChips();renderBar();})).classList.add('sq');
+    b(I('clip',18),'上传数据文件',()=>pickFiles(id=>{if(!cs.data.includes(id))cs.data.push(id);renderChips();renderBar();})).classList.add('sq');
     b(I('layers',16)+esc(MODES[cs.mode][0])+I('chevD',13),'研究方式',a=>openDD(a,d=>{d.append(h('div',{class:'dh'},'研究方式'));Object.keys(MODES).forEach(k=>d.append(ddItem(MODES[k][0],MODES[k][1],cs.mode===k,()=>{cs.mode=k;closeDD();renderBar();})));}),running);
     b(I('shield',16)+esc(CONFIRMS[cs.confirm][0])+I('chevD',13),cs.mode==='ask'?'快速问答不执行分析，不需要确认':'执行前是否确认计划',a=>openDD(a,d=>{d.append(h('div',{class:'dh'},'执行前确认'));Object.keys(CONFIRMS).forEach(k=>d.append(ddItem(CONFIRMS[k][0],CONFIRMS[k][1],cs.confirm===k,()=>{cs.confirm=k;closeDD();renderBar();})));}),running||cs.mode==='ask');
     const nsrc=(cs.sources.lit?1:0)+(cs.sources.web?1:0)+cs.data.length;
     b(I('db',16)+'数据库'+(nsrc?`<span class="n">${nsrc}</span>`:'')+I('chevD',13),'选择这次研究用到的数据库',a=>openDD(a,function fill(d){d.innerHTML='';const tog=id=>{cs.data=cs.data.includes(id)?cs.data.filter(x=>x!==id):[...cs.data,id];};const re=()=>{renderChips();renderBar();fill(d);};
       d.append(h('div',{class:'dh'},'官方数据库'),ddItem('BCI 文献库','102,251 篇 · 文献检索',cs.sources.lit,()=>{cs.sources.lit=!cs.sources.lit;re();}),ddItem('斑马鱼全脑结构连接','内置示例数据',cs.data.includes('zebrafish_sc'),()=>{tog('zebrafish_sc');re();}),h('hr'),h('div',{class:'dh'},'自定义数据库'));
-      const rd=readyDs();if(!rd.length)d.append(h('div',{class:'dh',style:'padding-bottom:8px'},'还没有上传数据，点左侧回形针上传'));rd.forEach(ds=>d.append(ddItem(ds.name,`${ds.format} · ${ds.size}`,cs.data.includes(ds.id),()=>{tog(ds.id);re();})));
+      const rd=readyDs();if(!rd.length)d.append(ddItem('上传数据文件','',false,()=>{closeDD();pickFiles(id=>{if(!cs.data.includes(id))cs.data.push(id);renderChips();renderBar();});},{icon:'upload'}));rd.forEach(ds=>d.append(ddItem(ds.name,`${ds.format} · ${ds.size}`,cs.data.includes(ds.id),()=>{tog(ds.id);re();})));
       d.append(h('hr'),ddItem('联网搜索','补充最新的网页信息',cs.sources.web,()=>{cs.sources.web=!cs.sources.web;re();}));}),running);
     bar.append(h('span',{class:'grow'}));
     b(I('cpu',16)+esc(cs.model)+I('chevD',13),'模型',a=>openDD(a,d=>{d.append(h('div',{class:'dh'},'模型'));MODELS.forEach(m=>d.append(ddItem(m[0],m[1],cs.model===m[0],()=>{cs.model=m[0];closeDD();renderBar();})));d.append(h('hr'));const tg=h('button',{class:'tg'+(cs.deep?' on':''),type:'button',onclick:e=>{cs.deep=!cs.deep;e.currentTarget.classList.toggle('on',cs.deep);renderBar();}});d.append(h('div',{class:'di',style:'cursor:default;align-items:center'},h('span',{class:'ck',html:I('spark',15)}),h('span',{style:'flex:1',html:'<b>深度思考</b><small>思考更充分，速度更慢</small>'}),tg));},{right:true}),running);
     if(running)bar.append(h('button',{class:'stop',type:'button',onclick:()=>stopR(r),html:I('stop',14)+'停止'}));
     else{const s=h('button',{class:'send',type:'button',title:'发送',html:I('up',18),onclick:send});s.disabled=!ta.value.trim();bar.append(s);}
-    queue.hidden=!(r&&r.queue.length);if(r&&r.queue.length){queue.innerHTML='';queue.append(h('span',{html:I('clock',14)}),h('span',{},`${r.queue.length} 条消息将在本轮完成后送达`),h('button',{class:'btn sm ghost',onclick:()=>{ta.value=r.queue.join('\n');r.queue=[];renderBar();autosize();}},'撤回编辑'));}}
+    queue.hidden=!(r&&r.queue.length);if(r&&r.queue.length){queue.innerHTML='';queue.append(h('span',{html:I('clock',14)}),h('span',{},`${r.queue.length} 条消息将在本轮完成后送达`),h('button',{class:'btn sm ghost',onclick:()=>{ta.value=r.queue.join('\n');r.queue=[];renderBar();autosize();}},'撤回'));}}
   let pl=null;
   function palette(){const v=ta.value;let items=[],html='';
-    if(/^\/[^\s]*$/.test(v)){const q=v.slice(1).toLowerCase();const all=[...SKILLS.map(s=>({k:s.id,d:s.name})),...RECS.map(x=>({k:x.id,d:x.cat+' · '+x.name}))].filter(x=>x.k.includes(q)||x.d.includes(q)).slice(0,30);html=`<div class="ph"><span>科学技能 · ${all.length} 项</span><span>↑↓ 选择 · Enter 确认</span></div>`;if(!all.length)html+='<div class="ph" style="position:static;border:0">没有匹配的技能</div>';all.forEach((x,i)=>{html+=`<button class="pi" data-i="${i}"><span class="k">/${esc(x.k)}</span><span class="d">${esc(x.d)}</span></button>`;items.push(()=>{ta.value='/'+x.k+' ';});});}
+    if(/^\/[^\s]*$/.test(v)){const q=v.slice(1).toLowerCase();const all=[...SKILLS.map(s=>({k:s.id,d:s.name})),...RECS.map(x=>({k:x.id,d:x.cat+' · '+x.name}))].filter(x=>x.k.includes(q)||x.d.includes(q)).slice(0,30);html=`<div class="ph"><span>技能 · ${all.length} 项</span><span>↑↓ 选择 · Enter 确认</span></div>`;if(!all.length)html+='<div class="ph" style="position:static;border:0">没有匹配的技能</div>';all.forEach((x,i)=>{html+=`<button class="pi" data-i="${i}"><span class="k">/${esc(x.k)}</span><span class="d">${esc(x.d)}</span></button>`;items.push(()=>{ta.value='/'+x.k+' ';});});}
     else{const m=v.match(/(^|\s)@([^\s]*)$/);if(m){const q=m[2].toLowerCase();const ds=readyDs().filter(d=>d.name.toLowerCase().includes(q));html=`<div class="ph"><span>自定义数据库 · ${ds.length} 项</span><span>Enter 添加</span></div>`;ds.forEach((d,i)=>{html+=`<button class="pi" data-i="${i}">${I('db',14)}<span class="k">${esc(d.name)}</span><span class="d">${d.format} · ${d.size}</span></button>`;items.push(()=>{ta.value=v.replace(/@[^\s]*$/,'');if(!cs.data.includes(d.id))cs.data.push(d.id);renderChips();});});}}
     if(!html){pal.hidden=true;pl=null;return;}pl={items,i:0};pal.innerHTML=html;pal.hidden=false;hl();$$('.pi',pal).forEach(b=>b.onmousedown=e=>{e.preventDefault();pick(+b.dataset.i);});}
   const hl=()=>$$('.pi',pal).forEach((b,i)=>b.classList.toggle('act',pl&&i===pl.i));
@@ -905,8 +897,8 @@ function vResearch(r){const v=h('div',{class:'rv'}),main=h('div',{class:'rv-main
   sc.addEventListener('scroll',()=>{r.stick=sc.scrollHeight-sc.scrollTop-sc.clientHeight<120;});r.stick=true;
   setTimeout(()=>{renderHead(r);renderSide(r);sc.scrollTop=sc.scrollHeight;curCmp.ta.focus();});return v;}
 function renderHead(r){const el=$('#rvHead');if(!el)return;const s=STATUS[r.status]||STATUS.idle;
-  const html=`<button class="rv-title" data-act="rename" data-id="${r.id}" title="点击重命名">${esc(r.title)}</button><span class="pill ${s[1]}">${r.status==='running'?`<span class="spin" style="display:grid">${I('loader',11)}</span>`:''}${s[0]}</span><span class="tag">${MODES[r.mode][0]}${r.mode==='std'?' · '+CONFIRMS[r.confirm][0]:r.mode==='deep'?' · 最多 3 轮':''}</span><span class="grow"></span><button class="hb${state.sideOpen?' on':''}" data-act="sideToggle" title="${state.sideOpen?'收起':'展开'}研究产物">${I('layers',15)}产物 <span id="artCount">${r.arts.length}</span></button>`;if(el._h!==html){el._h=html;el.innerHTML=html;}}
-function updSideTabs(r){const c=$('#artCount');if(c)c.textContent=r.arts.length;if(state.sideOpen&&!state.sidePreview&&state.cur===r)renderSide(r);}
+  const html=`<button class="rv-title" data-act="rename" data-id="${r.id}" title="重命名">${esc(r.title)}</button><span class="pill ${s[1]}">${r.status==='running'?`<span class="spin" style="display:grid">${I('loader',11)}</span>`:''}${s[0]}</span><span class="tag">${MODES[r.mode][0]}${r.mode==='std'?' · '+CONFIRMS[r.confirm][0]:r.mode==='deep'?' · 最多 3 轮':''}</span><span class="grow"></span>${r.arts.length||state.sideOpen?`<button class="hb${state.sideOpen?' on':''}" data-act="sideToggle" title="${state.sideOpen?'收起':'展开'}研究产物">${I('layers',15)}产物 <span id="artCount">${r.arts.length}</span></button>`:''}`;if(el._h!==html){el._h=html;el.innerHTML=html;}}
+function updSideTabs(r){const c=$('#artCount');if(c)c.textContent=r.arts.length;else if(r.arts.length&&state.cur===r)renderHead(r);if(state.sideOpen&&!state.sidePreview&&state.cur===r)renderSide(r);}
 function artBody(a,big){if(a.kind==='md')return h('div',{class:'md'+(big?' lb-md':''),html:md(TX(a.id))});
   if(a.kind==='fig')return h('div',{class:'pv-fig',html:fig(a.fig).replace('width="520"','width="100%"').replace(/height="\d+"/,'')});
   if(a.kind==='pdf'){const pages=TX(a.id).split('<<<page>>>');return h('div',{class:'pdf'+(big?' lb-pdf':''),html:pages.map((p,i)=>`<div class="pg md">${md(p)}<div class="pn">${i+1} / ${pages.length}</div></div>`).join('')});}
@@ -914,11 +906,11 @@ function artBody(a,big){if(a.kind==='md')return h('div',{class:'md'+(big?' lb-md
 function renderSide(r,preview){const el=$('#side');if(!el)return;el.hidden=!state.sideOpen;state.sidePreview=preview||null;if(!state.sideOpen){el._sig=null;return;}
   const sig=[r.id,r.arts.join('|'),preview||''].join('#');if(el._sig===sig)return;el._sig=sig;el.innerHTML='';
   const hd=h('div',{class:'side-h'},h('b',{class:'side-t'},'研究产物'),h('span',{class:'side-n'},String(r.arts.length)),h('span',{class:'grow'}));
-  if(r.arts.length)hd.append(h('button',{class:'btn sm',type:'button',title:'打包下载报告、图表、代码和数据（原型里 PDF 需单独导出）',html:I('dl',13)+'全部下载',onclick:()=>downloadAll(r)}));
+  if(r.arts.length)hd.append(h('button',{class:'btn sm',type:'button',title:'打包下载报告、图表、代码和数据，PDF 需单独导出',html:I('dl',13)+'全部下载',onclick:()=>downloadAll(r)}));
   const b=h('div',{class:'side-b'});el.append(hd,b);
   if(preview){const a=ART[preview];b.append(h('div',{class:'pv-h'},h('button',{class:'ib',title:'返回',html:I('chevL',16),onclick:()=>renderSide(r)}),h('b',{},a.label+' · '+a.name),h('button',{class:'ib',title:'放大预览',html:I('max',15),onclick:()=>openLarge(preview)}),h('button',{class:'btn sm',html:I('dl',13)+(a.kind==='pdf'?'导出 PDF':'下载'),onclick:()=>downloadArt(preview)})));
-    const body=h('div',{class:'pv-body',title:'点击放大预览'},artBody(a));body.addEventListener('click',e=>{if(!e.target.closest('a,button'))openLarge(preview);});b.append(fx(body));return;}
-  if(!r.arts.length){b.append(h('div',{class:'empty-s'},'还没有产物。研究跑完后，报告、图表和代码会出现在这里，可以预览和下载。'));return;}
+    const body=h('div',{class:'pv-body',title:'放大预览'},artBody(a));body.addEventListener('click',e=>{if(!e.target.closest('a,button'))openLarge(preview);});b.append(fx(body));return;}
+  if(!r.arts.length){b.append(h('div',{class:'empty-s'},'还没有产物'));return;}
   ['报告','图表','计划','代码与数据'].forEach(g=>{const ps=r.arts.filter(p=>ART[p].grp===g);if(!ps.length)return;const sec=h('div',{class:'sec'},h('h5',{},g));ps.forEach(p=>sec.append(h('div',{class:'arow'},artCard(p),h('button',{class:'ib',type:'button',title:(ART[p].kind==='pdf'?'导出 ':'下载 ')+ART[p].name,html:I('dl',15),onclick:()=>downloadArt(p)}))));b.append(sec);});}
 function openLarge(p){const a=ART[p];const ov=h('div',{class:'ov center lb-ov'});const close=()=>{ov.remove();document.removeEventListener('keydown',onKey);};const onKey=e=>{if(e.key==='Escape')close();};
   ov.append(h('div',{class:'lb'},h('div',{class:'lb-h'},h('b',{},a.label+' · '+a.name),h('span',{class:'grow'}),h('button',{class:'btn sm',html:I('dl',13)+(a.kind==='pdf'?'导出 PDF':'下载'),onclick:()=>downloadArt(p)}),h('button',{class:'ib',title:'关闭（Esc）',html:I('x',18),onclick:close})),h('div',{class:'lb-b'},artBody(a,true))));
@@ -979,13 +971,13 @@ const EX={
  async fn(r,x,inst){await x.f(r,inst);}};
 async function runSteps(r,steps,inst=false){r.status='running';r.abort=false;r.updated=Date.now();refresh(r);
   try{for(let i=0;i<steps.length;i++){const x=steps[i];if(!x)continue;
-      if(x.t==='plan'){const res=await planGate(r,x,inst);if(res==='hold'){r.cont=[{t:'stages',list:['计划','执行','报告'],at:1,prevNote:'沿用上方的计划'},...steps.slice(i+1)];await EX.text(r,{md:'计划已保存，没有执行。看过之后，点计划卡片上的「按此计划执行」，或者直接告诉我要改哪里。'},inst);return finish(r,'done');}continue;}
+      if(x.t==='plan'){const res=await planGate(r,x,inst);if(res==='hold'){r.cont=[{t:'stages',list:['计划','执行','报告'],at:1,prevNote:'沿用上方的计划'},...steps.slice(i+1)];await EX.text(r,{md:'计划已保存，没有执行。要改哪里，直接告诉我。'},inst);return finish(r,'done');}continue;}
       if(x.t==='await'){closeProc(r);const rest=steps.slice(i+1);if(inst){r.turn=null;addUser(r,x.chips[0]);return runSteps(r,rest,true);}r.cont=rest;r.chips=x;const t=turn(r);t.body.append(h('div',{class:'follow'},x.chips.map((c,k)=>h('button',{class:'fchip',type:'button',onclick:()=>submit(r,c)},c))));r.turn=null;r.status='reply';refresh(r);stick(r);return;}
       await EX[x.t](r,x,inst);}}
-  catch(e){if(e===ABORT||e===null){if(r.curStep){r.curStep.classList.add('stop');$('.stp-ic',r.curStep).innerHTML=I('stop',10);$('.stp-s',r.curStep).textContent='已停止';r.curStep=null;}closeProc(r,true);turn(r).body.append(h('div',{class:'stopped-n'},'已停止。已完成的步骤和产物都保留着，可以继续提问让它接着做。'));return finish(r,'stopped');}console.error(e);toast('原型脚本出错：'+e.message);}
+  catch(e){if(e===ABORT||e===null){if(r.curStep){r.curStep.classList.add('stop');$('.stp-ic',r.curStep).innerHTML=I('stop',10);$('.stp-s',r.curStep).textContent='已停止';r.curStep=null;}closeProc(r,true);turn(r).body.append(h('div',{class:'stopped-n'},'已停止。完成的步骤和产物都保留着，继续提问可以接着做。'));return finish(r,'stopped');}console.error(e);toast('出错了，刷新页面后再试');}
   finish(r,'done');}
 function finish(r,status){closeProc(r);r.turn=null;r.status=status;r.updated=Date.now();refresh(r);
-  if(r.queue.length){const q=r.queue.shift();addUser(r,q);runSteps(r,[{t:'text',md:'（原型）这条消息在上一轮完成后送达。真实产品里，模型会基于已有结果继续处理它。'}]);}}
+  if(r.queue.length){const q=r.queue.shift();addUser(r,q);runSteps(r,[{t:'text',md:'收到，在现有结果的基础上继续处理这条要求。'}]);}}
 function stopR(r){r.abort=true;if(r.pending){const p=r.pending;r.pending=null;p(null);}}
 function submit(r,text){if(r.status==='running'){r.queue.push(text);if(curCmp)curCmp.renderBar();return;}
   if(r.pending){/* 计划卡片等待中时，输入框里的文字视为修改意见，写进计划卡片 */const p=r.pending;r.pending=null;p({act:'revise',fb:text});return;}
@@ -1000,8 +992,8 @@ function pickScenario(r,text){const lit=/文献|检索|论文|综述|梳理/.tes
   return lit&&!ana?scLit(r):scAnalysis(r);}
 
 /* 计划确认卡片 */
-const PLAN_MI={goal:'比较左、右手运动想象期间 C3/C4 的 μ 节律功率变化，检验对侧 ERD 是否显著',sqs:[['SQ1','对侧 μ-ERD 是否存在？',['预处理：1–40 Hz 带通、平均参考、剔除伪迹试次','时频分解：计算 0.5–3.5 s 的 μ 功率（dB，相对基线）','统计：被试内配对 t 检验，C3、C4 做 FDR 校正']],['SQ2','感觉运动区通道间的功率相关结构',['计算 9 个通道 μ 功率的试次间相关，画热图']]],synth:'合并两条证据，报告效应量与结论边界',review:'自审通过 · 0 个阻塞问题',methods:'匹配到的分析方法：时频功率对比、配对检验 + FDR'};
-function planHTML(p){return `<p class="goal"><b>研究目标</b>　${esc(p.goal)}</p>${p.sqs.map(s=>`<div class="sq"><b>${s[0]} · ${esc(s[1])}</b><ol>${s[2].map(t=>`<li>${esc(t)}</li>`).join('')}</ol></div>`).join('')}<p style="margin:6px 0"><b>综合</b>　${esc(p.synth)}</p>${p.note?`<div class="note">${esc(p.note)}</div>`:''}<div class="meta">${p.sqs.length} 个子问题 · ${p.sqs.reduce((n,s)=>n+s[2].length,0)} 个任务 · ${esc(p.methods)} · ${esc(p.review)}</div>`;}
+const PLAN_MI={goal:'比较左、右手运动想象期间 C3/C4 的 μ 节律功率变化，检验对侧 ERD 是否显著',sqs:[['SQ1','对侧 μ-ERD 是否存在？',['预处理：1–40 Hz 带通、平均参考、剔除伪迹试次','时频分解：计算 0.5–3.5 s 的 μ 功率（dB，相对基线）','统计：被试内配对 t 检验，C3、C4 做 FDR 校正']],['SQ2','感觉运动区通道间的功率相关结构',['计算 9 个通道 μ 功率的试次间相关，画热图']]],synth:'合并两条证据，报告效应量与结论边界',review:'自审通过 · 0 个阻塞问题',methods:'分析方法：时频功率对比、配对检验 + FDR'};
+function planHTML(p){return `<p class="goal"><b>研究目标</b>　${esc(p.goal)}</p>${p.sqs.map(s=>`<div class="sq"><b>${s[0]} · ${esc(s[1])}</b><ol>${s[2].map(t=>`<li>${esc(t)}</li>`).join('')}</ol></div>`).join('')}<p style="margin:6px 0"><b>综合</b>　${esc(p.synth)}</p>${p.note?`<div class="note">${esc(p.note)}</div>`:''}<div class="meta">${p.sqs.length} 个子问题 · ${p.sqs.reduce((n,s)=>n+s[2].length,0)} 个任务 · ${esc(p.methods)}</div>`;}
 async function planGate(r,x,inst){const t=turn(r),run=t.run,sec=run&&run.secs[run.cur],card=h('div',{class:'plan-card'});(sec?sec.bd:t.body).append(fx(card));let ver=1,cur=x.plan,prev=null;
   const setSec=(st,extra)=>{if(!sec)return;sec.status=st;sec.extra=extra||'';sec.link=x.path;if(st==='wait')sec.el.classList.add('open');drawSec(sec);};
   const skipRest=()=>{if(run)run.secs.forEach(s=>{if(s.status==='todo'){s.status='skip';drawSec(s);}});};
@@ -1011,7 +1003,7 @@ async function planGate(r,x,inst){const t=turn(r),run=t.run,sec=run&&run.secs[ru
   for(;;){const fb=h('div',{class:'pc-f'});
     fb.append(h('button',{class:'btn pri sm',html:I('check',13)+'批准并执行','data-pc':'ok'}),h('button',{class:'btn sm','data-pc':'revise'},'提修改意见'),...(prev?[h('button',{class:'btn sm ghost','data-pc':'restore'},'恢复上一版')]:[]),h('span',{style:'flex:1'}),h('button',{class:'btn sm ghost','data-pc':'hold'},'暂不执行'));
     draw('pending',fb);setSec('wait');r.status='waiting';refresh(r);
-    const res=await new Promise(res=>{r.pending=res;$$('[data-pc]',card).forEach(b=>b.onclick=()=>{const a=b.dataset.pc;if(a==='revise'){fb.innerHTML='';const ta=h('textarea',{placeholder:'例如：把基线改成 −2–0 s，并加上 β 频段（15–25 Hz）'});fb.append(ta,h('div',{style:'display:flex;gap:8px;width:100%'},h('button',{class:'btn pri sm',onclick:()=>{if(ta.value.trim()){r.pending=null;res({act:'revise',fb:ta.value.trim()});}}},'提交修改'),h('button',{class:'btn sm ghost',onclick:()=>{r.pending=null;res({act:'cancel'});}},'取消')));setTimeout(()=>ta.focus());return;}r.pending=null;res({act:a});});});
+    const res=await new Promise(res=>{r.pending=res;$$('[data-pc]',card).forEach(b=>b.onclick=()=>{const a=b.dataset.pc;if(a==='revise'){fb.innerHTML='';const ta=h('textarea',{placeholder:'例如：基线改成 −2–0 s'});fb.append(ta,h('div',{style:'display:flex;gap:8px;width:100%'},h('button',{class:'btn pri sm',onclick:()=>{if(ta.value.trim()){r.pending=null;res({act:'revise',fb:ta.value.trim()});}}},'提交修改'),h('button',{class:'btn sm ghost',onclick:()=>{r.pending=null;res({act:'cancel'});}},'取消')));setTimeout(()=>ta.focus());return;}r.pending=null;res({act:a});});});
     r.status='running';refresh(r);if(!res)throw ABORT;
     if(res.act==='ok'){draw('ok');setSec('run',`计划已批准（第 ${ver} 版）`);return 'ok';}if(res.act==='hold'){draw('held',h('div',{class:'pc-f'},h('button',{class:'btn pri sm',onclick:()=>submit(r,'按这个计划执行')},'按此计划执行')));setSec('done','计划已保存，未执行');skipRest();return 'hold';}
     if(res.act==='restore'){cur=prev;prev=null;ver++;continue;}
@@ -1028,9 +1020,9 @@ function scQa(r){return [think('这是机制解释类问题，不需要运行分
 function scScope(r,text){return [think('这个请求要运行分析、生成文件，超出快速问答的范围。',2),{t:'text',md:TX('a-scope'),action:{label:'切到标准研究并重新发送',fn:()=>{r.mode='std';refresh(r);submit(r,text);}}}];}
 function scAnalysis(r){const d='results/mi-eeg',A=p=>(rr,inst)=>{if(!rr.arts.includes(p))rr.arts.push(p);};const ds=r.data[0]||'mi_eeg_demo';return [
   {t:'stages',list:['计划','执行','报告']},
-  think('数据、分析目标和输出要求都齐了，这是一次完整研究。先建研究空间、识别数据结构，再匹配分析方法、查文献，然后写计划。'),
-  step('创建研究空间',d,{ms:700,detail:`<div class="kvs"><span>研究目录</span><span><code>~/bci-workspace/${d}</code></span><span>状态文件</span><span><code>${d}/.seekbrain/state.json</code>（不展示给用户）</span></div>`}),
-  step('识别数据集',`${ds} · 9 名被试 · 22 通道 · 250 Hz`,{run:ds,detail:`<div class="kvs">${DATASETS[0].profile.map(p=>`<span>${p[0]}</span><span>${esc(p[1])}</span>`).join('')}</div>`}),
+  think('数据、分析目标和输出要求都齐了，这是一次完整研究。先建研究目录、识别数据结构，再匹配分析方法、查文献，然后写计划。'),
+  step('建立研究目录',d,{ms:700,detail:`<div class="kvs"><span>研究目录</span><span><code>~/bci-workspace/${d}</code></span></div>`}),
+  step('识别数据集',`${(dsInfo(ds)||{}).name||ds} · 9 名被试 · 22 通道 · 250 Hz`,{run:ds,detail:`<div class="kvs">${DATASETS[0].profile.map(p=>`<span>${p[0]}</span><span>${esc(p[1])}</span>`).join('')}</div>`}),
   step('匹配分析方法','找到 3 个相关方法',{detail:'<div class="plist"><div class="pr"><span class="s">0.82</span>时频功率对比（单模态 · 神经动力学）</div><div class="pr"><span class="s">0.77</span>配对检验与多重比较校正</div><div class="pr"><span class="s">0.71</span>通道相关矩阵与热图</div></div>'}),
   litStep(r,'motor imagery mu ERD lateralization',[4,5,0]),
   think('计划分两个子问题：对侧 ERD 的配对检验，以及通道间相关结构。样本只有 9 人，报告里要写清结论边界。'),
@@ -1065,12 +1057,11 @@ function scHypo(r){const d='results/mi-eeg-h2',A=p=>rr=>{if(!rr.arts.includes(p)
   {t:'stage',i:4},
   {t:'text',md:TX('a-hypo2')},
   {t:'arts',list:[d+'/report.pdf',d+'/figures/power_curve.png',d+'/code/power_analysis.py',d+'/plan.md']}];}
-function scFinishEarly(r){const d='results/mi-eeg-h2';return [step('判断是否继续','结束：按你的要求停在第 1 轮',{ms:700}),step('导出 PDF','report.pdf',{ms:900,post:rr=>{if(!rr.arts.includes(d+'/report.pdf'))rr.arts.push(d+'/report.pdf');}}),{t:'text',md:'研究在第 1 轮结束，三个假设和探索性检查都写进了报告，PDF 已导出。之后想推进某个假设，在这里继续说就行。'},{t:'arts',list:[d+'/report.pdf']}];}
+function scFinishEarly(r){const d='results/mi-eeg-h2';return [step('判断是否继续','结束：按你的要求停在第 1 轮',{ms:700}),step('导出 PDF','report.pdf',{ms:900,post:rr=>{if(!rr.arts.includes(d+'/report.pdf'))rr.arts.push(d+'/report.pdf');}}),{t:'text',md:'研究在第 1 轮结束，假设和探索性检查已写进报告，PDF 已导出。'},{t:'arts',list:[d+'/report.pdf']}];}
 
 /* ========== 科学数据（照灵台：自定义数据库 / 官方数据库） ========== */
 const OFFICIAL=[{id:'bci_lit',name:'BCI 文献库',source:'浦江实验室 · 临港实验室',desc:'102,251 篇脑机接口核心及支撑学科文献，支持中英文语义检索、摘要速览与 Markdown 全文阅读。',view:'lib'},
- {id:'zebrafish_sc',name:'斑马鱼全脑结构连接',source:'Légaré et al. 2025 · CC BY 4.0',desc:'斑马鱼全脑结构连接矩阵与脑区图谱，SeekBrain 内置示例数据，可直接用于网络模块与图谱叠加分析。',url:'https://doi.org/10.5683/SP3/IIVGOB'},
- {id:'bci_pdf',name:'BCI 文献 PDF 原件',source:'可选部署',desc:'102,251 份论文 PDF 原件（约 273 GB）及论文 ID 对照表，独立存放，不参与检索。'}];
+ {id:'zebrafish_sc',name:'斑马鱼全脑结构连接',source:'Légaré et al. 2025 · CC BY 4.0',desc:'斑马鱼全脑结构连接矩阵与脑区图谱，SeekBrain 内置示例数据，可直接用于网络模块与图谱叠加分析。',url:'https://doi.org/10.5683/SP3/IIVGOB'}];
 const FMT=[['CSV',['csv']],['NetCDF',['nc','nc4','netcdf']],['GRIB',['grib','grb','grib2']],['Excel',['xlsx','xls']],['JSON',['json']],['HDF5',['h5','hdf5','he5']],['ZIP',['zip']],['RAR',['rar']]];
 const FMT_ACCEPT=FMT.flatMap(f=>f[1].map(e=>'.'+e)).join(',');
 const fmtOf=n=>{const e=(n.split('.').pop()||'').toLowerCase();const f=FMT.find(x=>x[1].includes(e));return f&&f[0];};
@@ -1082,22 +1073,22 @@ const fmtDate=t=>{const d=new Date(t);return Date.now()-t<864e5?ago(t):`${d.getM
 function vData(){const v=h('div',{class:'view'}),pg=h('div',{class:'page dpage'});v.append(pg);
   if(state.dataSub==='lib'){pg.append(h('div',{class:'crumb'},h('a',{onclick:()=>{state.dataSub=null;state.dataTab='official';go('data');}},'官方数据库'),h('span',{},'/'),h('b',{},'BCI 文献库')),
       h('div',{class:'page-h'},h('div',{},h('h1',{},'BCI 文献库'),h('p',{},'102,251 篇脑机接口文献 · 浦江实验室 · 临港实验室'))),libView());return v;}
-  pg.append(h('div',{class:'page-h'},h('div',{},h('h1',{},'科学数据'),h('p',{},'官方数据库与自定义数据库'))));
+  pg.append(h('div',{class:'page-h'},h('div',{},h('h1',{},'科学数据'))));
   const tabs=h('div',{class:'tabs'});[['custom','自定义数据库'],['official','官方数据库']].forEach(([k,l])=>tabs.append(h('button',{class:'tb'+(state.dataTab===k?' sel':''),type:'button',onclick:()=>{state.dataTab=k;go('data');}},l)));pg.append(tabs);
   if(state.dataTab==='official'){const g=h('div',{class:'ogrid'});OFFICIAL.forEach(o=>g.append(h('div',{class:'ocard',html:`<div class="oc-h">${I('db',18)}<b>${esc(o.name)}</b></div><p>${esc(o.desc)}</p><div class="oc-f"><span class="tag src">${esc(o.source)}</span><span class="grow"></span>${o.view||o.url?`<button class="btn sm" type="button" data-act="${o.view?'openLib':'openUrl'}" data-url="${o.url||''}">查看</button>`:''}</div>`})));
-    pg.append(h('p',{class:'note-line',style:'margin:-6px 2px 14px'},'与输入框「数据库」里的官方数据库一致，研究时勾选即可使用。'),g);}
+    pg.append(h('p',{class:'note-line',style:'margin:-6px 2px 14px'},'新建研究时，在输入框的「数据库」里勾选使用。'),g);}
   else pg.append(h('div',{id:'customBox'}));
   setTimeout(renderCustom);return v;}
 function renderCustom(){const box=$('#customBox');if(!box)return;box.innerHTML='';
-  const drop=h('div',{class:'ddrop'+(DATASETS.length?' compact':''),role:'button',tabindex:0,html:`<span class="du">${I('upload',17)}</span><span class="dbtn">上传数据文件</span><span class="dhint">点击选择文件，或把文件拖到这里</span><span class="dfmt">支持格式：CSV、NetCDF、GRIB、Excel、JSON、HDF5、ZIP、RAR</span>`});
+  const drop=h('div',{class:'ddrop'+(DATASETS.length?' compact':''),role:'button',tabindex:0,html:`<span class="du">${I('upload',17)}</span><span class="dbtn">上传数据文件</span><span class="dhint">可直接拖入，单次最多 10 个、共 1 GB</span><span class="dfmt">支持 CSV、NetCDF、GRIB、Excel、JSON、HDF5、ZIP、RAR</span>`});
   drop.onclick=()=>pickFiles();drop.addEventListener('dragover',e=>{e.preventDefault();drop.classList.add('drag');});drop.addEventListener('dragleave',()=>drop.classList.remove('drag'));drop.addEventListener('drop',e=>{e.preventDefault();drop.classList.remove('drag');startUploads([...e.dataTransfer.files]);});
   if(!DATASETS.length){box.append(drop);return;}
   const g=h('div',{class:'cgrid'},drop);DATASETS.forEach(ds=>g.append(dsCard(ds)));box.append(g);}
 function dsCard(ds){const st=ds.state||'ready',c=h('div',{class:'dcard '+st+(ds.confirm?' confirming':''),'data-ds':ds.id,'data-st':st});
   const head=`<div class="dc-h"><span class="dc-fi">${I('file',15)}</span><span class="dc-k">${esc(ds.format)}</span><span class="grow"></span>`;
-  if(ds.confirm){c.innerHTML=head+`</div><div class="dc-n">${esc(ds.name)}</div><div class="dc-q">确认删除该数据库？</div><div class="dc-a"><button class="btn sm danger-fill" data-act="dsDel" data-id="${ds.id}">确认删除</button><button class="btn sm ghost" data-act="dsDelCancel" data-id="${ds.id}">取消</button></div>`;return c;}
+  if(ds.confirm){c.innerHTML=head+`</div><div class="dc-n">${esc(ds.name)}</div><div class="dc-q">删除这个数据文件？</div><div class="dc-a"><button class="btn sm danger-fill" data-act="dsDel" data-id="${ds.id}">删除</button><button class="btn sm ghost" data-act="dsDelCancel" data-id="${ds.id}">取消</button></div>`;return c;}
   if(st==='ready'){c.innerHTML=head+`<button class="ib dc-x" title="删除 ${esc(ds.name)}" data-act="dsDelAsk" data-id="${ds.id}">${I('trash',15)}</button></div><div class="dc-n" title="${esc(ds.name)}">${esc(ds.name)}</div><div class="dc-m">上传于 ${fmtDate(ds.updated)} · ${ds.size}</div>`;c.setAttribute('data-act','openDs');c.setAttribute('data-id',ds.id);return c;}
-  const label={queued:'等待上传',preparing:'正在校验文件…',saving:'正在保存…',failed:'文件上传失败，请重试。'}[st]||`${ds.pct}% · ${speedTxt(ds.speed)}`;
+  const label={queued:'等待上传',preparing:'正在校验文件…',saving:'正在保存…',failed:'上传失败'}[st]||`${ds.pct}% · ${speedTxt(ds.speed)}`;
   c.innerHTML=head+(st==='failed'?`<button class="ib dc-x" title="删除 ${esc(ds.name)}" data-act="dsCancel" data-id="${ds.id}">${I('trash',15)}</button>`:`<button class="ib dc-x" title="取消上传 ${esc(ds.name)}" data-act="dsCancel" data-id="${ds.id}">${I('x',15)}</button>`)+`</div><div class="dc-n" title="${esc(ds.name)}">${esc(ds.name)}</div>`+
     (st==='failed'?`<div class="dc-err">${label}</div><button class="btn sm" data-act="dsRetry" data-id="${ds.id}">${I('refresh',13)}重试</button>`:`<div class="prog${st==='saving'?' saving':''}"><i style="width:${st==='uploading'?ds.pct:st==='saving'?100:0}%"></i></div><div class="dc-m"><span class="dc-t">${label}</span>${st==='uploading'?'<span class="keep">文件上传中，请勿关闭页面</span>':''}</div>`);return c;}
 const speedTxt=b=>!b?'0 KB/s':b<1048576?(b/1024).toFixed(1)+' KB/s':(b/1048576).toFixed(1)+' MB/s';
@@ -1119,7 +1110,7 @@ async function runUploads(){if(upBusy)return;upBusy=true;
     while(ds.pct<100&&!ds.cancel){await sleep(250);const el=(Date.now()-t0)*state.speed;ds.pct=Math.min(100,Math.floor(el/dur*100));ds.speed=ds.bytes/(dur/1000)*(0.85+Math.random()*.3);
       if(/fail|失败/i.test(ds.name)&&ds.pct>=58&&!ds.retried){failed=true;break;}updCard(ds);}
     if(ds.cancel)continue;if(failed){ds.state='failed';updCard(ds);continue;}
-    ds.state='saving';updCard(ds);await sleep(800);ds.state='ready';ds.updated=Date.now();updCard(ds);toast(`${ds.name} 已上传`);if(onReady)onReady(ds.id);}
+    ds.state='saving';updCard(ds);await sleep(800);ds.state='ready';ds.updated=Date.now();updCard(ds);if(state.view!=='data')toast(`${ds.name} 已上传`);if(onReady)onReady(ds.id);}
   upBusy=false;}
 function libView(){const w=h('div');const inp=h('input',{class:'ls-in',placeholder:'用中文或英文描述你要找的研究',value:state.libQ});const run=()=>{state.libQ=inp.value;libSearch();};
   inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing)run();});
@@ -1127,11 +1118,11 @@ function libView(){const w=h('div');const inp=h('input',{class:'ls-in',placehold
   const k=h('button',{class:'cb',type:'button','data-dd':'1',html:I('list',15)+`返回 ${state.libK} 篇`+I('chevD',13)});
   k.onclick=()=>openDD(k,d=>{d.append(h('div',{class:'dh'},'返回篇数'));[10,20,30].forEach(n=>d.append(ddItem(`${n} 篇`,'',state.libK===n,()=>{state.libK=n;closeDD();k.innerHTML=I('list',15)+`返回 ${n} 篇`+I('chevD',13);if(state.libRes)libSearch();})));});
   w.append(h('div',{class:'ls'},h('div',{class:'ls-row',html:I('search',18)},inp),h('div',{class:'cmp-bar'},git,k,h('span',{class:'grow'}),h('button',{class:'btn pri',type:'button',onclick:run},'检索'))),
-    h('div',{class:'ls-meta',html:'<i></i>检索服务正常 · 每次最多返回 30 篇'}),h('div',{id:'libRes'}));
+    h('div',{class:'ls-gap'}),h('div',{id:'libRes'}));
   setTimeout(()=>{renderLib();if(!state.libRes)inp.focus();});return w;}
 async function libSearch(){const box=$('#libRes');if(!box)return;const q=state.libQ.trim();if(!q){state.libRes=null;renderLib();return;}
   const busy=Date.now()-state.lastSearch<1500;state.lastSearch=Date.now();
-  box.innerHTML=(busy?`<div class="notice">${I('clock',15)}检索服务繁忙（同时最多处理 2 个请求），2 秒后自动重试…</div>`:'')+`<div class="empty-s"><span class="spin" style="display:inline-grid;color:var(--acc)">${I('loader',18)}</span><div>正在检索…</div></div>`;
+  box.innerHTML=(busy?`<div class="notice">${I('clock',15)}检索服务繁忙，2 秒后自动重试…</div>`:'')+`<div class="empty-s"><span class="spin" style="display:inline-grid;color:var(--acc)">${I('loader',18)}</span><div>正在检索…</div></div>`;
   await sleep(busy?2000:700);
   const kw=[[/个体差异|individual/i,[4]],[/柔性|长期稳定/i,[3,2]],[/多模态|ecog|钙成像|neuropixels/i,[7,6,1]],[/言语恢复|感觉假体|临床|伦理|clinical/i,[8,11,1]],[/运动意图|解码/i,[0,9,1]],[/eeg|运动想象|motor imagery|μ|mu/i,[4,5,10]],[/言语|speech|语言|发音/i,[1,6]],[/植入|侵入|invasive|intracortical|皮层内|电极/i,[0,2,3,8]],[/闭环|closed|自适应|校准/i,[9,0,2]],[/神经反馈|neurofeedback/i,[5,4]],[/ssvep|拼写/i,[10]]];
   const score=LIB.map(p=>({p,s:.58+((p.i*37)%11)/100}));kw.forEach(([re,ids])=>{if(re.test(q))ids.forEach((id,k)=>score[id].s+=.3-k*.03);});
@@ -1139,11 +1130,11 @@ async function libSearch(){const box=$('#libRes');if(!box)return;const q=state.l
 const TOPICS=[['多模态神经信号记录','EEG、ECoG、Spike、钙成像等信号的采集与联合分析','EEG ECoG 钙成像 多模态联合记录','layers'],['柔性/植入式电极','电极材料、植入工艺、长期稳定性与生物相容性','柔性植入电极 长期稳定性','bolt'],['运动与语言神经解码','运动意图、言语、手写的解码算法与闭环控制','运动意图与言语解码算法','brain'],['非侵入式交互','运动想象、SSVEP 等非侵入式脑机接口范式','运动想象 EEG 脑机接口','ctx'],['临床转化','言语恢复、肢体控制、感觉假体与长期随访','言语恢复与感觉假体 临床试验','shield']];
 function renderLib(){const box=$('#libRes');if(!box)return;
   if(!state.libRes){box.innerHTML=`<div class="sec-t">按方向探索</div><div class="topics">${TOPICS.map((t,i)=>`<button class="topic" type="button" data-act="topic" data-i="${i}"><span class="ti">${I(t[3],18)}</span><b>${t[0]}</b><small>${t[1]}</small></button>`).join('')}</div>`;return;}
-  const head=`<div class="res-h"><span>“${esc(state.libQ)}” · ${state.libRes.length} 篇 · 按相关度排序${state.libGit?' · 只看附代码':''}</span><span class="demo">演示数据</span><span class="grow"></span><button class="btn sm ghost" type="button" data-act="libClear">${I('x',13)}清除检索</button></div>`;
+  const head=`<div class="res-h"><span>“${esc(state.libQ)}” · ${state.libRes.length} 篇 · 按相关度排序${state.libGit?' · 只看附代码':''}</span><span class="grow"></span><button class="btn sm ghost" type="button" data-act="libClear">${I('x',13)}清除检索</button></div>`;
   if(!state.libRes.length){box.innerHTML=head+'<div class="empty-s">没有附代码的相关论文。关掉「只看附代码」再试。</div>';return;}
   box.innerHTML=head+`<div class="rlist">${state.libRes.map(({i,s})=>{const p=LIB[i];return `<div class="ri"><div class="ri-t"><a data-act="paper" data-i="${i}">${esc(p.t)}</a><span class="sim" title="语义相关度">${s.toFixed(2)}</span></div><div class="ri-m">文献库 ID <code>${p.short}</code> · DOI ${p.doi||'无'}${p.gh?' · <span class="gh">附代码</span>':''}</div><p>${esc(p.abs)}</p><div class="ri-a"><button class="btn sm" type="button" data-act="paper" data-i="${i}">${I('book',13)}阅读全文</button><button class="btn sm ghost" type="button" data-act="addRef" data-i="${i}">${I('plus',13)}加入研究</button></div></div>`;}).join('')}</div>`;}
 function openPaper(i){const p=LIB[i];let seg=1;const body=h('div',{class:'dw-b'});const total=Math.ceil(parseInt(p.len.replace(',',''))/8192);
-  const draw=()=>{body.innerHTML=`<div class="kvs" style="font-size:12.5px;margin-bottom:14px"><span>方向</span><span>${p.cat}</span><span>文献库 ID</span><span><code style="font-family:var(--mono);font-size:11.5px;word-break:break-all">${p.id}</code></span><span>DOI</span><span>${p.doi||'无'}</span><span>全文</span><span>${p.len} 字 · 已读取 ${seg}/${total} 段</span></div><div class="md"><h3>摘要</h3><p>${esc(p.abs)}</p><h3>1 引言</h3><p>（演示全文）这里显示从文献库按段读取的 Markdown 正文。每段 8,192 字，读到哪里显示到哪里，不消耗向量检索算力。</p>${seg>1?'<h3>2 方法</h3><p>（演示全文）第 2 段内容。</p>':''}${seg>2?'<h3>3 结果</h3><p>（演示全文）第 3 段内容。</p>':''}</div>`+(seg<total?'':'<div class="note-line" style="margin-top:10px">已读完全文。</div>');};draw();
+  const draw=()=>{body.innerHTML=`<div class="kvs" style="font-size:12.5px;margin-bottom:14px"><span>方向</span><span>${p.cat}</span><span>文献库 ID</span><span><code style="font-family:var(--mono);font-size:11.5px;word-break:break-all">${p.id}</code></span><span>DOI</span><span>${p.doi||'无'}</span><span>全文</span><span>${p.len} 字 · 已读取 ${seg}/${total} 段</span></div><div class="md"><h3>摘要</h3><p>${esc(p.abs)}</p><h3>1 引言</h3><p>介绍研究背景、要解决的问题和相关工作。</p>${seg>1?'<h3>2 方法</h3><p>受试者、记录设备、数据预处理与分析方法。</p>':''}${seg>2?'<h3>3 结果</h3><p>主要结果与统计检验。</p>':''}</div>`+(seg<total?'':'<div class="note-line" style="margin-top:10px">已读完全文。</div>');};draw();
   const more=h('button',{class:'btn',onclick:()=>{seg=Math.min(total,seg+1);draw();if(seg>=total)more.disabled=true;}},'继续读取下一段');
   drawer(h('div',{},esc(p.t)),body,[more,h('span',{style:'flex:1'}),h('button',{class:'btn pri',html:I('plus',14)+'加入研究',onclick:()=>addRef(i)})]);}
 function addRef(i){if(!state.draft.refs.includes(i))state.draft.refs.push(i);toast('已加入，新建研究时会带上这篇文献',{label:'去新建研究',fn:()=>{closeLayer();go('home');}});}
@@ -1204,26 +1195,26 @@ function vProfile(){const v=h('div',{class:'view'}),pg=h('div',{class:'pf'});v.a
       row('wechat','微信',PF.wechat||'未绑定',PF.wechat?link('解绑',()=>{PF.wechat=null;go('profile');toast('已解绑微信');}):solid('绑定',()=>bindDlg('wechat')),!PF.wechat),
       h('div',{class:'pf-h',style:'margin-top:56px'},h('h3',{},'账户管理')),
       row('lock','密码','*********',solid('设置',pwdDlg)),
-      row('ucircle','注销账号','',link('注销',()=>confirmDlg('注销账号？','注销后，你的研究记录、上传的数据和密钥都会删除，且无法恢复。',()=>{toast('账号已注销（原型）');logout();},'确认注销'))));}
+      row('ucircle','注销账号','',link('注销',()=>confirmDlg('注销账号？','注销后，你的研究记录、上传的数据和密钥都会删除，且无法恢复。',()=>{toast('账号已注销');logout();},'注销账号'))));}
   else{R.append(h('div',{class:'pf-h'},h('h3',{},'密钥管理'),solid('创建密钥',keyDlg)),h('p',{class:'pf-ds'},'用于在脚本或其他工具里调用 SeekBrain 研究与 BCI 文献库接口。密钥只在创建时完整显示一次，请妥善保存。'));
     if(!KEYS.length)R.append(h('div',{class:'empty-s',style:'padding:40px'},'还没有密钥'));
     KEYS.forEach(k=>R.append(h('div',{class:'pf-row'},h('span',{class:'pf-ic',html:I('key',19)}),h('span',{class:'pf-k'},k.name),h('span',{class:'pf-v'},h('code',{class:'pf-key'},'sk-••••••••••••'+k.tail),h('small',{},`创建于 ${fmtDate(k.created)} · ${k.used?'最近使用 '+ago(k.used):'从未使用'}`)),h('span',{class:'pf-a'},link('删除',()=>confirmDlg(`删除密钥「${k.name}」？`,'删除后，使用这个密钥的脚本会立即无法调用接口。',()=>{KEYS.splice(KEYS.indexOf(k),1);go('profile');toast('已删除密钥');}))))));}
   return v;}
-function editDlg(kind){const isP=kind==='phone';let close,timer;const inp=h('input',{class:'inp',placeholder:isP?'新手机号码':'新邮箱地址'}),code=h('input',{class:'inp',placeholder:'验证码',style:'flex:1'});
-  const send=h('button',{class:'btn',type:'button',style:'height:38px',onclick:()=>{if(!inp.value.trim())return toast(isP?'请先填写手机号码':'请先填写邮箱地址');let n=60;send.disabled=true;send.textContent=`${n} 秒后重发`;timer=setInterval(()=>{n--;send.textContent=`${n} 秒后重发`;if(n<=0){clearInterval(timer);send.disabled=false;send.textContent='获取验证码';}},1000);toast('验证码已发送（原型）');}},'获取验证码');
-  close=dialog(h('div',{class:'dlg',style:'width:440px'},h('div',{class:'dlg-h'},isP?'修改手机号码':'修改邮箱地址'),h('div',{class:'dlg-b'},h('div',{class:'fl'},inp),h('div',{style:'display:flex;gap:8px'},code,send)),
+function editDlg(kind){const isP=kind==='phone';let close,timer;const inp=h('input',{class:'inp',placeholder:isP?'11 位手机号码':'name@example.com'}),code=h('input',{class:'inp',placeholder:'6 位数字',style:'flex:1'});
+  const send=h('button',{class:'btn',type:'button',style:'height:38px',onclick:()=>{if(!inp.value.trim())return toast(isP?'请先填写手机号码':'请先填写邮箱地址');let n=60;send.disabled=true;send.textContent=`${n} 秒后重发`;timer=setInterval(()=>{n--;send.textContent=`${n} 秒后重发`;if(n<=0){clearInterval(timer);send.disabled=false;send.textContent='获取验证码';}},1000);toast('验证码已发送');}},'获取验证码');
+  close=dialog(h('div',{class:'dlg',style:'width:440px'},h('div',{class:'dlg-h'},isP?'修改手机号码':'修改邮箱地址'),h('div',{class:'dlg-b'},h('div',{class:'fl'},h('label',{},isP?'新手机号码':'新邮箱地址'),inp),h('div',{class:'fl',style:'margin-bottom:0'},h('label',{},'验证码'),h('div',{style:'display:flex;gap:8px'},code,send))),
     h('div',{class:'dlg-f'},h('button',{class:'btn',onclick:()=>{clearInterval(timer);close();}},'取消'),h('button',{class:'btn pri',onclick:()=>{const v=inp.value.trim();if(!v||!code.value.trim())return toast('请填写完整');PF[kind]=isP?v.replace(/^(\d{3})\d+(\d{4})$/,'$1****$2'):v;clearInterval(timer);close();go('profile');toast('已更新');}},'确定'))));setTimeout(()=>inp.focus());}
 function bindDlg(kind){let close;const gh=kind==='github';close=dialog(h('div',{class:'dlg',style:'width:420px'},h('div',{class:'dlg-h'},gh?'绑定 GitHub':'绑定微信'),
   h('div',{class:'dlg-b',style:'text-align:center;color:var(--muted);font-size:13.5px'},gh?h('p',{style:'margin:4px 0 8px'},'将跳转到 GitHub 授权页面，授权后自动返回。'):h('div',{},h('div',{class:'qr'},'二维码'),h('p',{style:'margin:0'},'用微信扫一扫完成绑定'))),
-  h('div',{class:'dlg-f'},h('button',{class:'btn',onclick:()=>close()},'取消'),h('button',{class:'btn pri',onclick:()=>{PF[kind]=gh?'zhexian-gh':'已绑定';close();go('profile');toast(gh?'已绑定 GitHub（原型）':'已绑定微信（原型）');}},gh?'前往授权':'我已扫码'))));}
-function pwdDlg(){let close;const f=(ph)=>h('input',{class:'inp',type:'password',placeholder:ph,autocomplete:'off'});const a=f('当前密码'),b=f('新密码（至少 8 位）'),c=f('再次输入新密码');
-  close=dialog(h('div',{class:'dlg',style:'width:420px'},h('div',{class:'dlg-h'},'设置密码'),h('div',{class:'dlg-b'},h('div',{class:'fl'},a),h('div',{class:'fl'},b),h('div',{class:'fl',style:'margin-bottom:0'},c)),
-    h('div',{class:'dlg-f'},h('button',{class:'btn',onclick:()=>close()},'取消'),h('button',{class:'btn pri',onclick:()=>{if(b.value.length<8)return toast('新密码至少 8 位');if(b.value!==c.value)return toast('两次输入的新密码不一致');close();toast('密码已更新');}},'确定'))));setTimeout(()=>a.focus());}
-function keyDlg(){let close;const nm=h('input',{class:'inp',placeholder:'密钥名称，例如：实验室服务器'});const body=h('div',{class:'dlg-b'},h('div',{class:'fl',style:'margin-bottom:0'},nm));const foot=h('div',{class:'dlg-f'});
+  h('div',{class:'dlg-f'},h('button',{class:'btn',onclick:()=>close()},'取消'),h('button',{class:'btn pri',onclick:()=>{PF[kind]=gh?'zhexian-gh':'已绑定';close();go('profile');toast(gh?'已绑定 GitHub':'已绑定微信');}},gh?'前往授权':'我已扫码'))));}
+function pwdDlg(){let close;const f=(ph)=>h('input',{class:'inp',type:'password',placeholder:ph,autocomplete:'off'});const a=f(''),b=f('至少 8 位'),c=f('');
+  close=dialog(h('div',{class:'dlg',style:'width:420px'},h('div',{class:'dlg-h'},'设置密码'),h('div',{class:'dlg-b'},h('div',{class:'fl'},h('label',{},'当前密码'),a),h('div',{class:'fl'},h('label',{},'新密码'),b),h('div',{class:'fl',style:'margin-bottom:0'},h('label',{},'确认新密码'),c)),
+    h('div',{class:'dlg-f'},h('button',{class:'btn',onclick:()=>close()},'取消'),h('button',{class:'btn pri',onclick:()=>{if(b.value.length<8)return toast('新密码至少 8 位');if(b.value!==c.value)return toast('两次输入的新密码不一致');close();toast('密码已更新');}},'保存密码'))));setTimeout(()=>a.focus());}
+function keyDlg(){let close;const nm=h('input',{class:'inp',placeholder:'例如：实验室服务器'});const body=h('div',{class:'dlg-b'},h('div',{class:'fl',style:'margin-bottom:0'},h('label',{},'名称'),nm));const foot=h('div',{class:'dlg-f'});
   const create=()=>{const name=nm.value.trim()||'未命名密钥';const hex=[...crypto.getRandomValues(new Uint8Array(20))].map(b=>b.toString(16).padStart(2,'0')).join('');const full='sk-sb-'+hex;KEYS.unshift({name,tail:hex.slice(-4),created:Date.now(),used:null});
     body.innerHTML='';body.append(h('p',{style:'margin:0 0 10px;font-size:13.5px;color:var(--muted)'},'这是密钥唯一一次完整显示，请现在复制保存。'),h('code',{class:'pf-key full'},full));
     foot.innerHTML='';foot.append(h('button',{class:'btn',html:I('copy',14)+'复制',onclick:()=>{(navigator.clipboard?navigator.clipboard.writeText(full):Promise.reject()).then(()=>toast('已复制'),()=>toast('请手动选中复制'));}}),h('button',{class:'btn pri',onclick:()=>{close();go('profile');}},'完成'));};
-  foot.append(h('button',{class:'btn',onclick:()=>close()},'取消'),h('button',{class:'btn pri',onclick:create},'创建'));
+  foot.append(h('button',{class:'btn',onclick:()=>close()},'取消'),h('button',{class:'btn pri',onclick:create},'创建密钥'));
   close=dialog(h('div',{class:'dlg',style:'width:460px'},h('div',{class:'dlg-h'},'创建密钥'),body,foot));setTimeout(()=>nm.focus());}
 
 
@@ -1240,7 +1231,7 @@ const ACT={go:a=>go(a.dataset.v),navMini:()=>{state.navMini=!state.navMini;rende
 document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(a&&ACT[a.dataset.act]){e.preventDefault();ACT[a.dataset.act](a,e);}});
 
 /* ========== 启动 ========== */
-async function seed(){state.seeding=true;researches.forEach(r=>r.abort=true);researches.length=0;const mk=async(o,text,sc,agoMin)=>{const r=mkR(o);r.title=o.title;addUser(r,text,o.data&&o.data.length?o.data.map(id=>h('span',{class:'chip',html:I('db',13)+`<span>${id}</span>`})):null);await runSteps(r,sc(r),true);r.updated=Date.now()-agoMin*60000;return r;};
+async function seed(){state.seeding=true;researches.forEach(r=>r.abort=true);researches.length=0;const mk=async(o,text,sc,agoMin)=>{const r=mkR(o);r.title=o.title;addUser(r,text,o.data&&o.data.length?o.data.map(id=>h('span',{class:'chip',html:I('db',13)+`<span>${esc((dsInfo(id)||{}).name||id)}</span>`})):null);await runSteps(r,sc(r),true);r.updated=Date.now()-agoMin*60000;return r;};
   await mk({title:'运动想象 μ 节律对比',mode:'std',data:['mi_eeg_demo']},PROMPT.analysis,scAnalysis,1500);
   await mk({title:'侵入式 BCI 研究梳理',mode:'std'},PROMPT.lit,scLit,130);
   await mk({title:'离线解码好，闭环为何差',mode:'ask'},PROMPT.qa,scQa,200);
@@ -1248,8 +1239,8 @@ async function seed(){state.seeding=true;researches.forEach(r=>r.abort=true);res
   researches.forEach(r=>{r.status='done';});state.seeding=false;}
 $$('img.logo').forEach(i=>i.src=LOGO);
 $('#lgLock').innerHTML=`${HB_CN}<span class="sep"></span><img class="sbl" src="${SB_LOGO}" alt="SeekBrain">`;
-document.title='书生·端砚 × SeekBrain（改造原型）';
-$('#lgForm').onsubmit=async e=>{e.preventDefault();const u=$('#lgUser').value.trim(),p=$('#lgPw').value;if(!u||!p){$('#lgErr').textContent='请输入账号和密码';return;}$('#lgBtn').textContent='正在登录…';await sleep(500);$('#lgBtn').textContent='登录';if(p==='wrong'){$('#lgErr').textContent='账号或密码不正确';return;}$('#login').hidden=true;$('#lgErr').textContent='';};
+document.title='书生·端砚 × SeekBrain';
+$('#lgForm').onsubmit=async e=>{e.preventDefault();const u=$('#lgUser').value.trim(),p=$('#lgPw').value;if(!u||!p){$('#lgErr').textContent='请输入账号和密码';return;}$('#lgBtn').disabled=true;await sleep(500);$('#lgBtn').disabled=false;if(p==='wrong'){$('#lgErr').textContent='账号或密码不正确';return;}$('#login').hidden=true;$('#lgErr').textContent='';};
 seed().then(()=>go('home'));
 
 </script>
