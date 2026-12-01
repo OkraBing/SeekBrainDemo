@@ -543,6 +543,17 @@ h1.pf-name{margin:0}
 .cmp-bar .cmp-chips{overflow:hidden}
 .chip.more{flex-shrink:0;padding:0 10px;color:var(--acc);background:var(--soft);border-color:#d6d4f6;cursor:pointer;font-weight:500}
 .cmp-bar .cmp-chips{flex:1 1 0}
+
+.hlist{display:flex;flex-direction:column;gap:2px}
+.hrow{display:flex;align-items:center;gap:12px;min-height:56px;padding:0 10px 0 12px;border-radius:10px;cursor:pointer}
+.hrow:hover{background:var(--hover)}
+.hrow .hi{display:grid;color:var(--dim);flex-shrink:0}
+.hrow .ht{min-width:0;font-size:15px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hrow .hs{display:inline-grid;color:var(--acc);flex-shrink:0}
+.hrow .hd{flex-shrink:0;font-size:13.5px;color:var(--dim);font-variant-numeric:tabular-nums}
+.sec-acts{display:flex;align-items:center;gap:8px}
+.sec-note{font-size:12px;color:var(--dim)}
+.sec-acts .btn[aria-disabled=true]{opacity:.45;cursor:not-allowed}
 </style>
 </head>
 <body>
@@ -1856,20 +1867,29 @@ async function dsItems(ds){if(ds.items)return ds.items;if(!ds.file)return [];if(
   return ds.items=[{name:ds.name,size:ds.bytes,gen:async()=>ds.file}];}
 async function dlItem(f,btn){if(btn)btn.disabled=true;try{dlBlob(await f.gen(),f.name.split('/').pop());}catch(e){toast('下载失败，检查网络后重试');}finally{if(btn)btn.disabled=false;}}
 async function dlAll(ds,items,btn){btn.disabled=true;const t0=btn.innerHTML;btn.innerHTML=I('loader',13)+'正在打包';
-  try{if(ds.file&&ds.format==='ZIP'){dlBlob(ds.file,ds.name);return;}const parts=[];for(const f of items)parts.push({name:f.name,data:new Uint8Array(await (await f.gen()).arrayBuffer())});dlBlob(zipStore(parts),ds.format==='ZIP'?ds.name:(ds.id+'.zip'));}
+  try{if(ds.file&&ds.format==='ZIP'&&!ds.added){dlBlob(ds.file,ds.name);return;}const parts=[];for(const f of items)parts.push({name:f.name,data:new Uint8Array(await (await f.gen()).arrayBuffer())});dlBlob(zipStore(parts),ds.format==='ZIP'?ds.name:(ds.id+'.zip'));}
   catch(e){toast('打包失败，检查网络后重试');}finally{btn.disabled=false;btn.innerHTML=t0;}}
 function openDs(id,official){const ds=official?OFFICIAL.find(o=>o.id===id):DATASETS.find(d=>d.id===id);if(!ds||(!official&&(ds.state||'ready')!=='ready'))return;
   const kv=official?[['来源',esc(ds.source)],['位置',esc(ds.repoPath)],['原始数据',`<a href="${ds.url}" target="_blank" rel="noopener">doi:10.5683/SP3/IIVGOB</a>`]]:[['名称',`<span class="ds-nm">${esc(ds.name)}</span>`],['格式',ds.format],['大小',ds.size],['上传于',fmtDate(ds.updated)]];
   const body=h('div',{class:'dw-b',html:`<div class="sec"><h5>基础信息</h5><div class="kvs">${kv.map(([k,v])=>`<span>${k}</span><span>${v}</span>`).join('')}</div></div>`});
   const fh=h('div',{class:'sec-h'},h('h5',{},'文件')),fl=h('div',{class:'flist',html:'<div class="note-line">正在读取文件列表…</div>'});
   body.append(h('div',{class:'sec'},fh,fl));
-  dsItems(ds).then(items=>{fl.innerHTML='';const multi=items.length>1;fh.firstChild.textContent=multi?`文件 · ${items.length} 个`:'文件';
-    if(multi){const b=h('button',{class:'btn sm',type:'button',html:I('dl',13)+'下载全部'});b.onclick=()=>dlAll(ds,items,b);fh.append(b);}
+  const MAXF=10;
+  const fill=items=>{fl.innerHTML='';[...fh.children].slice(1).forEach(x=>x.remove());const multi=items.length>1;fh.firstChild.textContent=multi?`文件 · ${items.length} 个`:'文件';
+    const acts=h('div',{class:'sec-acts'});fh.append(acts);
+    if(!official){const full=items.length>=MAXF,tip=uid('mf');const up=h('button',{class:'btn sm',type:'button',html:I('upload',13)+'上传文件','aria-disabled':full?'true':null,'aria-describedby':full?tip:null});
+      up.onclick=()=>{if(full){toast(`每份数据最多 ${MAXF} 个文件`);return;}const inp=h('input',{type:'file',multiple:true,style:'display:none'});document.body.append(inp);inp.onchange=()=>{const fs=[...inp.files];inp.remove();if(!fs.length)return;const left=MAXF-items.length;
+        if(fs.length>left){toast(`最多还能添加 ${left} 个文件`);return;}if(fs.reduce((n,f)=>n+f.size,0)>1073741824){toast('每次合计不超过 1 GB');return;}
+        fs.forEach(f=>items.push({name:f.name,size:f.size,gen:async()=>f}));ds.items=items;ds.added=true;ds.bytes=items.reduce((n,f)=>n+f.size,0);ds.size=fmtSize(ds.bytes);ds.updated=Date.now();fill(items);renderCustom();
+        const sub=ttl.querySelector('.ds-sub');if(sub)sub.textContent=ds.format+' · '+ds.size;toast(`已添加 ${fs.length} 个文件`);};inp.click();};
+      if(full)acts.append(h('small',{class:'sec-note',id:tip},`最多 ${MAXF} 个文件`));acts.append(up);}
+    if(multi){const b=h('button',{class:'btn sm',type:'button',html:I('dl',13)+'下载全部'});b.onclick=()=>dlAll(ds,items,b);acts.append(b);}
     const cap=items.slice(0,200);cap.forEach(f=>{const base=f.name.split('/').pop(),dir=f.name.includes('/')?f.name.slice(0,f.name.lastIndexOf('/')):'';
       const dl=h('button',{class:'ib',type:'button',title:'下载 '+base,'aria-label':'下载 '+base,html:I('dl',15)});dl.onclick=e=>{e.stopPropagation();dlItem(f,dl);};
       const c=h('div',{class:'fcard'},h('span',{class:'fi',html:I('file',15)}),h('div',{class:'fn'},h('b',{title:f.name},base),h('small',{},(dir?dir+' · ':'')+fmtSize(f.size)+(f.err?' · '+f.err:''))),dl);fl.append(c);});
-    if(items.length>cap.length)fl.append(h('div',{class:'note-line'},`还有 ${items.length-cap.length} 个文件，下载全部后查看`));});
-  const ttl=h('div',{html:`<span class="ds-tt">${esc(ds.name)}</span><div style="font-size:12.5px;font-weight:400;color:var(--dim)">${official?esc(ds.source):ds.format+' · '+ds.size}</div>`});
+    if(items.length>cap.length)fl.append(h('div',{class:'note-line'},`还有 ${items.length-cap.length} 个文件，下载全部后查看`));};
+  dsItems(ds).then(fill);
+  const ttl=h('div',{html:`<span class="ds-tt">${esc(ds.name)}</span><div class="ds-sub" style="font-size:12.5px;font-weight:400;color:var(--dim)">${official?esc(ds.source):ds.format+' · '+ds.size}</div>`});
   drawer(ttl,body,official?[h('span',{style:'flex:1'}),h('a',{class:'btn',href:ds.repo,target:'_blank',rel:'noopener',html:I('github',14)+'在 GitHub 查看'})]:[h('button',{class:'btn danger',html:I('trash',14)+'删除',onclick:()=>dsDelete(id)}),h('span',{style:'flex:1'}),h('button',{class:'btn',html:I('edit',14)+'重命名',onclick:()=>dsRename(id,d=>{ttl.querySelector('.ds-tt').textContent=d.name;body.querySelector('.ds-nm').textContent=d.name;})})]);}
 function dsNew(id){state.draft.data=[id];go('home');}
 function dsRename(id,onDone){const ds=dsInfo(id);if(!ds)return;const m=ds.name.match(/(\.[A-Za-z0-9]{1,5})$/),ext=m?m[1]:'',base=ext?ds.name.slice(0,-ext.length):ds.name;let close;const err=h('div',{class:'f-err'});const inp=h('input',{class:'inp',value:base,'aria-label':'名称'}),cnt=h('small',{class:'f-cnt'}),len=v=>Array.from(v.trim()).length,upd=()=>{const n=len(inp.value);cnt.textContent=`${n}/20`;cnt.classList.toggle('over',n>20);inp.setAttribute('aria-invalid',n<1||n>20?'true':'false');if(n>0&&n<=20)err.textContent='';};inp.addEventListener('input',upd);upd();
@@ -1879,14 +1899,11 @@ function dsDelete(id){const ds=dsInfo(id);if(!ds)return;const n=researches.filte
   confirmDlg(`删除「${ds.name}」？`,(n?`有 ${n} 项研究用过这个文件。删除后，这些研究不能再用它重新分析，已生成的结果不受影响。`:'')+'删除后无法恢复。',()=>{const i=DATASETS.indexOf(ds);if(i>=0)DATASETS.splice(i,1);state.draft.data=state.draft.data.filter(x=>x!==id);researches.forEach(r=>{if(r.data.includes(id))r.dataNames=[...(r.dataNames||[]),ds.name+'（已删除）'];r.data=r.data.filter(x=>x!==id);});closeLayer();if(state.view==='data')renderCustom();toast('已删除');});}
 /* ========== 全部研究 ========== */
 function vHistory(){const v=h('div',{class:'view'}),pg=h('div',{class:'page'});v.append(pg);
-  pg.innerHTML=`<div class="page-top"><div class="page-h"><div><h1>全部研究</h1><p>共 ${researches.filter(r=>r.turns).length} 项研究</p></div><span class="grow"></span><button class="btn pri" data-act="go" data-v="home">${I('plus',15)}新建研究</button></div></div>`;
-  const inp=h('input',{class:'inp',placeholder:'搜索研究标题',value:state.hisQ,style:'max-width:320px'});inp.addEventListener('input',()=>{state.hisQ=inp.value;draw();});
-  const seg=h('div',{class:'seg'});[['all','全部'],['running','进行中'],['waiting','待处理'],['done','已完成']].forEach(([k,l])=>seg.append(h('button',{class:state.hisF===k?'sel':'',type:'button',onclick:()=>{state.hisF=k;go('history');}},l)));
-  pg.firstElementChild.append(h('div',{class:'page-tools'},inp,h('span',{style:'flex:1'}),seg));const box=h('div');pg.append(box);
-  function draw(){const q=state.hisQ.trim();const rows=researches.filter(r=>r.turns&&(!q||r.title.includes(q))&&(state.hisF==='all'||(state.hisF==='waiting'?['waiting','reply','held'].includes(r.status):state.hisF==='done'?['done','stopped'].includes(r.status):r.status===state.hisF))).sort((a,b)=>b.updated-a.updated);
-    if(!rows.length){box.innerHTML=`<div class="empty-s" style="padding:50px">${researches.some(r=>r.turns)?'没有符合条件的研究':'还没有研究'}</div>`;return;}
-    box.innerHTML=`<table class="tbl2 sticky-h"><thead><tr><th>研究</th><th>状态</th><th>产物</th><th>更新</th><th style="width:90px"></th></tr></thead><tbody>${rows.map(r=>{const s=STATUS[r.status];return `<tr class="click" data-act="openR" data-id="${r.id}"><td><div class="nm" role="link" tabindex="0" data-act="openR" data-id="${r.id}">${esc(r.title)}</div><small>${dsNames(r).length?'数据：'+esc(dsNames(r).join('、')):'未附数据'}</small></td><td><span class="pill ${s[1]}">${s[0]}</span></td><td style="color:var(--muted)">${r.arts.length}</td><td style="color:var(--dim)">${ago(r.updated)}</td><td style="text-align:right"><button class="ib" data-act="rMenu" data-id="${r.id}" title="更多">${I('more',16)}</button></td></tr>`;}).join('')}</tbody></table>`;}
-  {const pt=pg.firstElementChild;if(window.ResizeObserver)new ResizeObserver(()=>v.style.setProperty('--ptop',pt.offsetHeight+'px')).observe(pt);}
+  pg.innerHTML=`<div class="page-top"><div class="page-h"><div><h1>全部研究</h1><p>按最近更新时间排列，打开任意一项继续研究</p></div></div></div>`;
+  const box=h('div',{class:'hlist'});pg.append(box);const day=t=>{const d=new Date(t);return `${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}`;};
+  function draw(){const rows=researches.filter(r=>r.turns).sort((a,b)=>b.updated-a.updated);
+    if(!rows.length){box.innerHTML='<div class="empty-s" style="padding:50px">还没有研究</div>';return;}
+    box.innerHTML=rows.map(r=>`<div class="hrow" data-act="openR" data-id="${r.id}"><span class="hi">${I('chat',16)}</span><span class="ht" role="link" tabindex="0" data-act="openR" data-id="${r.id}" title="${esc(r.title)}">${esc(r.title)}</span>${r.status==='running'?`<span class="spin hs" aria-label="进行中">${I('loader',13)}</span>`:''}<span class="grow"></span><span class="hd">${day(r.updated)}</span><button class="ib" data-act="rMenu" data-id="${r.id}" title="更多" aria-label="更多操作">${I('more',16)}</button></div>`).join('');}
   hisDraw=draw;draw();return v;}
 let hisDraw=null;
 
