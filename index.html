@@ -1495,7 +1495,7 @@ function refresh(r){renderNav();if(state.view==='research'&&state.cur===r){rende
 
 /* ========== 首页 ========== */
 function vHome(){const v=h('div',{class:'view'});const home=h('div',{class:'home'});v.append(home);home.insertAdjacentHTML('afterbegin',decoSVG());
-  home.append(h('div',{class:'labs',html:`<img class="lab-l lab-sh" src="${LAB_SH}" alt="上海人工智能实验室"><span class="lab-sep"></span><img class="lab-l lab-lg" src="${LAB_LG}" alt="临港实验室">`}),h('h1',{class:'hero-t'},h('img',{class:'hero-sb',src:SB_LOGO,alt:'SeekBrain'})),h('p',{class:'hero-s'},'脑机接口专家：连接数据与智能，探索地球未来'));
+  home.append(h('div',{class:'labs',html:`<img class="lab-l lab-sh" src="${LAB_SH}" alt="上海人工智能实验室"><span class="lab-sep"></span><img class="lab-l lab-lg" src="${LAB_LG}" alt="临港实验室">`}),h('h1',{class:'hero-t'},h('img',{class:'hero-sb',src:SB_LOGO,alt:'SeekBrain'})),h('p',{class:'hero-s'},'脑机接口专家：连接数据与智能，探索脑机未来'));
   const c=mkComposer(state.draft,{big:true,placeholder:'描述你的研究问题…（@ 引用数据）',onSend:t=>startResearch(t,state.draft)});home.append(c.el);
   const ex=h('div',{class:'ex'},h('div',{class:'ex-h',html:I('brain',18)+'研究示例'}));const g=h('div',{class:'ex-grid'});
   EXAMPLES.forEach(e=>{const did=uid('exd');g.append(h('button',{class:'exc',type:'button','aria-label':e.t,'aria-describedby':did,onclick:()=>{const need=(e.set.data||[]).filter(id=>!dsInfo(id));if(need.length){c.setText(PROMPT[e.k]);toast('这个研究要用运动想象 EEG 数据，先上传或在「数据库」里选一份');return;}const d=Object.assign(newDraft(),e.set);d.data=(e.set.data||[]).slice();startResearch(PROMPT[e.k],d,e.t);}},h('div',{class:'thumb','aria-hidden':'true',html:thumb(e.fig)}),h('div',{class:'bd'},h('b',{},e.t),h('p',{id:did},e.d),h('div',{class:'tags'},e.tags.map(t=>h('span',{class:'tag'},t))))));});
