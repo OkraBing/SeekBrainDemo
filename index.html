@@ -1816,7 +1816,7 @@ function scFinishEarly(r){const d='results/mi-eeg-h2';return [step('判断是否
 
 /* ========== 科学数据（照灵台：自定义数据库 / 官方数据库） ========== */
 const OFFICIAL=[{id:'zebrafish_sc',name:'斑马鱼全脑结构连接',source:'Légaré et al. 2025 · CC BY 4.0',desc:'SeekBrain 自带的示例数据：Légaré et al. 2025 处理后数据的子集，含 70 个脑区的结构连接矩阵、脑区质心和俯视、侧视投影图。',url:'https://doi.org/10.5683/SP3/IIVGOB',repo:'https://github.com/AI4NeuroLab/SeekBrain/tree/main/examples/zebrafish-sc-network-modules/dataset',repoPath:'AI4NeuroLab/SeekBrain · examples/zebrafish-sc-network-modules/dataset',license:'CC BY 4.0'}];
-const FMT=[['CSV',['csv']],['NetCDF',['nc','nc4','netcdf']],['GRIB',['grib','grb','grib2']],['Excel',['xlsx','xls']],['JSON',['json']],['HDF5',['h5','hdf5','he5']],['PDF',['pdf']],['ZIP',['zip']],['RAR',['rar']]];
+const FMT=[['CSV',['csv']],['NetCDF',['nc','nc4','netcdf']],['GRIB',['grib','grb','grib2']],['Excel',['xlsx','xls']],['JSON',['json']],['HDF5',['h5','hdf5','he5']],['NPY',['npy','npz']],['Markdown',['md','markdown']],['PDF',['pdf']],['ZIP',['zip']],['RAR',['rar']]];
 const FMT_ACCEPT=FMT.flatMap(f=>f[1].map(e=>'.'+e)).join(',');
 const fmtOf=n=>{const e=(n.split('.').pop()||'').toLowerCase();const f=FMT.find(x=>x[1].includes(e));return f&&f[0];};
 const fmtSize=b=>b<1048576?Math.max(1,Math.round(b/1024))+' KB':b<1073741824?(b/1048576).toFixed(1)+' MB':(b/1073741824).toFixed(2)+' GB';
@@ -1836,7 +1836,7 @@ function vData(){const v=h('div',{class:'view'}),pg=h('div',{class:'page dpage'}
   else pg.append(h('div',{id:'customBox'}));
   setTimeout(renderCustom);return v;}
 function renderCustom(){const box=$('#customBox');if(!box)return;box.innerHTML='';
-  const drop=h('div',{class:'ddrop'+(DATASETS.length?' strip':''),role:'button',tabindex:0,html:`<span class="du">${I('upload',17)}</span><span class="dbtn">上传数据文件</span><span class="dtx"><span class="dhint">可直接拖入，单次最多 10 个、共 1 GB</span><span class="dfmt">支持 CSV、NetCDF、GRIB、Excel、JSON、HDF5、PDF、ZIP、RAR</span></span>`});
+  const drop=h('div',{class:'ddrop'+(DATASETS.length?' strip':''),role:'button',tabindex:0,html:`<span class="du">${I('upload',17)}</span><span class="dbtn">上传数据文件</span><span class="dtx"><span class="dhint">可直接拖入，单次最多 10 个、共 1 GB</span><span class="dfmt">支持 CSV、NetCDF、GRIB、Excel、JSON、HDF5、NPY、Markdown、PDF、ZIP、RAR</span></span>`});
   drop.onclick=()=>pickFiles();drop.addEventListener('dragover',e=>{e.preventDefault();drop.classList.add('drag');});drop.addEventListener('dragleave',()=>drop.classList.remove('drag'));drop.addEventListener('drop',e=>{e.preventDefault();drop.classList.remove('drag');startUploads([...e.dataTransfer.files]);});
   if(!DATASETS.length){box.append(drop);return;}
   const g=h('div',{class:'ugrid'});DATASETS.forEach(ds=>g.append(dsCard(ds)));box.append(drop,g);}
@@ -1853,7 +1853,7 @@ function pickFiles(onReady){if(!upInput){upInput=h('input',{type:'file',multiple
 addEventListener('beforeunload',e=>{if(DATASETS.some(d=>['queued','preparing','uploading','saving'].includes(d.state))){e.preventDefault();e.returnValue='';}});
 function startUploads(files,onReady){if(!files.length)return;
   if(files.length>10||files.reduce((n,f)=>n+f.size,0)>1073741824)return toast('每次最多选择 10 个文件，合计不超过 1 GB。');
-  const added=[];for(const f of files){const fmt=fmtOf(f.name);if(!fmt){toast(`不支持的文件格式：${f.name}。请上传 CSV、NetCDF、GRIB、Excel、JSON、HDF5、PDF、ZIP 或 RAR 文件。`);continue;}
+  const added=[];for(const f of files){const fmt=fmtOf(f.name);if(!fmt){toast(`不支持的文件格式：${f.name}。请上传 CSV、NetCDF、GRIB、Excel、JSON、HDF5、NPY、Markdown、PDF、ZIP 或 RAR 文件。`);continue;}
     if(DATASETS.some(d=>d.name===f.name)){toast(`同名同格式的文件已在列表中：${f.name}。`);continue;}
     const base=f.name.replace(/\.[^.]+$/,'').replace(/[^\w一-鿿-]+/g,'_')||'dataset';let id=base,k=2;while(dsInfo(id))id=base+'_'+(k++);
     const ds={id,name:f.name,format:fmt,file:f,bytes:f.size,size:fmtSize(f.size),state:'queued',pct:0,speed:0,updated:Date.now(),desc:'上传的数据',profile:[]};DATASETS.unshift(ds);added.push(ds);}
