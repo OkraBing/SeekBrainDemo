@@ -774,6 +774,21 @@ h1.pf-name{margin:0}
 .fl-dl{display:grid;flex:none;color:var(--muted)}
 .fl-card:hover .fl-dl{color:var(--acc)}
 .fl-empty{padding:24px 0}
+
+/* 预览器改为研究页右侧一栏（照 Claude）；PDF 卡片和 zip 卡片同样式 */
+.rfc-pdf{flex-direction:row;align-items:center;gap:10px;width:280px;padding:12px 8px 12px 12px;overflow:visible}
+.rfc.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}
+.vw-pane{width:clamp(460px,50%,880px);flex:none;display:flex;flex-direction:column;min-height:0;border-left:1px solid var(--line);background:#fff;animation:vwIn .18s ease both}
+@keyframes vwIn{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+.vw.side-vw{width:100%;height:100%;border-radius:0;box-shadow:none}
+.side-vw .vw-h{height:58px;padding:0 8px 0 16px}
+.side-vw .vw-list{width:200px}
+.side-vw .vw-doc{padding:18px}
+.side-vw .vw-sheet{padding:28px 32px}
+.rv.vw-on .rv-col,.rv.vw-on .rv-foot .cmp{max-width:760px}
+@media (max-width:1100px){.vw-pane{position:absolute;right:0;top:0;bottom:0;z-index:40;width:min(640px,calc(100% - 48px));box-shadow:-12px 0 32px rgba(18,22,44,.14)}}
+@media (max-width:1280px){.side-vw .vw-list{width:170px}.side-vw .vw-pager,.side-vw .vw-zoom{padding:0 2px}}
+.rv.vw-on .vw-pane:has(.vw.zip){width:clamp(560px,58%,980px)}
 </style>
 </head>
 <body>
@@ -1888,36 +1903,44 @@ function openLarge(p){const a=ART[p];const prev=document.activeElement,ov=h('div
 const relPath=(r,k)=>k.replace(/^[^/]+\//,'');
 const zipFiles=r=>r.arts.filter(k=>ART[k]&&DEMO_META[k]);
 const zipBytes=r=>zipFiles(r).reduce((n,k)=>n+((DEMO_META[k]||{}).size||0),0);
-function pdfCard(k){const a=ART[k],m=a.meta||{},pg=DEMO_PDF[k]||[];return h('div',{class:'rfc rfc-pdf','data-act':'art','data-path':k,role:'button',tabindex:'0','aria-label':'预览 研究报告.pdf',html:`<div class="rfc-thumb"><img src="data:image/webp;base64,${pg[0]||''}" alt=""></div><div class="rfc-f"><span class="rfc-ic pdf">${I('file',15)}</span><span class="rfc-tx"><b>研究报告.pdf</b><small>PDF · ${m.pages||pg.length} 页 · ${fmtSize(m.size||0)}</small></span><button class="ib rfc-dl" type="button" data-act="dlArt" data-path="${esc(k)}" title="下载 研究报告.pdf" aria-label="下载 研究报告.pdf">${I('dl',15)}</button></div>`});}
+function pdfCard(k){const a=ART[k],m=a.meta||{},pg=DEMO_PDF[k]||[];return h('div',{class:'rfc rfc-pdf','data-act':'art','data-path':k,role:'button',tabindex:'0','aria-label':'预览 研究报告.pdf',html:`<span class="rfc-ic pdf">${I('file',16)}</span><span class="rfc-tx"><b>研究报告.pdf</b><small>${m.pages||pg.length} 页 · ${fmtSize(m.size||0)}</small></span><button class="ib rfc-dl" type="button" data-act="dlArt" data-path="${esc(k)}" title="下载 研究报告.pdf" aria-label="下载 研究报告.pdf">${I('dl',15)}</button>`});}
 function zipCard(r){const n=zipFiles(r).length;return h('div',{class:'rfc rfc-zip','data-act':'zipView','data-id':r.id,role:'button',tabindex:'0','aria-label':'查看 研究产物.zip',html:`<span class="rfc-ic zip">${I('layers',16)}</span><span class="rfc-tx"><b>研究产物.zip</b><small>${n} 个文件 · ${fmtSize(zipBytes(r))}</small></span><button class="ib rfc-dl" type="button" data-act="dlZip" data-id="${r.id}" title="下载 研究产物.zip" aria-label="下载 研究产物.zip">${I('dl',15)}</button>`});}
 
-/* ===== 文件预览器：照 Claude / Google Drive / 飞书的文件预览
-   - 全屏遮罩里的居中面板；顶部：文件名和类型、翻页（PDF）、缩放、下载、关闭
+/* ===== 文件预览器：照 Claude 的文件预览
+   - 研究页右侧一栏，对话在左侧继续可用；不在研究页时退回居中弹窗；顶部：文件名和类型、翻页（PDF）、缩放、下载、关闭
    - 内容直接显示文档本身：PDF 逐页、图片原图、Markdown 排版、表格全表、代码和 JSON 带行号、数组热图
    - 压缩包：左侧文件列表（按目录分组），右侧预览选中的文件
    - 键盘：Esc 关闭，←/→ 翻页（压缩包里切换文件），+/− 缩放，0 适合宽度；Ctrl/⌘ + 滚轮缩放 ===== */
 const ZOOMS=[.5,.67,.75,.9,1,1.1,1.25,1.5,1.75,2,2.5,3];
 let VW=null;
-function openViewer(o){closeViewer();const prev=document.activeElement;
-  const ov=h('div',{class:'ov center vw-ov'}),title=h('span',{class:'vw-t'}),pager=h('div',{class:'vw-pager'}),zoomBox=h('div',{class:'vw-zoom'}),dl=h('button',{class:'btn sm',type:'button',html:I('dl',13)+'下载'}),xb=h('button',{class:'ib',type:'button',title:'关闭（Esc）','aria-label':'关闭预览',html:I('x',18)});
+function openViewer(o){const host=$('#main .rv');if(VW&&host&&VW.host===host&&document.contains(VW.ov)){reuseViewer(o);return;}closeViewer();const prev=document.activeElement;
+  const ov=host?h('section',{class:'vw-pane','aria-label':'文件预览'}):h('div',{class:'ov center vw-ov'}),title=h('span',{class:'vw-t'}),pager=h('div',{class:'vw-pager'}),zoomBox=h('div',{class:'vw-zoom'}),dl=h('button',{class:'btn sm',type:'button',html:I('dl',13)+'下载'}),xb=h('button',{class:'ib',type:'button',title:'关闭（Esc）','aria-label':'关闭预览',html:I('x',18)});
   const main=h('div',{class:'vw-main',tabindex:'0'}),doc=h('div',{class:'vw-doc'}),list=o.zip?h('aside',{class:'vw-list'}):null;main.append(doc);
-  const box=h('div',{class:'vw'+(o.zip?' zip':''),role:'dialog','aria-modal':'true','aria-label':'文件预览'},h('div',{class:'vw-h'},title,h('span',{class:'grow'}),pager,zoomBox,dl,xb),h('div',{class:'vw-b'},...(list?[list]:[]),main));
-  ov.append(box);$('#layer').append(ov);
-  const st=VW={o,ov,main,doc,list,title,pager,zoomBox,dl,cur:null,z:1,page:1,pages:0,prev};
+  const box=h('div',host?{class:'vw side-vw'+(o.zip?' zip':'')}:{class:'vw'+(o.zip?' zip':''),role:'dialog','aria-modal':'true','aria-label':'文件预览'},h('div',{class:'vw-h'},title,h('span',{class:'grow'}),pager,zoomBox,dl,xb),h('div',{class:'vw-b'},...(list?[list]:[]),main));
+  ov.append(box);if(host){host.append(ov);host.classList.add('vw-on');}else $('#layer').append(ov);
+  const st=VW={o,ov,box,host,main,doc,list,title,pager,zoomBox,dl,cur:null,z:1,page:1,pages:0,prev};
   const zb=(t,lab,fn)=>h('button',{class:'ib',type:'button',title:lab,'aria-label':lab,html:t,onclick:fn});
   const pct=h('button',{class:'vw-pct',type:'button',title:'适合宽度（0）',onclick:()=>setZoom(1)});
   zoomBox.append(zb(I('minus',15)||'−','缩小（−）',()=>stepZoom(-1)),pct,zb(I('plus',15),'放大（+）',()=>stepZoom(1)));st.pct=pct;
   xb.onclick=closeViewer;ov.addEventListener('mousedown',e=>{if(e.target===ov)closeViewer();});
   main.addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey){e.preventDefault();stepZoom(e.deltaY<0?1:-1);}},{passive:false});
   main.addEventListener('scroll',()=>{if(st.pages>1)trackPage();});
-  st.onKey=e=>{if(!VW)return;if(e.key==='Escape'){e.preventDefault();closeViewer();return;}if(e.target.matches&&e.target.matches('input,textarea'))return;
+  st.onKey=e=>{if(!VW)return;if(!document.contains(st.ov)){closeViewer();return;}if(host&&!(st.ov.contains(document.activeElement)||document.activeElement===document.body))return;
+    if(e.key==='Escape'){if(ddEl)return;e.preventDefault();e.stopPropagation();closeViewer();return;}if(e.target.matches&&e.target.matches('input,textarea'))return;
     if(e.key==='+'||e.key==='='){e.preventDefault();stepZoom(1);}else if(e.key==='-'){e.preventDefault();stepZoom(-1);}else if(e.key==='0'){e.preventDefault();setZoom(1);}
     else if(e.key==='ArrowRight'||e.key==='PageDown'){if(st.pages>1){e.preventDefault();goPage(st.page+1);}else if(o.zip){e.preventDefault();moveFile(1);}}
     else if(e.key==='ArrowLeft'||e.key==='PageUp'){if(st.pages>1){e.preventDefault();goPage(st.page-1);}else if(o.zip){e.preventDefault();moveFile(-1);}}
     else if(o.zip&&(e.key==='ArrowDown'||e.key==='ArrowUp')&&list.contains(document.activeElement)){e.preventDefault();moveFile(e.key==='ArrowDown'?1:-1);}};
   document.addEventListener('keydown',st.onKey,true);
-  if(o.zip)drawZipList();showFile(o.k||o.files[0]);setTimeout(()=>main.focus({preventScroll:true}));}
-function closeViewer(){if(!VW)return;const st=VW;VW=null;document.removeEventListener('keydown',st.onKey,true);st.ov.remove();if(st.prev&&st.prev.focus&&document.contains(st.prev))st.prev.focus({preventScroll:true});}
+  if(o.zip)drawZipList();showFile(o.k||o.files[0]);markOpen();setTimeout(()=>main.focus({preventScroll:true}));}
+/* 侧栏已打开时换文件：只换内容，不重建 */
+function reuseViewer(o){const st=VW;st.o=o;st.box.classList.toggle('zip',!!o.zip);
+  if(o.zip&&!st.list){st.list=h('aside',{class:'vw-list'});st.main.before(st.list);}else if(!o.zip&&st.list){st.list.remove();st.list=null;}
+  if(o.zip)drawZipList();showFile(o.k||o.files[0]);markOpen();st.main.focus({preventScroll:true});}
+/* 对话里正在预览的那张卡片加选中样式 */
+function markOpen(){$$('.rfc.on').forEach(c=>c.classList.remove('on'));const st=VW;if(!st||!st.host)return;
+  $$('.rfc',st.host).forEach(c=>{if(st.o.zip?(c.dataset.act==='zipView'&&c.dataset.id===String(st.o.r.id)):(c.dataset.act==='art'&&c.dataset.path===st.cur))c.classList.add('on');});}
+function closeViewer(){if(!VW)return;const st=VW;VW=null;document.removeEventListener('keydown',st.onKey,true);st.ov.remove();if(st.host)st.host.classList.remove('vw-on');$$('.rfc.on').forEach(c=>c.classList.remove('on'));if(st.prev&&st.prev.focus&&document.contains(st.prev))st.prev.focus({preventScroll:true});}
 function drawZipList(){const st=VW,r=st.o.r,files=st.o.files;st.list.innerHTML='';
   st.list.append(h('div',{class:'vw-lh'},h('span',{class:'rfc-ic zip',html:I('layers',15)}),h('span',{class:'rfc-tx'},h('b',{},'研究产物.zip'),h('small',{},`${files.length} 个文件 · ${fmtSize(zipBytes(r))}`))));
   const groups={};files.forEach(k=>{const rp=relPath(r,k),d=rp.includes('/')?rp.slice(0,rp.lastIndexOf('/')+1):'';(groups[d]=groups[d]||[]).push(k);});
@@ -1928,7 +1951,7 @@ function showFile(k){const st=VW,a=ART[k];if(!st||!a)return;st.cur=k;st.page=1;s
   if(st.list)$$('.vw-fi',st.list).forEach(b=>b.classList.toggle('sel',b.dataset.k===k));
   const name=a.kind==='pdf'&&/report\.pdf$/.test(k)?'研究报告.pdf':a.name;st.title.innerHTML=`<b>${esc(name)}</b><small>${esc(metaLine(a))} · ${fmtSize((a.meta&&a.meta.size)||0)}</small>`;
   st.dl.onclick=()=>downloadArt(k);st.doc.className='vw-doc k-'+a.kind;st.doc.innerHTML='';st.main.scrollTop=0;st.main.scrollLeft=0;
-  if(a.kind==='pdf'){const pg=DEMO_PDF[k]||[];st.pages=pg.length;pg.forEach((b,i)=>st.doc.append(h('div',{class:'vw-page','data-p':i+1},h('img',{src:'data:image/webp;base64,'+b,alt:`第 ${i+1} 页`}),h('span',{class:'vw-pn'},`${i+1} / ${pg.length}`))));}
+  if(a.kind==='pdf'){const pg=DEMO_PDF[k]||[];st.pages=pg.length;const ar=(DEMO_META[k]&&DEMO_META[k].pw)?`aspect-ratio:${DEMO_META[k].pw}/${DEMO_META[k].ph}`:'';pg.forEach((b,i)=>st.doc.append(h('div',{class:'vw-page','data-p':i+1,style:ar},h('img',{src:'data:image/webp;base64,'+b,alt:`第 ${i+1} 页`}),h('span',{class:'vw-pn'},`${i+1} / ${pg.length}`))));}
   else if(a.kind==='img')st.doc.append(h('img',{class:'vw-img',src:a.src,alt:a.label}));
   else if(a.kind==='md')st.doc.append(h('article',{class:'vw-sheet md',html:md(artText(a))}));
   else if(a.kind==='table'){const rows=parseCSV(artText(a).trim()),cols=rows[0]||[],body=rows.slice(1);st.doc.append(h('div',{class:'vw-tbl',html:`<table><thead><tr><th class="rn"></th>${cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${body.map((r2,i)=>`<tr><td class="rn">${i+1}</td>${cols.map((c,j)=>`<td>${esc(r2[j]||'')}</td>`).join('')}</tr>`).join('')}</tbody></table>`}));}
