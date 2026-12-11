@@ -789,6 +789,50 @@ h1.pf-name{margin:0}
 @media (max-width:1100px){.vw-pane{position:absolute;right:0;top:0;bottom:0;z-index:40;width:min(640px,calc(100% - 48px));box-shadow:-12px 0 32px rgba(18,22,44,.14)}}
 @media (max-width:1280px){.side-vw .vw-list{width:170px}.side-vw .vw-pager,.side-vw .vw-zoom{padding:0 2px}}
 .rv.vw-on .vw-pane:has(.vw.zip){width:clamp(560px,58%,980px)}
+/* 研究结果摘要 */
+.res-v{display:flex;gap:12px;align-items:flex-start;margin:2px 0 12px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.res-tag{flex:none;padding:0 10px;border-radius:999px;font-size:12.5px;font-weight:600;line-height:24px;background:var(--soft);color:var(--acc)}
+.lv-no .res-tag,.lv-weak .res-tag{background:#f1f2f5;color:#3d4357}
+.res-vt{min-width:0}.res-vt p{margin:0;font-size:15px;font-weight:600;line-height:1.6}
+.res-vt small{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:4px;font-size:12.5px;color:var(--dim)}
+.res-unv{padding:0 7px;border:1px solid var(--line);border-radius:6px;font-size:11.5px;line-height:20px;color:var(--muted);background:#fafbfd;cursor:help}
+.res-mw{container-type:inline-size;margin:0 0 14px}.res-ms{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:10px}
+@container (max-width:640px){.res-ms.n4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (max-width:420px){.res-ms{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.res-m{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px 14px 10px;border:1px solid var(--line);border-radius:12px;background:#fff;text-align:left;transition:border-color .15s,box-shadow .15s}
+.res-m:hover,.res-m:focus-visible{border-color:#c9cdf3;box-shadow:0 2px 10px -4px rgba(90,85,216,.3)}
+.res-m small{font-size:12px;color:var(--dim)}
+.res-m b{font-size:19px;font-weight:650;letter-spacing:-.01em;font-variant-numeric:tabular-nums;line-height:1.4}
+.res-m span{font-size:12px;color:var(--muted);line-height:1.5}
+.res-m em{margin-top:auto;padding-top:6px;display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-style:normal;font-size:11.5px;color:var(--dim)}
+.res-m:hover em{color:var(--acc)}.res-m em svg{vertical-align:-1px;margin-right:4px}
+.res-fig{margin:0 0 10px}.res-fig img{display:block;width:100%;height:auto;border:1px solid var(--line2);border-radius:10px;background:#fff;cursor:zoom-in}
+.res-fig figcaption{margin-top:6px;font-size:12.5px;color:var(--dim);text-align:center}
+.res-more{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+.res-th{display:flex;align-items:center;gap:10px;padding:5px 12px 5px 5px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:12.5px;color:var(--muted)}
+.res-th img{width:64px;height:42px;object-fit:cover;object-position:top;border-radius:6px;border:1px solid var(--line2)}
+.res-th:hover{border-color:#c9cdf3;color:var(--text)}
+.res-sec{margin:18px 0 10px}.res-sec h4{margin:0 0 8px;font-size:15px}
+.res-ch{padding:12px 16px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:10px}
+.res-chh{display:flex;align-items:center;gap:8px}.res-chh b{font-size:13.5px}.res-chh .res-src{margin-left:auto}
+.res-ch p{margin:2px 0 10px;font-size:13px;color:var(--muted);line-height:1.6}
+.res-ch>svg{display:block;width:100%;height:auto;overflow:visible}
+.res-ch svg text{font-size:11.5px;fill:#69708a}.res-ch svg .lb{font-size:12.5px;fill:#3d4357}.res-ch svg .acc{fill:#5a55d8;font-weight:600}.res-ch svg .num{font-variant-numeric:tabular-nums}
+.res-src{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 8px;border:0;border-radius:6px;background:none;font-size:11.5px;color:var(--dim);white-space:nowrap}
+.res-src:hover{background:var(--hover);color:var(--acc)}
+.res-ck{list-style:none;margin:0;padding:2px 0;border:1px solid var(--line);border-radius:12px;background:#fff}
+.res-ck li{display:grid;grid-template-columns:18px minmax(0,1.5fr) minmax(0,1.1fr) 7.5em 13em;align-items:center;gap:10px;padding:7px 8px 7px 14px;font-size:13px}
+.res-ck li+li{border-top:1px solid var(--line2)}
+.ck-ic{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--soft);color:var(--acc)}
+.ck-v{color:var(--muted);font-variant-numeric:tabular-nums}.res-ck .res-src{justify-self:end;max-width:100%;overflow:hidden}.ck-ok{font-size:12px;color:var(--acc);white-space:nowrap}
+.res-lim{margin:0 0 14px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.res-lim summary{display:flex;align-items:center;gap:6px;padding:10px 14px;font-size:13px;font-weight:600;cursor:pointer;list-style:none}
+.res-lim summary::-webkit-details-marker{display:none}
+.res-lim summary svg{transition:transform .15s;color:var(--dim)}.res-lim[open] summary svg{transform:rotate(90deg)}
+.res-lim ul{margin:0;padding:0 16px 12px 34px;font-size:13px;color:var(--muted);line-height:1.7}
+.vw-code .cl.hl,.vw-code .ln.hl{background:#efeefe}.vw-code .ln.hl{color:var(--acc)}
+.vw-tbl tr.hl td{background:#efeefe}.vw-tbl tr.hl td.rn{color:var(--acc)}
+@media (max-width:900px){.res-ck li{grid-template-columns:18px 1fr auto}.ck-v{grid-column:2/3}.ck-ok{grid-column:3}.res-ck .res-src{display:none}}
 </style>
 </head>
 <body>
@@ -808,86 +852,22 @@ h1.pf-name{margin:0}
 </div>
 <div id="layer"></div>
 <div id="toasts" role="status" aria-live="polite"></div>
-<script type="text/plain" id="x-eeg">## 本次记录结果（S001 · R04，15 个试次：左手 8、右手 7）
-
-**按条件和通道分组的中位数（突变 %，负值=低于静息基线）**
-
-| 条件 | 通道（对侧/同侧） | n | 中位数 | IQR | 低于基线试次 |
-|---|---|---|---|---|---|
-| 左手 | C3（同侧） | 8 | **−45.9 %** | −52.7 ～ −25.5 | 7/8 |
-| 左手 | C4（对侧） | 8 | **−31.6 %** | −43.3 ～ −3.0 | 6/8 |
-| 右手 | C3（对侧） | 7 | **−43.7 %** | −61.3 ～ −4.9 | 5/7 |
-| 右手 | C4（同侧） | 7 | **−12.9 %** | −41.9 ～ +35.2 | 4/7 |
-
-**简要描述**
-- 四个组的中位数都低于静息基线，30 个观测中 22 个（73 %）为负 → 该受试者在想象期表现为整体的 μ 去同步，不是某条件特有。
-- 左右手之间的差别几乎全部出现在 **C4**：左手时（C4 为对侧）中位数 −31.6 %，右手时（C4 为同侧）仅 −12.9 %，方向与“对侧抑制更强”一致；而 **C3 在两手条件下几乎重合**（−45.9 % vs −43.7 %）。侧化而言，C3−C4 的中位数在左手为 −16.3、右手为 −20.3 个百分点，方向相反但幅度相近。
-- 统计上只有左手-C3 对 0 的单样本 Wilcoxon 达到未校正 p = 0.0156（10 项检验 BH 校正后 q = 0.156）；其余 p = 0.11–0.94，左右手同通道比较、配对 C3 vs C4 均不显著。n = 7–8 时精确检验最小可达 p 为 0.008–0.016，逐试次离散度（IQR 27–77 个百分点）又很大，因此这次记录**不足以支持可靠的左右手条件差异**。
-- 少数正值试次影响均值：右手-C4 均值 +4.5 %（SD 69.0 %），13 号试次 C4 = +126 %；剔除该试次后结论方向不变（右手-C4 −12.9 → −21.8 %）。
-
-注：统计验证环节在本流程中被禁用，以上数值未经独立复核。
+<script type="text/plain" id="x-eeg">- 左右手之间的差别几乎全部出现在 **C4**：左手时（C4 为对侧）中位数 −31.6 %，右手时（C4 为同侧）仅 −12.9 %，方向与“对侧抑制更强”一致；而 **C3 在两手条件下几乎重合**（−45.9 % vs −43.7 %）。
+- 侧化而言，C3−C4 的中位数在左手为 −16.3、右手为 −20.3 个百分点，方向相反但幅度相近。
+- 少数正值试次影响均值：右手-C4 均值 +4.5 %（SD 69.0 %），13 号试次 C4 = +126 %。
 </script>
-<script type="text/plain" id="x-orbvl">分析已完成，结果已核对。
+<script type="text/plain" id="x-orbvl">- **与真实区块先验的对比**：真实区块先验只有 0.2、0.5、0.8 三个值；贝叶斯最优先验是连续更新值，区块内围绕档位小幅波动。解码值同时与两者相关（与区块先验 *r* = 0.481），因此与贝叶斯最优先验的一致性可部分归结为它与档位水平一致。
+- **压缩**：先验 0.2 的区块解码均值约为 0.45，0.8 的区块约为 0.52，方向正确，但幅度被系统性拉向 0.5（`decoded ~ bayes` 斜率 0.211、截距 0.385）；这是区块内 R² 为负的原因。
 
-## 结论
-**可以从刺激出现前的 ORBvl 活动中解码出小鼠对刺激位置的先验。** 解码值与贝叶斯最优先验的相关稳健为正，并且显著高于 pseudosession 零基线。不过，这种解码结果存在压缩，主要体现在区块层面：它擅长读出当前处于哪一档先验，而对区块内部逐试次的信念波动恢复很弱。
-
-## 关键结果（753 试次，18 区块）
-| 指标 | 数值 |
-|---|---|
-| 解码 vs 贝叶斯最优，Pearson *r* | **0.510**（区块 bootstrap 95% CI 0.312–0.626；试次级朴素 *p* 因自相关不可作推断依据） |
-| 留出 R²（目标=贝叶斯最优） | **0.250**（CI −0.031–0.345） |
-| 20 个 pseudosession 留出 R² | 0.087 ± 0.027 |
-| **校正 R²** = 0.250 − 0.087 | **0.163**（高于基线均值 6.0 SD，排名 21/21） |
-| 区块均值相关（依赖稳健的主检验） | ***r* = 0.700**，*n* = 18 区块，*p* = 0.0012 |
-| 解码 vs 原始区块先验 | *r* = 0.481，R² = 0.216 |
-| 区块内（去除区块均值后） | *r* = 0.172，R² = **−0.195** |
-| `decoded ~ bayes` OLS | 斜率 0.211、截距 0.385（明显压缩） |
-
-- **与真实区块先验的对比**：真实区块先验只有 0.2、0.5、0.8 三个值；贝叶斯最优先验是连续更新值，区块内围绕档位小幅波动。解码值同时与两者相关，因此与贝叶斯最优先验的一致性可部分归结为它与档位水平一致。
-- **压缩**：先验 0.2 的区块解码均值约为 0.45，0.8 的区块约为 0.52，方向正确，但幅度被系统性拉向 0.5；这是区块内 R² 为负的原因。
-- **无预期或滞后迹象**：互相关在滞后 0 处最大；区块首 10 与末 10 试次解码均值差为 −0.003（Wilcoxon *p* = 0.72）。
-- **敏感性**：剔除唯一的短区块（*n* = 6）后 *r* = 0.511、区块均值 *r* = 0.727，结论不变。
-
-我独立重算了 *r*、R²、校正 R²、区块均值相关、含 18 个区块的划分与 OLS 斜率，均与脚本输出一致。局限：仅包含单个 session 和单个动物；没有原始 spike 和行为数据，无法审计解码器设置与数据泄漏，也无法重新拟合贝叶斯观察者；区块级检验 *n* = 18 的统计功效有限；科学验证开关已关闭，因此结果未经第三方复核。解码只能说明信息存在，不能说明 ORBvl 因果地产生先验，也不能说明动物实际使用的先验与所给模型一致。
+我独立重算了 *r*、R²、校正 R²、区块均值相关、含 18 个区块的划分与 OLS 斜率，均与脚本输出一致。
 </script>
-<script type="text/plain" id="x-fmri">已完成。核心结论：**三人的空间分布几乎没有共同结构**。
-
-## 主图（同一色标，±9.55，31,141 个共享像素）
-
-![三位受试者 10 帧平均信号，同一色标](fig1_mean_maps_common_scale.png)
+<script type="text/plain" id="x-fmri">在共同色标下，三者并不是同一幅图案的明暗缩放，而是空间形态本身就不同：
 
 - `sub-0001`：幅度明显偏低（SD 1.74），图案细碎、颜色偏淡
 - `sub-0002`：幅度约强一倍（SD 3.40），左右半球上部呈斑块状强信号
 - `sub-0003`：幅度最强（SD 3.66）且整体偏正（均值 +2.18），呈大面积低频梯度
 
-在共同色标下，三者并不是同一幅图案的明暗缩放，而是空间形态本身就不同。
-
-## 相似度数值
-
-| 受试者对 | Pearson r | R² | Spearman ρ |
-|---|---|---|---|
-| sub-0001 vs sub-0002 | −0.057 | 0.33% | −0.064 |
-| sub-0001 vs sub-0003 | +0.003 | ~0% | +0.015 |
-| sub-0002 vs sub-0003 | −0.086 | 0.74% | −0.082 |
-
-三点 ICC(1) = −0.101。共享方差 ≤ 0.7%。
-
-## 排除性对照（说明低相似不是假象）
-
-| 分析 | 结果 |
-|---|---|
-| ±12 px 平移搜索 | 最优 r 仅 +0.06，且位移全落在边界，属于在噪声里挑最大值 |
-| 高斯平滑 σ=4 px | r 反变负（−0.21），说明低频大尺度格局也不一致 |
-| 移除全局均值 | r 不变 |
-| 可靠度校正 r/√(rel₁rel₂) | 几乎不变（rel 为 0.978/0.994/0.995） |
-| 受试者内分半相关 | 0.957 / 0.989 / 0.990 |
-
-关键限定：同一受试者各帧之间的空间相关本身就高达 0.80 / 0.94 / 0.94，10 帧近乎重复采样。所以那些很高的“可靠度”反映的是一个**稳定的受试者特异空间偏置**（线圈灵敏度、投影几何、头动残差、基线等），而不是被反复验证的共同刺激编码。这也解释了可靠度校正为何几乎不改变 r。
-
-## 解读边界
-
-应表述为“该单刺激、单次记录下**无可检出的体素级跨受试者空间一致性**”，不宜外推为“视觉皮层没有共同表征”——共享拓扑通常在多刺激、群组水平、跨受试者功能配准后才显现。另外 n=31,141 像素高度自相关，朴素 p 值不可用于声称显著，结论依据是效应量。
+同一受试者各帧之间的空间相关本身就高达 0.80 / 0.94 / 0.94，10 帧近乎重复采样。所以很高的“可靠度”反映的是一个**稳定的受试者特异空间偏置**（线圈灵敏度、投影几何、头动残差、基线等），而不是被反复验证的共同刺激编码。这也解释了可靠度校正为何几乎不改变 r。
 </script>
 <script type="text/plain" id="f-readme"># mi_eeg_demo
 
@@ -1932,11 +1912,11 @@ function openViewer(o){const host=$('#main .rv');if(VW&&host&&VW.host===host&&do
     else if(e.key==='ArrowLeft'||e.key==='PageUp'){if(st.pages>1){e.preventDefault();goPage(st.page-1);}else if(o.zip){e.preventDefault();moveFile(-1);}}
     else if(o.zip&&(e.key==='ArrowDown'||e.key==='ArrowUp')&&list.contains(document.activeElement)){e.preventDefault();moveFile(e.key==='ArrowDown'?1:-1);}};
   document.addEventListener('keydown',st.onKey,true);
-  if(o.zip)drawZipList();showFile(o.k||o.files[0]);markOpen();setTimeout(()=>main.focus({preventScroll:true}));}
+  if(o.zip)drawZipList();showFile(o.k||o.files[0],o.loc);markOpen();setTimeout(()=>main.focus({preventScroll:true}));}
 /* 侧栏已打开时换文件：只换内容，不重建 */
 function reuseViewer(o){const st=VW;st.o=o;st.box.classList.toggle('zip',!!o.zip);
   if(o.zip&&!st.list){st.list=h('aside',{class:'vw-list'});st.main.before(st.list);}else if(!o.zip&&st.list){st.list.remove();st.list=null;}
-  if(o.zip)drawZipList();showFile(o.k||o.files[0]);markOpen();st.main.focus({preventScroll:true});}
+  if(o.zip)drawZipList();showFile(o.k||o.files[0],o.loc);markOpen();st.main.focus({preventScroll:true});}
 /* 对话里正在预览的那张卡片加选中样式 */
 function markOpen(){$$('.rfc.on').forEach(c=>c.classList.remove('on'));const st=VW;if(!st||!st.host)return;
   $$('.rfc',st.host).forEach(c=>{if(st.o.zip?(c.dataset.act==='zipView'&&c.dataset.id===String(st.o.r.id)):(c.dataset.act==='art'&&c.dataset.path===st.cur))c.classList.add('on');});}
@@ -1947,7 +1927,7 @@ function drawZipList(){const st=VW,r=st.o.r,files=st.o.files;st.list.innerHTML='
   Object.keys(groups).sort((a,b)=>(a===''?-1:b===''?1:a.localeCompare(b))).forEach(d=>{if(d)st.list.append(h('div',{class:'vw-dir',html:I('layers',12)+esc(d)}));groups[d].forEach(k=>{const a=ART[k],ic=ART_IC[a.kind]||ART_IC.code;st.list.append(h('button',{class:'vw-fi'+(d?' in':''),type:'button','data-k':k,onclick:()=>showFile(k),html:`<span class="ic" style="background:${ic[1]};color:${ic[2]}">${I(ic[0],13)}</span><span class="vw-fn" title="${esc(a.name)}">${esc(a.name)}</span><small>${fmtSize((DEMO_META[k]||{}).size||0)}</small>`}));});});}
 function moveFile(d){const st=VW,f=st.o.files,i=f.indexOf(st.cur),k=f[Math.max(0,Math.min(f.length-1,i+d))];if(k&&k!==st.cur){showFile(k);const b=st.list.querySelector(`[data-k="${CSS.escape(k)}"]`);if(b)b.focus();}}
 const metaLine=a=>{const m=a.meta||{};return a.kind==='pdf'?`PDF · ${m.pages} 页`:a.kind==='img'?`PNG · ${m.w}×${m.h}`:a.kind==='npy'?`${m.dtype} · ${m.shape}`:({md:'Markdown',table:'CSV',json:'JSON',code:'Python',log:'日志'})[a.kind]||'';};
-function showFile(k){const st=VW,a=ART[k];if(!st||!a)return;st.cur=k;st.page=1;st.pages=0;
+function showFile(k,loc){const st=VW,a=ART[k];if(!st||!a)return;st.cur=k;st.page=1;st.pages=0;
   if(st.list)$$('.vw-fi',st.list).forEach(b=>b.classList.toggle('sel',b.dataset.k===k));
   const name=a.kind==='pdf'&&/report\.pdf$/.test(k)?'研究报告.pdf':a.name;st.title.innerHTML=`<b>${esc(name)}</b><small>${esc(metaLine(a))} · ${fmtSize((a.meta&&a.meta.size)||0)}</small>`;
   st.dl.onclick=()=>downloadArt(k);st.doc.className='vw-doc k-'+a.kind;st.doc.innerHTML='';st.main.scrollTop=0;st.main.scrollLeft=0;
@@ -1958,7 +1938,7 @@ function showFile(k){const st=VW,a=ART[k];if(!st||!a)return;st.cur=k;st.page=1;s
   else if(a.kind==='npy'){const cv=h('canvas',{class:'vw-cv'});st.doc.append(h('div',{class:'vw-npy'},cv,h('div',{class:'vw-leg'},h('span',{},'负'),h('i',{}),h('span',{},'正'),h('small',{},'对称色标，0 为灰；像素即数组元素'))));npyHeat(a,cv);}
   else{let t=artText(a);if(a.kind==='json'){try{t=JSON.stringify(JSON.parse(t),null,2);}catch(e){}}const g=h('div',{class:'pv-code vw-code'});t.replace(/\n$/,'').split('\n').forEach((l,i)=>g.append(h('span',{class:'ln'},i+1),h('span',{class:'cl'},l||' ')));st.doc.append(g);}
   st.pager.hidden=st.pages<2;if(st.pages>1){st.pager.innerHTML='';const pv=h('button',{class:'ib',type:'button',title:'上一页（←）','aria-label':'上一页',html:I('chevL',15),onclick:()=>goPage(st.page-1)}),nx=h('button',{class:'ib',type:'button',title:'下一页（→）','aria-label':'下一页',html:I('chevR',15),onclick:()=>goPage(st.page+1)}),inp=h('input',{class:'vw-pi',type:'text',inputmode:'numeric','aria-label':'页码',value:'1'});inp.addEventListener('change',()=>goPage(parseInt(inp.value,10)||1));inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.stopPropagation();goPage(parseInt(inp.value,10)||1);}});st.pager.append(pv,inp,h('span',{},`/ ${st.pages}`),nx);st.pi=inp;st.pv=pv;st.nx=nx;}
-  st.zoomBox.hidden=false;setZoom(1);}
+  st.zoomBox.hidden=false;setZoom(1);if(loc!=null)locate(loc);}
 function setZoom(z){const st=VW;if(!st)return;st.z=z;const a=ART[st.cur];st.pct.textContent=Math.round(z*100)+'%';
   const fit=Math.max(240,st.main.clientWidth-48),base=a&&({pdf:Math.min(820,fit),img:Math.min(fit,(a.meta&&a.meta.w)||1000),npy:Math.min(512,fit)})[a.kind];
   if(base){st.doc.style.zoom='';st.doc.style.setProperty('--px',Math.round(base*z)+'px');}else{st.doc.style.removeProperty('--px');st.doc.style.zoom=z;}
@@ -2046,6 +2026,7 @@ const EX={
    const box=h('div',{class:'fcs'});t.body.append(box);const pdf=keys.find(k=>/report\.pdf$/.test(k));
    if(pdf){box.append(fx(pdfCard(pdf),'rv-in'));stick(r);if(!inst)await wait(r,160,false);}
    box.append(fx(zipCard(r),'rv-in'));stick(r);if(state.cur===r)updSideTabs(r);},
+ async res(r,x,inst){await resBlock(r,x,inst);},
  async halt(r,x,inst){const t=turn(r);const box=h('div',{class:'halt',role:'status'},h('span',{class:'halt-ic',html:I('stop',12)}),h('div',{class:'halt-tx'},h('b',{},'研究已中断'),h('small',{},x.note||'已完成的步骤保留着，还没有生成报告。')),h('button',{class:'btn sm',type:'button',html:I('refresh',13)+'重新运行',onclick:ev=>{ev.currentTarget.disabled=true;if(r.status==='running')return;addUser(r,'重新运行');runSteps(r,x.resume(r));}}));t.body.append(fx(box));stick(r);},
  async arts(r,x,inst){const t=turn(r);x.list.forEach(p=>{if(!r.arts.includes(p))r.arts.push(p);});const box=h('div',{class:'arts'});t.body.append(box);for(const p of x.list){box.append(fx(artCard(p),'rv-in'));stick(r);if(!inst)await wait(r,90,false);}},
  async stages(r,x){const run=runCard(r);const at=x.at||0;x.list.forEach((n,i)=>{const s=mkSec(run,n,i);if(i<at){s.status='done';s.extra=x.prevNote||'沿用上方的计划';drawSec(s);}});run.cur=at;const s=run.secs[at];if(s){s.status='run';s.el.classList.add('open');drawSec(s);}},
@@ -2099,7 +2080,7 @@ function scEeg(r){const D=DS_PATH.physionet_mi,S='/data/seekbrain/jobs/study-202
   tool('seekbrain_study_run',S,411.5,studyLog(['生成研究计划 → plan.md','执行分析 → analysis_mu_change.py','汇总统计 → outputs/group_summary.csv、statistics.csv','作图 → outputs/fig_mu_change_hand_channel.png','生成报告 → report.md、report.pdf'])),
   tool('read',S+'/report.md',0.0),tool('bash',`cd ${S} && ls -R --ignore=.seekbrain`,0.0),tool('read',S+'/outputs/fig_mu_change_hand_channel.png',0.9),tool('bash',`cd ${S} && cat outputs/group_summary.csv`,0.0),
   {t:'think',text:'已完成分析并保存全部汇总结果图、图表和报告。'},
-  {t:'text',md:TX('x-eeg')},
+  {t:'res',k:'eeg',part:'head'},{t:'text',md:TX('x-eeg')},{t:'res',k:'eeg',part:'tail'},
   {t:'vcards',folder:'study-2026-12-09T05-36-30-843Z',list:[['eeg/outputs/fig_mu_change_hand_channel.png','图 1 · 逐试次 μ 功率变化'],['eeg/report.pdf','研究报告'],['eeg/report.md','研究报告'],['eeg/outputs/group_summary.csv','分组汇总'],['eeg/outputs/statistics.csv','统计检验'],['eeg/outputs/trial_level_long.csv','逐试次数据'],['eeg/outputs/sensitivity_group_summary.csv','敏感性分析'],['eeg/analysis_mu_change.py','分析脚本'],['eeg/plan.md','研究计划'],['eeg/analysis_notes.md','分析说明']]}];}
 function scOrbvl(r){const D=DS_PATH.ibl_orbvl,S='/data/seekbrain/jobs/orbvl_prior_decoding';return [
   {t:'think',text:'我将先检查提供的数据集，然后建立并运行分析。'},
@@ -2108,7 +2089,7 @@ function scOrbvl(r){const D=DS_PATH.ibl_orbvl,S='/data/seekbrain/jobs/orbvl_prio
   tool('bash',`cd ${S} && ls -R --ignore=.seekbrain`,0.0),tool('bash',`cd ${S} && cat metrics.json`,0.0),tool('read',S+'/figures/fig_prior_decoding.png',1.1),
   tool('seekbrain_literature_search','“Findling 2025 brain-wide prior ORBvl decoding”',0.2),
   tool('seekbrain_report_generate',S+'/report.md',106.1),tool('read',S+'/report.md',0.0),
-  {t:'text',md:TX('x-orbvl')},
+  {t:'res',k:'orbvl',part:'head'},{t:'text',md:TX('x-orbvl')},{t:'res',k:'orbvl',part:'tail'},
   {t:'vcards',folder:'orbvl_prior_decoding',list:[['orbvl/figures/fig_prior_decoding.png','图 1 · 逐试次先验轨迹'],['orbvl/figures/fig_diagnostics.png','图 2 · 诊断图'],['orbvl/report.pdf','研究报告'],['orbvl/report.md','研究报告'],['orbvl/metrics.json','关键指标'],['orbvl/tables/metrics_summary.csv','指标汇总'],['orbvl/tables/block_summary.csv','区块汇总'],['orbvl/tables/prior_traces_annotated.csv','逐试次先验'],['orbvl/analysis.py','分析脚本'],['orbvl/plan.md','研究计划'],['orbvl/analysis_notes.md','分析说明']]}];}
 function scFmri(r,resume){const D=DS_PATH.fmri_shape,S='/data/seekbrain/jobs/shared_car_similarity';return [
   ...(resume?[]:[{t:'think',text:'我先查看数据目录和 README，弄清楚这些数据的结构。'},tool('read',D+'/README.md',0.0),tool('bash',`python3 -c "…np.load(sub-000{1,2,3}.npy).shape, mask.sum()"`,1.4)]),
@@ -2117,8 +2098,92 @@ function scFmri(r,resume){const D=DS_PATH.fmri_shape,S='/data/seekbrain/jobs/sha
   tool('read',S+'/fig1_mean_maps_common_scale.png',0.9),
   {t:'think',text:'三张图在形态上差异明显。我做一个对照检验：空间平移搜索、平滑后相关、以及可靠度校正，判断「低相似」不是配准或尺度造成的假象。'},
   tool('bash',`cd ${S} && python3 robustness_checks.py`,31.2),tool('bash',`cd ${S} && python3 make_fig3.py`,6.8),tool('read',S+'/fig3_distributions_and_similarity.png',0.8),tool('write',S+'/report.md',0.0),
-  {t:'text',md:TX('x-fmri')},
+  {t:'res',k:'fmri',part:'head'},{t:'text',md:TX('x-fmri')},{t:'res',k:'fmri',part:'tail'},
   {t:'vcards',folder:'shared_car_similarity',list:[['fmri/fig1_mean_maps_common_scale.png','图 1 · 同一色标下的平均信号'],['fmri/fig2_pairwise_similarity.png','图 2 · 成对相似度'],['fmri/fig3_distributions_and_similarity.png','图 3 · 数值分布'],['fmri/report.md','研究报告'],['fmri/similarity_summary.json','相似度汇总'],['fmri/pairwise_similarity.csv','成对相似度'],['fmri/robustness_checks.json','对照检验'],['fmri/mean_map_sub-0001.npy','sub-0001 平均图'],['fmri/mean_map_sub-0002.npy','sub-0002 平均图'],['fmri/mean_map_sub-0003.npy','sub-0003 平均图'],['fmri/analyze_shared_car.py','分析脚本'],['fmri/robustness_checks.py','对照检验脚本']]}];}
+/* ===== 研究结果摘要：结论条 → 指标卡 → 正文主图 → 稳健性 → 局限
+   结构对应要求 agent 额外写出的 summary.json；这里按三次真实运行的产物整理。
+   每个数字都带来源（文件 + 字段或行），点开在右侧预览并定位；稳健性图直接读产物文件里的数据画 ===== */
+const RES={
+ orbvl:{verdict:{lv:'yes',tag:'能',text:'刺激出现前的 ORBvl 活动可以解码出小鼠对刺激位置的先验，但读出的主要是当前区块的先验档位，区块内逐试次的变化恢复得很弱。',scope:'1 只小鼠 · 1 个 session · 753 个试次 · 18 个区块',unv:true},
+  metrics:[{n:'解码与贝叶斯最优先验',v:'r = 0.510',s:'区块 bootstrap 95% 区间 0.312–0.626',src:['orbvl/metrics.json','r_bayes']},
+   {n:'校正 R²',v:'0.163',s:'比 20 个模拟会话的基线高 6.0 SD',src:['orbvl/metrics.json','r2_corrected']},
+   {n:'区块均值相关',v:'r = 0.700',s:'18 个区块，p = 0.0012',src:['orbvl/metrics.json','r_blockmean']},
+   {n:'区块内逐试次',v:'R² = −0.195',s:'去掉区块均值后几乎读不出变化',src:['orbvl/metrics.json','r2_within']}],
+  fig:['orbvl/figures/fig_prior_decoding.png','图 1 · 逐试次的解码先验、贝叶斯最优先验和真实区块先验'],
+  more:[['orbvl/figures/fig_diagnostics.png','图 2 · 诊断图']],
+  charts:['orbvlNull'],
+  checks:[{n:'去掉唯一的短区块（6 个试次）',v:'r 0.511，区块均值 r 0.727',ok:'结论不变',src:['orbvl/metrics.json','r_bayes_longblocks']},
+   {n:'解码与贝叶斯最优先验的时间对齐',v:'互相关峰值在滞后 0',ok:'没有提前或滞后',src:['orbvl/metrics.json','lag_argmax']},
+   {n:'区块末 10 与首 10 个试次',v:'差 −0.003，p = 0.72',ok:'区块内没有漂移',src:['orbvl/metrics.json','block_last_minus_first10']}],
+  limits:['只有一只小鼠的一个 session。','没有原始 spike 和行为数据，无法检查解码器设置和数据泄漏，也无法重新拟合贝叶斯观察者。','区块级检验只有 18 个区块，统计功效有限。','解码只说明信息存在，不能说明 ORBvl 因果地产生先验，也不能说明动物实际使用的先验与这个模型一致。']},
+ eeg:{verdict:{lv:'weak',tag:'证据不足',text:'四组的 μ 功率都低于静息基线，但这次记录里左右手之间的差异不显著。',scope:'S001 · R04 · 15 个试次（左手 8、右手 7）',unv:true},
+  metrics:[{n:'低于静息基线的观测',v:'22 / 30',s:'四组中位数都为负，整体是 μ 去同步',src:['eeg/outputs/group_summary.csv',null]},
+   {n:'左手 · C3 中位数',v:'−45.9%',s:'唯一未校正 p < 0.05 的一项（p = 0.016，q = 0.16）',src:['eeg/outputs/group_summary.csv',[1]]},
+   {n:'C4 中位数 · 左手 / 右手',v:'−31.6% / −12.9%',s:'方向符合对侧抑制更强，差异不显著（p = 0.61）',src:['eeg/outputs/group_summary.csv',[2,4]]}],
+  fig:['eeg/outputs/fig_mu_change_hand_channel.png','图 1 · μ 功率相对静息基线的逐试次变化和各组中位数'],more:[],
+  charts:['eegForest'],
+  checks:[{n:'剔除变化超过 ±100% 的试次（13 号）',v:'右手 C4 中位数 −12.9% → −21.8%',ok:'方向不变',src:['eeg/outputs/sensitivity_group_summary.csv',[4]]}],
+  limits:['只有一位受试者的一次记录，每组 7–8 个试次；这个样本量下精确检验能达到的最小 p 是 0.008–0.016。','逐试次的离散度很大（IQR 27–77 个百分点）。']},
+ fmri:{verdict:{lv:'no',tag:'相似度很低',text:'三位受试者看同一辆车时，视觉脑区的空间分布几乎没有共同结构。',scope:'3 位受试者 · 各 10 帧 · 共享掩膜内 31,141 个像素'},
+  metrics:[{n:'成对 Pearson r',v:'−0.086 ～ +0.003',s:'三对受试者的共享方差都不到 0.75%',src:['fmri/pairwise_similarity.csv',null]},
+   {n:'三人 ICC(1)',v:'−0.101',s:'三张图之间没有绝对一致性',src:['fmri/robustness_checks.json','icc1_across_three_subjects']},
+   {n:'受试者内分半相关',v:'0.957 ～ 0.990',s:'每个人自己的图很稳定，差异不是噪声',src:['fmri/similarity_summary.json','within_subject_split_half']}],
+  fig:['fmri/fig1_mean_maps_common_scale.png','图 1 · 三位受试者的 10 帧平均信号（同一色标 ±9.55）'],
+  more:[['fmri/fig2_pairwise_similarity.png','图 2 · 成对相似度'],['fmri/fig3_distributions_and_similarity.png','图 3 · 数值分布']],
+  charts:['fmriChecks'],checks:[],
+  limits:['只有一个刺激、一次记录，不能外推为「视觉皮层没有共同表征」；共同的空间拓扑通常要在多刺激、群组水平、跨受试者功能配准后才会显现。','31,141 个像素高度自相关，朴素 p 值不能用来判断显著，结论依据的是效应量。']}};
+const sgn=(v,d=3)=>(v<0?'−':v>0?'+':'')+Math.abs(v).toFixed(d);
+const pfmt=p=>p<.001?'<0.001':p.toFixed(p<.1?3:2);
+function jsonFind(o,key){if(!o||typeof o!=='object')return;if(key in o)return o[key];for(const k in o){const v=jsonFind(o[k],key);if(v!==undefined)return v;}}
+const srcAttr=(p,loc)=>`data-act="src" data-path="${esc(p)}"${loc!=null?` data-loc="${esc(JSON.stringify(loc))}"`:''}`;
+const srcBtn=(p,loc)=>`<button class="res-src" type="button" ${srcAttr(p,loc)} title="在右侧查看来源">${I('file',12)}${esc(p.split('/').pop())}</button>`;
+const EEG_TEST={'left-C3 vs 0':'左手 C3 与基线','left-C4 vs 0':'左手 C4 与基线','right-C3 vs 0':'右手 C3 与基线','right-C4 vs 0':'右手 C4 与基线','left: C3 vs C4 (paired by trial)':'左手：C3 − C4','right: C3 vs C4 (paired by trial)':'右手：C3 − C4','C3: left vs right (independent trials)':'C3：左手 − 右手','C4: left vs right (independent trials)':'C4：左手 − 右手','C3 - C4 (all trials): left vs right':'C3 − C4：左手 − 右手','ipsi - contra: left vs right':'同侧 − 对侧：左手 − 右手'};
+const CH={
+ orbvlNull(){const m=JSON.parse(DEMO_TXT['orbvl/metrics.json']),ps=jsonFind(m,'pseudosession_r2'),real=m.r2_heldout_bayes,ci=m.r2_heldout_bayes_ci95,lo=-.05,hi=.35,X=v=>(40+(v-lo)/(hi-lo)*600).toFixed(1);
+   const bins={};let dots='';ps.slice().sort((a,b)=>a-b).forEach(v=>{const b=Math.round(v/.01),c=bins[b]=(bins[b]||0)+1;dots+=`<circle cx="${X(b*.01)}" cy="${72-(c-1)*10}" r="4.2" fill="#c3c7d6"/>`;});
+   const top=72-(Math.max(...Object.values(bins))-1)*10,mean=ps.reduce((a,b)=>a+b,0)/ps.length,mi=Math.min(...ps),ma=Math.max(...ps);
+   let ax='';for(const t of [0,.1,.2,.3])ax+=`<line x1="${X(t)}" y1="124" x2="${X(t)}" y2="128" stroke="#c9cedb"/><text x="${X(t)}" y="142" text-anchor="middle">${t.toFixed(1)}</text>`;
+   const tick=x=>`<line x1="${x}" y1="91" x2="${x}" y2="101" stroke="#5a55d8" stroke-opacity=".5"/>`;
+   return {title:'和模拟会话基线比较（留出 R²）',src:['orbvl/metrics.json','pseudosession_r2'],
+    say:`本 session 的留出 R² 为 ${real.toFixed(3)}，高于全部 20 个模拟会话（${mi.toFixed(3)}–${ma.toFixed(3)}）；区块 bootstrap 区间较宽（${sgn(ci[0])} ～ ${ci[1].toFixed(3)}），下限低于 0。`,
+    svg:`<svg viewBox="0 0 680 150" role="img" aria-label="和模拟会话基线比较"><line x1="40" y1="124" x2="640" y2="124" stroke="#d8dce6"/>${ax}${dots}<text x="${X(mean)}" y="${top-12}" text-anchor="middle">20 个模拟会话</text><line x1="${X(ci[0])}" y1="96" x2="${X(ci[1])}" y2="96" stroke="#5a55d8" stroke-opacity=".5" stroke-width="2"/>${tick(X(ci[0]))}${tick(X(ci[1]))}<text x="${(+X(ci[0])+6).toFixed(1)}" y="114">95% 区间（区块 bootstrap）</text><circle cx="${X(real)}" cy="72" r="6.5" fill="#5a55d8"/><text x="${X(real)}" y="56" text-anchor="middle" class="acc">本 session ${real.toFixed(3)}</text></svg>`};},
+ eegForest(){const rows=parseCSV(DEMO_TXT['eeg/outputs/statistics.csv'].trim()),hd=rows[0],ix=n=>hd.indexOf(n),data=rows.slice(1).filter(r=>r.length>5);
+   const lo=-120,hi=80,X=v=>(200+(Math.max(lo,Math.min(hi,v))-lo)/(hi-lo)*350).toFixed(1),RH=24,y0=40,Y=i=>y0+i*RH+(i>=4?10:0),yb=Y(data.length-1)+18;let g='';
+   data.forEach((r,i)=>{const y=Y(i),p=+r[ix('p_raw')],q=+r[ix('p_bh')],e=+r[ix('hodges_lehmann')],a=+r[ix('ci95_lo')],b=+r[ix('ci95_hi')],sig=p<.05,c=sig?'#5a55d8':'#aeb3c4',lb=EEG_TEST[r[ix('comparison')]]||r[ix('comparison')];
+     g+=`<text x="0" y="${y+4}" class="lb">${esc(lb)}</text><line x1="${X(a)}" y1="${y}" x2="${X(b)}" y2="${y}" stroke="${c}" stroke-width="2"/><circle cx="${X(e)}" cy="${y}" r="4.5" fill="${sig?c:'#fff'}" stroke="${c}" stroke-width="1.6"/><text x="680" y="${y+4}" text-anchor="end" class="num${sig?' acc':''}">${pfmt(p)} · ${pfmt(q)}</text>`;});
+   let ax='';for(const t of [-100,-50,0,50])ax+=`<line x1="${X(t)}" y1="${yb}" x2="${X(t)}" y2="${yb+4}" stroke="#c9cedb"/><text x="${X(t)}" y="${yb+18}" text-anchor="middle">${sgn(t,0)}</text>`;
+   const sig=data.filter(r=>+r[ix('p_raw')]<.05).map(r=>`「${EEG_TEST[r[ix('comparison')]]||r[ix('comparison')]}」`),nq=data.filter(r=>+r[ix('p_bh')]<.05).length;
+   return {title:'统计检验（Hodges–Lehmann 估计和 95% 区间）',src:['eeg/outputs/statistics.csv',null],
+    say:nq?`${data.length} 项检验里有 ${nq} 项校正后显著。`:`${data.length} 项检验校正后都不显著${sig.length?`；只有${sig.join('、')}的未校正 p < 0.05`:''}。`,
+    svg:`<svg viewBox="0 0 680 ${yb+26}" role="img" aria-label="统计检验"><text x="${X(-20)}" y="16" text-anchor="middle">估计值和 95% 区间（百分点）</text><text x="680" y="16" text-anchor="end">p · 校正后 q</text><line x1="${X(0)}" y1="26" x2="${X(0)}" y2="${yb}" stroke="#c9cedb" stroke-dasharray="3 3"/><line x1="0" y1="${Y(4)-17}" x2="680" y2="${Y(4)-17}" stroke="#eef1f7"/><line x1="200" y1="${yb}" x2="550" y2="${yb}" stroke="#d8dce6"/>${ax}${g}</svg>`};},
+ fmriChecks(){const d=JSON.parse(DEMO_TXT['fmri/robustness_checks.json']),P=['sub-0001_vs_sub-0002','sub-0001_vs_sub-0003','sub-0002_vs_sub-0003'],C=['#5a55d8','#2fb8cf','#d9822b'];
+   const R=[['原始',p=>d.raw_r[p]],['可靠度校正',p=>d.ransr_corrected_r[p]],['移除全局均值',p=>d.global_mean_removed_r[p]],['Spearman 秩相关',p=>d.rank_r[p]],['平滑 σ = 2 px',p=>d.smoothed_r[p]['2.0']],['平滑 σ = 4 px',p=>d.smoothed_r[p]['4.0']],['±12 px 平移后最优',p=>d.shift_search[p].best_r]];
+   const lo=-.25,hi=.15,X=v=>(170+(v-lo)/(hi-lo)*500).toFixed(1),y0=48,RH=26,yb=y0+(R.length-1)*RH+18;let g='',all=[];
+   R.forEach(([n,f],i)=>{const y=y0+i*RH;g+=`<text x="0" y="${y+4}" class="lb">${esc(n)}</text><line x1="170" y1="${y}" x2="670" y2="${y}" stroke="#f1f3f8"/>`;P.forEach((p,j)=>{const v=f(p);all.push(v);g+=`<circle cx="${X(v)}" cy="${y+(j-1)*5}" r="4.5" fill="${C[j]}" fill-opacity=".9"><title>${p.replace('_vs_',' vs ')}：r = ${sgn(v)}</title></circle>`;});});
+   let ax='';for(const t of [-.2,-.1,0,.1])ax+=`<line x1="${X(t)}" y1="${yb}" x2="${X(t)}" y2="${yb+4}" stroke="#c9cedb"/><text x="${X(t)}" y="${yb+18}" text-anchor="middle">${sgn(t,1)}</text>`;
+   const leg=P.map((p,j)=>`<circle cx="${170+j*150}" cy="12" r="4.5" fill="${C[j]}"/><text x="${178+j*150}" y="16">${p.replace(/sub-/g,'').replace('_vs_',' 与 ')}</text>`).join('');
+   return {title:'换一种算法，相似度还是很低吗',src:['fmri/robustness_checks.json',null],
+    say:`${R.length} 种对照分析下，三对受试者的 r 都在 ${sgn(Math.min(...all),2)} 到 ${sgn(Math.max(...all),2)} 之间；去均值、平滑、平移都没有让相似性出现。`,
+    svg:`<svg viewBox="0 0 680 ${yb+26}" role="img" aria-label="对照分析下的成对相关">${leg}<line x1="${X(0)}" y1="30" x2="${X(0)}" y2="${yb}" stroke="#c9cedb" stroke-dasharray="3 3"/><line x1="170" y1="${yb}" x2="670" y2="${yb}" stroke="#d8dce6"/>${ax}${g}</svg>`};}};
+async function resBlock(r,x,inst){const d=RES[x.k];if(!d)return;const t=turn(r);
+  const add=async el=>{t.body.append(fx(el,'rv-in'));stick(r);if(!inst)await wait(r,160,false);};
+  if(x.part==='head'){const v=d.verdict;
+    await add(h('div',{class:'res-v lv-'+v.lv,html:`<span class="res-tag">${esc(v.tag)}</span><div class="res-vt"><p>${esc(v.text)}</p><small><span>${esc(v.scope)}</span>${v.unv?'<span class="res-unv" title="这次运行关闭了统计验证">未经独立复核</span>':''}</small></div>`}));
+    await add(h('div',{class:'res-mw'},h('div',{class:'res-ms n'+d.metrics.length,style:'--n:'+d.metrics.length,html:d.metrics.map(m=>`<button class="res-m" type="button" ${srcAttr(m.src[0],m.src[1])} aria-label="${esc(m.n+' '+m.v+'，查看来源')}"><small>${esc(m.n)}</small><b>${esc(m.v)}</b><span>${esc(m.s)}</span><em>${I('file',11)}${esc(m.src[0].split('/').pop())}</em></button>`).join('')})));
+    const [fk,fc]=d.fig;demoArt(fk,fc);
+    await add(h('figure',{class:'res-fig',html:`<img src="${DEMO_IMG[fk]}" alt="${esc(fc)}" data-act="art" data-path="${esc(fk)}" role="button" tabindex="0"><figcaption>${esc(fc)}</figcaption>`}));
+    if(d.more.length)await add(h('div',{class:'res-more',html:d.more.map(([k,c])=>{demoArt(k,c);return `<button class="res-th" type="button" data-act="art" data-path="${esc(k)}"><img src="${DEMO_IMG[k]}" alt=""><span>${esc(c)}</span></button>`;}).join('')}));
+    return;}
+  const cs=d.charts.map(n=>CH[n]());
+  await add(h('div',{class:'res-sec',html:`<h4>稳健性</h4>${cs.map(c=>`<div class="res-ch"><div class="res-chh"><b>${esc(c.title)}</b>${srcBtn(c.src[0],c.src[1])}</div><p>${esc(c.say)}</p>${c.svg}</div>`).join('')}${d.checks.length?`<ul class="res-ck">${d.checks.map(c=>`<li><span class="ck-ic">${I('check',11)}</span><span class="ck-n">${esc(c.n)}</span><span class="ck-v">${esc(c.v)}</span><span class="ck-ok">${esc(c.ok)}</span>${srcBtn(c.src[0],c.src[1])}</li>`).join('')}</ul>`:''}`}));
+  await add(h('details',{class:'res-lim',html:`<summary>${I('chevR',13)}局限 · ${d.limits.length} 条</summary><ul>${d.limits.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`}));}
+/* 从结果摘要点进来：定位并高亮来源（JSON 的键、表格的行） */
+function locate(loc){const st=VW;if(!st)return;const els=[];const tb=st.doc.querySelector('.vw-tbl tbody');
+  if(tb){const rows=[...tb.rows];(Array.isArray(loc)?loc:[loc]).forEach(w=>{const tr=typeof w==='number'?rows[w-1]:rows.find(x=>[...x.cells].some(c=>c.textContent===w));if(tr){tr.classList.add('hl');els.push(tr);}});}
+  else{const cl=$$('.vw-code .cl',st.doc),i=cl.findIndex(c=>c.textContent.trimStart().startsWith(`"${loc}"`));
+    if(i>=0){const ind=cl[i].textContent.search(/\S/);let j=i;if(/[\[{]\s*$/.test(cl[i].textContent)){while(j+1<cl.length&&cl[j+1].textContent.search(/\S/)>ind)j++;if(j+1<cl.length)j++;}
+      for(let q=i;q<=j;q++){cl[q].classList.add('hl');cl[q].previousSibling.classList.add('hl');els.push(cl[q]);}}}
+  if(els[0]){const m=st.main,b=els[0].getBoundingClientRect(),mb=m.getBoundingClientRect();m.scrollTop+=b.top-mb.top-mb.height/3;}}
 /* 中断的研究：研究流程出错，只完成了数据核查（取自同一天中断的那次运行） */
 function scFmriHalt(r){const D=DS_PATH.fmri_shape,S='/data/seekbrain/jobs/study-2026-12-09T05-34-07-854Z';return [
   {t:'think',text:'我先查看数据集结构和 README。'},
@@ -2450,6 +2515,7 @@ const ACT={go:a=>go(a.dataset.v),why:a=>toast(a.dataset.why),msNew:()=>msDlg(),m
   userMenu:a=>userMenu(a),rename:a=>renameR(getR(a.dataset.id)),
   art:a=>{const p=a.dataset.path;if(!ART[p]&&DEMO_META[p])demoArt(p,'');if(!ART[p])return;const rr=researches.find(x=>x.arts.includes(p));if(DEMO_META[p]){openViewer({files:[p],k:p});return;}if(state.view!=='research'){const r=researches.find(x=>x.arts.includes(p));if(!r)return;go('research',r);}state.sideOpen=true;renderHead(state.cur);renderSide(state.cur,p);},
   dlArt:(a,e)=>{e.stopPropagation();downloadArt(a.dataset.path);},
+  src:a=>{const p=a.dataset.path;if(!ART[p]&&DEMO_META[p])demoArt(p,'');if(!ART[p])return;let loc=null;try{loc=a.dataset.loc?JSON.parse(a.dataset.loc):null;}catch(e){}openViewer({files:[p],k:p,loc});},
   zipView:a=>{const r=getR(a.dataset.id);if(r)openZip(r);},fileList:a=>{const r=getR(a.dataset.id);if(r)fileList(a,r);},dlZip:(a,e)=>{e.stopPropagation();const r=getR(a.dataset.id);if(r)downloadAll(r);},
   cite:a=>openPaper(+a.dataset.i-1),
   paper:a=>openPaper(+a.dataset.i),addRef:a=>addRef(+a.dataset.i),copyId:a=>{toast('已复制文献库 ID');},dsDel:(a,e)=>{e.stopPropagation();dsDelete(a.dataset.id);},
